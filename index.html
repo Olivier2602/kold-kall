@@ -3,388 +3,477 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALIZÉO — Saison 1, Épisode 1 : « Le Bouclier »</title>
+<title>ALIZÉO — S1·E1 : Le Bouclier</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Oswald:wght@400;500;600;700&display=swap');
 
 *{margin:0;padding:0;box-sizing:border-box;}
-body{background:#030304;color:#fff;font-family:'JetBrains Mono',monospace;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px;}
 
-/* ---------- CONTENEUR ---------- */
-#game-container{width:100%;max-width:1080px;aspect-ratio:16/10;min-width:860px;background:#0a0a0e;border:1px solid #1b1b24;position:relative;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.9);overflow:hidden;}
+:root{
+  --bg-deep:#12131a;
+  --bg-mid:#1a1b26;
+  --bg-panel:#21222f;
+  --bg-card:#272836;
+  --bg-card-hover:#2e2f42;
+  --border-subtle:#2e2f42;
+  --border-soft:#3a3b52;
+  --border-em:#4a4b6a;
+  --gold:#d4a843;
+  --gold-light:#e8c070;
+  --gold-dim:rgba(212,168,67,.18);
+  --teal:#2dd4a0;
+  --teal-dim:rgba(45,212,160,.14);
+  --red:#e8445a;
+  --red-dim:rgba(232,68,90,.14);
+  --blue:#5ba3e0;
+  --blue-dim:rgba(91,163,224,.14);
+  --txt-hi:#e8e9f2;
+  --txt-med:#b0b1c8;
+  --txt-lo:#72738a;
+  --txt-xlo:#4e4f68;
+  --font-mono:'JetBrains Mono',monospace;
+  --font-display:'Oswald',sans-serif;
+  --r4:4px; --r8:8px; --r12:12px;
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
 
-/* ---------- HUD ---------- */
-#hud{flex:0 0 46px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:linear-gradient(180deg,#0c0c12,#0a0a0e);border-bottom:1px solid #1b1b24;font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:#5c5d6e;z-index:80;position:relative;}
-.hud-left{color:#8f8fa3;}
-.hud-score{font-family:'Oswald';color:#8f8fa3;letter-spacing:3px;}
-.hud-score b{color:#ffb020;font-size:1rem;}
-.hud-status{display:flex;align-items:center;gap:8px;color:#ffb020;}
-.hud-status .dot{width:8px;height:8px;border-radius:50%;background:#ffb020;animation:pulse 1.6s infinite;}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,176,32,.5);}70%{box-shadow:0 0 0 9px rgba(255,176,32,0);}100%{box-shadow:0 0 0 0 rgba(255,176,32,0);}}
+body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px;}
 
-/* ---------- SCÈNE ---------- */
-#stage{flex:0 0 62%;position:relative;overflow:hidden;background:#050508;}
-#stage::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(0,0,0,.55);pointer-events:none;z-index:12;}
-.panel{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:filter .45s;}
-#panel-left{left:0;background:linear-gradient(180deg,#111624,#0a0c12);}
-#panel-right{right:0;background:linear-gradient(180deg,#0e1620,#080b10);border-left:2px solid #171b25;}
-.decor{position:absolute;inset:0;width:100%;height:100%;}
-.panel.talking{filter:brightness(1.4) saturate(1.15);}
-.panel.dimmed{filter:brightness(.45) saturate(.6);}
-.phone-led{animation:ledslow 3s infinite;}
-@keyframes ledslow{0%,100%{opacity:.25;}50%{opacity:.9;}}
-#panel-right.ringing .phone-led{animation:ledfast .4s infinite;}
-@keyframes ledfast{0%,100%{opacity:1;}50%{opacity:.15;}}
-.ts-label{position:absolute;top:10px;font-size:.58rem;letter-spacing:2px;color:#58596a;background:rgba(4,4,7,.72);border:1px solid #1e1e28;padding:3px 8px;z-index:15;}
-#ts-left{left:12px;} #ts-right{right:12px;}
+/* ── LAYOUT ─────────────────────────────────────── */
+#shell{width:100%;max-width:1100px;background:var(--bg-mid);border:1px solid var(--border-subtle);display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.55);overflow:hidden;border-radius:var(--r8);}
 
-/* ---------- PERSONNAGES ---------- */
-.char{position:absolute;z-index:20;transition:opacity .6s,transform .6s;}
-.char .slot,.char svg{width:100%;height:100%;display:block;}
-#char-lucas{left:9%;bottom:17%;width:13.5%;aspect-ratio:200/240;}
-#char-nadine{right:9%;bottom:17%;width:13.5%;aspect-ratio:200/240;}
-#char-bruno{left:50%;bottom:1.5%;width:16%;aspect-ratio:200/240;transform:translateX(-50%) translateY(60px);opacity:0;z-index:30;}
-#char-bruno.in{transform:translateX(-50%) translateY(0);opacity:1;}
-#char-bruno .slot{transform:rotate(-2deg);}
-#char-roussel{left:50%;bottom:3%;width:20%;aspect-ratio:200/240;transform:translateX(-50%) translateY(70px);opacity:0;z-index:35;filter:drop-shadow(0 0 22px rgba(255,51,85,.35));}
-#char-roussel.in{transform:translateX(-50%) translateY(0);opacity:1;}
+/* ── HUD ─────────────────────────────────────────── */
+#hud{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--bg-panel);border-bottom:1px solid var(--border-subtle);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:80;}
+.hud-ep{color:var(--txt-lo);}
+.hud-score{font-family:var(--font-display);color:var(--txt-lo);letter-spacing:3px;}
+.hud-score b{color:var(--gold);font-size:1rem;}
+.hud-right{display:flex;align-items:center;gap:16px;}
+.profile-tag{display:flex;align-items:center;gap:8px;background:var(--bg-card);border:1px solid var(--border-soft);padding:4px 10px;border-radius:20px;font-size:.6rem;}
+.profile-name{color:var(--txt-med);}
+.profile-title{color:var(--gold);font-family:var(--font-display);letter-spacing:1px;}
+.hud-status{display:flex;align-items:center;gap:6px;color:var(--gold);}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 1.6s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,168,67,.45);}70%{box-shadow:0 0 0 8px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
 
-/* Expressions Lucas */
-#char-lucas .brows-stressed,#char-lucas .brows-confident,#char-lucas .mouth-sad,#char-lucas .mouth-smile,#char-lucas .sweat{display:none;}
-#char-lucas.stressed .brows-neutral{display:none;} #char-lucas.stressed .brows-stressed{display:block;}
-#char-lucas.stressed .mouth-neutral{display:none;} #char-lucas.stressed .mouth-sad{display:block;}
-#char-lucas.stressed .sweat{display:block;}
-#char-lucas.confident .brows-neutral{display:none;} #char-lucas.confident .brows-confident{display:block;}
-#char-lucas.confident .mouth-neutral{display:none;} #char-lucas.confident .mouth-smile{display:block;}
-/* Expressions Nadine */
-#char-nadine .mouth-smile{display:none;}
-#char-nadine.smile .mouth-stern{display:none;} #char-nadine.smile .mouth-smile{display:block;}
+/* ── REPUTATION BARS ─────────────────────────────── */
+#rep-bar{height:34px;display:flex;align-items:center;gap:0;padding:0 18px;background:var(--bg-deep);border-bottom:1px solid var(--border-subtle);}
+.rep-item{display:flex;align-items:center;gap:7px;flex:1;padding:0 10px;}
+.rep-item:not(:last-child){border-right:1px solid var(--border-subtle);}
+.rep-label{font-size:.52rem;letter-spacing:1.5px;color:var(--txt-lo);white-space:nowrap;text-transform:uppercase;}
+.rep-track{flex:1;height:4px;background:var(--bg-card);border-radius:2px;overflow:hidden;}
+.rep-fill{height:100%;width:0%;border-radius:2px;transition:width .6s var(--ease-spring);}
+.rep-fill.posture{background:var(--blue);}
+.rep-fill.cadre{background:var(--gold);}
+.rep-fill.integrite{background:var(--teal);}
+.rep-fill.alliance{background:#9b7dd4;}
+.rep-val{font-family:var(--font-display);font-size:.62rem;color:var(--txt-lo);min-width:20px;text-align:right;}
 
-/* ---------- BULLES BD ---------- */
-.bubble{position:absolute;z-index:40;display:none;width:30%;max-width:330px;background:rgba(7,7,11,.96);border:2px solid var(--bc,#444);border-radius:12px;padding:10px 13px;}
-.bubble.show{display:block;animation:bpop .16s ease-out;}
-@keyframes bpop{from{transform:scale(.94);opacity:.4;}to{transform:scale(1);opacity:1;}}
-.b-speaker{font-family:'Oswald';font-size:.56rem;letter-spacing:2px;margin-bottom:5px;text-transform:uppercase;}
-.b-text{font-size:.76rem;line-height:1.42;color:#e6e7ee;max-height:150px;overflow:auto;}
-#bubble-left{left:3%;top:5%;}
-#bubble-left::after{content:'';position:absolute;bottom:-7px;left:30px;width:12px;height:12px;background:rgba(7,7,11,.96);border-right:2px solid var(--bc,#444);border-bottom:2px solid var(--bc,#444);transform:rotate(45deg);}
-#bubble-right{right:3%;top:5%;}
-#bubble-right::after{content:'';position:absolute;bottom:-7px;right:30px;width:12px;height:12px;background:rgba(7,7,11,.96);border-right:2px solid var(--bc,#444);border-bottom:2px solid var(--bc,#444);transform:rotate(45deg);}
-#bubble-center{left:35%;top:3%;}
-#bubble-center::after{content:'';position:absolute;bottom:-7px;left:calc(50% - 6px);width:12px;height:12px;background:rgba(7,7,11,.96);border-right:2px solid var(--bc,#444);border-bottom:2px solid var(--bc,#444);transform:rotate(45deg);}
+/* ── SCÈNE ───────────────────────────────────────── */
+#stage{height:52%;min-height:290px;position:relative;overflow:hidden;background:var(--bg-deep);flex-shrink:0;}
+#stage::after{content:'';position:absolute;inset:0;box-shadow:inset 0 -40px 60px rgba(18,19,26,.8);pointer-events:none;z-index:12;}
+.panel{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:filter .35s;}
+#pl{left:0;background:linear-gradient(180deg,#171824,#121318);}
+#pr{right:0;background:linear-gradient(180deg,#141c22,#0f1318);border-left:1px solid var(--border-subtle);}
+.panel.lit{filter:brightness(1.35) saturate(1.1);}
+.panel.dim{filter:brightness(.38) saturate(.5);}
+.ts-label{position:absolute;top:10px;font-size:.52rem;letter-spacing:2px;color:var(--txt-xlo);background:rgba(18,19,26,.75);border:1px solid var(--border-subtle);padding:3px 8px;z-index:15;border-radius:var(--r4);}
+#ts-l{left:10px;}#ts-r{right:10px;}
 
-/* ---------- VOIX OFF ---------- */
-#voff{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;width:88%;max-width:860px;background:rgba(4,4,7,.85);border:1px solid #23232c;border-left:3px solid #8f8fa3;padding:9px 14px;z-index:45;display:none;}
+/* ── CHARS ───────────────────────────────────────── */
+.char{position:absolute;z-index:20;transition:opacity .5s,transform .5s;}
+.char svg{width:100%;height:100%;display:block;}
+#c-lucas{left:10%;bottom:14%;width:13%;aspect-ratio:200/240;}
+#c-nadine{right:10%;bottom:14%;width:13%;aspect-ratio:200/240;}
+#c-bruno{left:50%;bottom:1%;width:14%;aspect-ratio:200/240;transform:translateX(-50%) translateY(70px);opacity:0;z-index:30;}
+#c-bruno.in{transform:translateX(-50%) translateY(0);opacity:1;}
+#c-roussel{left:50%;bottom:1%;width:18%;aspect-ratio:200/240;transform:translateX(-50%) translateY(80px);opacity:0;z-index:35;}
+#c-roussel.in{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* Bruno mini-réaction dans coin */
+#bruno-react{position:absolute;bottom:10px;left:10px;width:50px;aspect-ratio:200/240;z-index:50;display:none;transition:transform .25s var(--ease-spring);}
+#bruno-react.show{display:block;}
+#bruno-react.nudge{transform:scale(1.12);}
+
+/* Lucas expressions */
+#c-lucas .brows-s,#c-lucas .brows-c,#c-lucas .mouth-sad,#c-lucas .mouth-ok,#c-lucas .sweat{display:none;}
+#c-lucas.stressed .brows-n{display:none;}#c-lucas.stressed .brows-s{display:block;}
+#c-lucas.stressed .mouth-n{display:none;}#c-lucas.stressed .mouth-sad{display:block;}
+#c-lucas.stressed .sweat{display:block;}
+#c-lucas.confident .brows-n{display:none;}#c-lucas.confident .brows-c{display:block;}
+#c-lucas.confident .mouth-n{display:none;}#c-lucas.confident .mouth-ok{display:block;}
+/* Nadine */
+#c-nadine .mouth-smile{display:none;}
+#c-nadine.smile .mouth-stern{display:none;}#c-nadine.smile .mouth-smile{display:block;}
+
+/* ── BULLES BD ───────────────────────────────────── */
+.bubble{position:absolute;z-index:45;display:none;width:28%;max-width:300px;background:rgba(26,27,38,.96);border:1.5px solid var(--bc,#444);border-radius:var(--r8);padding:9px 12px;backdrop-filter:blur(4px);}
+.bubble.show{display:block;animation:bpop .15s var(--ease-spring);}
+@keyframes bpop{from{transform:scale(.92);opacity:.3;}to{transform:scale(1);opacity:1;}}
+.b-speaker{font-family:var(--font-display);font-size:.52rem;letter-spacing:2px;margin-bottom:4px;text-transform:uppercase;}
+.b-text{font-size:.72rem;line-height:1.45;color:var(--txt-hi);}
+#bl{left:2%;top:4%;}#br{right:2%;top:4%;}#bc{left:36%;top:3%;}
+#bl::after,#br::after,#bc::after{content:'';position:absolute;bottom:-6px;width:10px;height:10px;background:rgba(26,27,38,.96);border-right:1.5px solid var(--bc,#444);border-bottom:1.5px solid var(--bc,#444);transform:rotate(45deg);}
+#bl::after{left:28px;}#br::after{right:28px;}#bc::after{left:calc(50% - 5px);}
+
+/* ── VOIX OFF (typewriter) ────────────────────────── */
+#voff{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;width:86%;max-width:820px;background:rgba(18,19,26,.88);border:1px solid var(--border-soft);border-left:3px solid var(--txt-lo);padding:8px 14px;z-index:48;display:none;border-radius:0 var(--r4) var(--r4) 0;}
 #voff.show{display:block;}
-#voff::before{content:'VOIX OFF';display:block;font-family:'Oswald';font-size:.55rem;letter-spacing:3px;color:#6d6e80;margin-bottom:3px;}
-#voff-text{font-size:.78rem;line-height:1.45;color:#c9cad6;min-height:34px;}
+#voff::before{content:'NARRATEUR';display:block;font-family:var(--font-display);font-size:.5rem;letter-spacing:3px;color:var(--txt-xlo);margin-bottom:3px;}
+#voff-text{font-size:.74rem;line-height:1.5;color:var(--txt-med);min-height:30px;}
+#click-hint{position:absolute;right:12px;bottom:10px;z-index:55;display:none;font-size:.55rem;letter-spacing:2px;color:var(--txt-lo);pointer-events:none;animation:blink 1.7s infinite;}
+#click-hint.show{display:block;}
+@keyframes blink{0%,100%{opacity:.2;}50%{opacity:.9;}}
+#clicker{position:absolute;inset:0;z-index:50;display:none;cursor:pointer;}
+#clicker.on{display:block;}
 
-/* ---------- CLIQUER POUR AVANCER ---------- */
-#click-catcher{position:absolute;inset:0;z-index:50;display:none;cursor:pointer;}
-#click-catcher.on{display:block;}
-#stage-hint{position:absolute;right:14px;bottom:12px;z-index:55;display:none;font-size:.6rem;letter-spacing:2px;color:#8f8fa3;pointer-events:none;animation:hintp 1.8s infinite;}
-#stage-hint.show{display:block;}
-@keyframes hintp{0%,100%{opacity:.35;}50%{opacity:1;}}
+/* ── FREEZE OVERLAY (théorie en scène) ───────────── */
+#freeze-overlay{position:absolute;inset:0;background:rgba(12,13,20,.82);z-index:60;display:none;align-items:center;justify-content:center;padding:16px;}
+#freeze-overlay.on{display:flex;animation:fadein .3s ease;}
+.freeze-inner{display:flex;gap:16px;width:100%;max-width:900px;align-items:flex-start;}
+.freeze-char{flex:0 0 80px;}
+.freeze-char svg{width:100%;height:auto;display:block;}
+.freeze-bubble{flex:1;background:rgba(26,27,38,.97);border:1.5px solid var(--teal);border-radius:var(--r8);padding:12px 16px;position:relative;}
+.freeze-bubble::before{content:'';position:absolute;left:-8px;top:16px;width:12px;height:12px;background:rgba(26,27,38,.97);border-left:1.5px solid var(--teal);border-bottom:1.5px solid var(--teal);transform:rotate(45deg);}
+.theory-kicker{font-family:var(--font-display);font-size:.52rem;letter-spacing:3px;color:var(--teal);margin-bottom:4px;}
+.theory-title{font-family:var(--font-display);font-size:.92rem;color:var(--txt-hi);margin-bottom:8px;font-weight:600;}
+.theory-body{font-size:.7rem;line-height:1.55;color:var(--txt-med);}
+.theory-body b{color:var(--txt-hi);}
+.theory-body blockquote{border-left:2px solid var(--gold);padding:6px 12px;margin:8px 0;color:var(--gold-light);font-size:.68rem;background:var(--gold-dim);border-radius:0 var(--r4) var(--r4) 0;}
+.dd{border:1px solid;border-radius:var(--r4);padding:7px 11px;margin:6px 0;font-size:.65rem;line-height:1.5;}
+.dd span{font-family:var(--font-display);font-size:.5rem;letter-spacing:2px;display:block;margin-bottom:3px;}
+.dd.dont{border-color:rgba(232,68,90,.4);color:#e8b4bc;background:var(--red-dim);}
+.dd.dont span{color:var(--red);}
+.dd.do{border-color:rgba(45,212,160,.4);color:#b4e8d4;background:var(--teal-dim);}
+.dd.do span{color:var(--teal);}
+.theory-nav{display:flex;gap:8px;margin-top:10px;}
+.th-btn{background:transparent;border:1px solid var(--border-soft);color:var(--txt-med);padding:6px 16px;font-family:var(--font-display);font-size:.65rem;letter-spacing:2px;cursor:pointer;border-radius:var(--r4);transition:all .15s;}
+.th-btn:hover{border-color:var(--teal);color:var(--teal);}
+.theory-count{font-size:.55rem;color:var(--txt-xlo);letter-spacing:2px;margin-bottom:6px;}
 
-/* ---------- ZONE D'INTERACTION ---------- */
-#interaction{flex:1;position:relative;background:#0a0a0e;border-top:2px solid #16161e;padding:14px 22px;overflow-y:auto;min-height:220px;}
-#zone{max-width:960px;margin:0 auto;}
-.zone-idle{color:#4a4b58;font-size:.68rem;letter-spacing:2px;text-align:center;padding-top:46px;}
-.q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;}
-.q-badge{font-family:'Oswald';font-size:.62rem;letter-spacing:3px;color:#ffb020;border:1px solid rgba(255,176,32,.4);padding:3px 10px;background:rgba(255,176,32,.06);white-space:nowrap;}
-.q-pts{font-size:.58rem;letter-spacing:1.5px;color:#5c5d6e;text-align:right;}
-.q-intro{font-size:.72rem;color:#8f8fa3;margin-bottom:10px;line-height:1.5;}
-.q-question{font-family:'Oswald';font-size:1rem;letter-spacing:.5px;color:#fff;margin-bottom:12px;line-height:1.35;}
-.q-options{display:flex;flex-direction:column;gap:8px;}
-.q-btn{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.035);border:1px solid #2b2b36;color:#d8d9e2;padding:10px 14px;font-family:'JetBrains Mono';font-size:.78rem;line-height:1.4;text-align:left;cursor:pointer;transition:all .18s;}
-.q-btn:hover:not(:disabled){border-color:#ffb020;color:#ffcf7d;transform:translateX(4px);}
-.q-letter{font-family:'Oswald';color:#5c5d6e;font-size:.8rem;padding-top:1px;}
-.q-btn.right{border-color:#2ee6a8;background:rgba(46,230,168,.08);color:#a9f2d6;}
-.q-btn.right .q-letter{color:#2ee6a8;}
-.q-btn.wrong{border-color:#ff3355;background:rgba(255,51,85,.08);color:#e79aa9;opacity:.75;}
-.q-btn.chosen{border-color:#ffb020;color:#ffcf7d;background:rgba(255,176,32,.07);}
-.q-btn.dim{opacity:.3;pointer-events:none;}
-.q-feedback{margin-top:4px;}
-.fb-card{margin-top:12px;padding:12px 14px;background:rgba(255,255,255,.03);border-left:3px solid #444;font-size:.8rem;line-height:1.5;color:#cfd0dc;}
-.fb-card.good{border-color:#2ee6a8;}
-.fb-card.hint{border-color:#ffb020;}
-.fb-card.bad{border-color:#ff3355;}
-.fb-card.note{border-color:#8f8fa3;}
-.fb-name{font-family:'Oswald';font-size:.66rem;letter-spacing:2px;display:inline-block;margin-bottom:5px;}
-.hint-sep{font-family:'Oswald';font-size:.6rem;letter-spacing:2px;color:#ffb020;margin:10px 0 4px;border-top:1px dashed #3a3a46;padding-top:8px;}
-.pts-line{font-family:'Oswald';color:#2ee6a8;letter-spacing:2px;margin-bottom:6px;font-size:.78rem;}
-.btn-continue{margin-top:14px;background:#2ee6a8;color:#04130c;border:none;padding:12px 26px;font-family:'Oswald';font-size:.82rem;letter-spacing:2px;cursor:pointer;text-transform:uppercase;}
-.btn-continue:hover{background:#3df0b0;}
-.btn-continue.big{font-size:.95rem;padding:14px 34px;}
-.btn-continue.ghost{background:transparent;color:#8f8fa3;border:1px solid #333;}
-.pts-pop{position:absolute;top:6px;right:16px;font-family:'Oswald';font-size:1.15rem;color:#2ee6a8;letter-spacing:2px;animation:ptsf 1.4s ease-out forwards;z-index:20;}
-@keyframes ptsf{from{opacity:0;transform:translateY(8px);}20%{opacity:1;}to{opacity:0;transform:translateY(-18px);}}
+/* ── ZONE INTERACTION (sans scroll) ─────────────── */
+#interaction{flex:1;background:var(--bg-mid);border-top:1px solid var(--border-subtle);display:flex;flex-direction:column;overflow:hidden;position:relative;}
+#izone{padding:16px 24px;height:100%;display:flex;flex-direction:column;overflow:hidden;}
+.idle-msg{color:var(--txt-xlo);font-size:.65rem;letter-spacing:2px;text-align:center;margin:auto;}
 
-/* ---------- ÉCRANS PLEINS (THÉORIE, RÉVÉLATION, BILAN, FIN) ---------- */
-.overlay-screen{position:absolute;inset:0;background:#07070b;z-index:70;display:none;overflow-y:auto;padding:26px 30px 44px;}
-.overlay-screen.on{display:block;animation:fadein .4s ease;}
+/* QCM layout — no scroll */
+.q-wrap{display:flex;flex-direction:column;height:100%;overflow:hidden;}
+.q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-shrink:0;}
+.q-badge{font-family:var(--font-display);font-size:.58rem;letter-spacing:3px;color:var(--gold);border:1px solid rgba(212,168,67,.35);padding:2px 9px;background:var(--gold-dim);border-radius:var(--r4);}
+.q-pts{font-size:.54rem;color:var(--txt-lo);}
+.q-question{font-family:var(--font-display);font-size:.92rem;color:var(--txt-hi);margin-bottom:10px;line-height:1.35;flex-shrink:0;}
+.q-options{display:flex;flex-direction:column;gap:6px;flex-shrink:0;}
+.q-btn{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--txt-med);padding:9px 12px;font-family:var(--font-mono);font-size:.7rem;line-height:1.38;text-align:left;cursor:pointer;border-radius:var(--r4);transition:all .14s;}
+.q-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold-light);transform:translateX(3px);}
+.q-letter{font-family:var(--font-display);color:var(--txt-xlo);font-size:.75rem;flex-shrink:0;padding-top:1px;}
+.q-btn.right{border-color:var(--teal);background:var(--teal-dim);color:#c2f0e0;}
+.q-btn.right .q-letter{color:var(--teal);}
+.q-btn.wrong{border-color:var(--red);background:var(--red-dim);color:#e8b4bc;opacity:.7;pointer-events:none;}
+.q-btn.chosen{border-color:var(--gold);color:var(--gold-light);background:var(--gold-dim);}
+.q-btn.dim{opacity:.28;pointer-events:none;}
+.q-btn:disabled{pointer-events:none;}
+
+/* Feedback panel — slides in, replaces options */
+#feedback-panel{display:none;flex-direction:column;height:100%;}
+#feedback-panel.show{display:flex;}
+.fb-inner{flex:1;overflow-y:auto;padding-right:4px;}
+.fb-card{padding:11px 14px;border-left:3px solid #444;font-size:.73rem;line-height:1.52;color:var(--txt-med);border-radius:0 var(--r4) var(--r4) 0;background:var(--bg-card);}
+.fb-card.good{border-color:var(--teal);background:var(--teal-dim);color:#c2f0e0;}
+.fb-card.hint{border-color:var(--gold);background:var(--gold-dim);color:var(--gold-light);}
+.fb-card.bad{border-color:var(--red);background:var(--red-dim);color:#e8b4bc;}
+.fb-card.note{border-color:var(--txt-lo);color:var(--txt-med);}
+.fb-name{font-family:var(--font-display);font-size:.6rem;letter-spacing:2px;display:block;margin-bottom:4px;}
+.hint-label{font-family:var(--font-display);font-size:.55rem;letter-spacing:2px;color:var(--gold);margin:8px 0 3px;border-top:1px dashed var(--border-soft);padding-top:7px;}
+.pts-line{font-family:var(--font-display);color:var(--teal);letter-spacing:2px;margin-bottom:5px;font-size:.72rem;}
+.fb-actions{display:flex;gap:8px;margin-top:12px;flex-shrink:0;}
+/* If user got it wrong + hint available: show retry */
+.retry-opts{display:flex;flex-direction:column;gap:5px;margin-top:10px;}
+.retry-btn{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--txt-med);padding:7px 11px;font-family:var(--font-mono);font-size:.68rem;line-height:1.35;text-align:left;cursor:pointer;border-radius:var(--r4);transition:all .14s;}
+.retry-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold-light);}
+.retry-btn.right{border-color:var(--teal);background:var(--teal-dim);color:#c2f0e0;pointer-events:none;}
+.retry-btn.wrong{border-color:var(--red);background:var(--red-dim);color:#e8b4bc;opacity:.6;pointer-events:none;}
+
+.btn-continue{background:var(--teal);color:#041a12;border:none;padding:9px 22px;font-family:var(--font-display);font-size:.76rem;letter-spacing:2px;cursor:pointer;border-radius:var(--r4);text-transform:uppercase;transition:background .14s;}
+.btn-continue:hover{background:#3de8b0;}
+.btn-continue.ghost{background:transparent;color:var(--txt-med);border:1px solid var(--border-soft);}
+
+/* Pts pop */
+.pts-pop{position:fixed;top:50%;right:80px;font-family:var(--font-display);font-size:1.4rem;color:var(--teal);letter-spacing:2px;animation:ptspop 1.5s ease-out forwards;z-index:200;pointer-events:none;}
+@keyframes ptspop{from{opacity:0;transform:translateY(10px);}15%{opacity:1;}to{opacity:0;transform:translateY(-30px);}}
+
+/* ── ÉCRANS PLEIN (reveal, bilan, fin) ─────────────── */
+.overlay{position:absolute;inset:0;background:var(--bg-mid);z-index:200;display:none;overflow-y:auto;padding:22px 28px 36px;}
+.overlay.on{display:block;animation:fadein .35s ease;}
 @keyframes fadein{from{opacity:0;}to{opacity:1;}}
-.ov-kicker{font-family:'Oswald';font-size:.66rem;letter-spacing:3px;color:#ffb020;margin-bottom:6px;}
-.ov-title{font-family:'Oswald';font-size:1.5rem;letter-spacing:1px;color:#fff;margin-bottom:14px;font-weight:600;}
+.ov-kicker{font-family:var(--font-display);font-size:.58rem;letter-spacing:3px;color:var(--gold);margin-bottom:4px;}
+.ov-title{font-family:var(--font-display);font-size:1.4rem;color:var(--txt-hi);margin-bottom:14px;font-weight:600;}
 
-/* Théorie */
-.theory-wrap{display:flex;gap:28px;max-width:960px;margin:0 auto;align-items:flex-start;}
-.theory-left{flex:0 0 200px;position:sticky;top:0;}
-.char-bruno-mini{width:180px;aspect-ratio:200/240;margin-left:10px;}
-.char-bruno-mini svg{width:100%;height:100%;display:block;}
-.theory-bubble{margin-top:14px;background:rgba(7,7,11,.96);border:2px solid #2ee6a8;border-radius:12px;padding:12px 14px;font-size:.76rem;line-height:1.45;color:#d8f5ea;position:relative;}
-.theory-bubble::after{content:'';position:absolute;top:-7px;left:40px;width:12px;height:12px;background:rgba(7,7,11,.96);border-left:2px solid #2ee6a8;border-top:2px solid #2ee6a8;transform:rotate(45deg);}
-.tb-name{display:block;font-family:'Oswald';font-size:.58rem;letter-spacing:2px;color:#2ee6a8;margin-bottom:5px;}
-.theory-right{flex:1;min-width:0;}
-.theory-count{font-family:'Oswald';font-size:.66rem;letter-spacing:3px;color:#5c5d6e;margin-bottom:10px;}
-.theory-card{background:rgba(46,230,168,.045);border-left:3px solid #2ee6a8;padding:16px 20px;margin-bottom:14px;}
-.theory-card h3{font-family:'Oswald';font-size:1.02rem;letter-spacing:1px;color:#2ee6a8;margin-bottom:10px;}
-.theory-card p{font-size:.8rem;line-height:1.6;color:#c6c8d4;margin-bottom:9px;}
-.theory-card b{color:#fff;}
-.theory-card blockquote{border-left:3px solid #ffb020;padding:8px 14px;margin:10px 0;font-style:italic;color:#e8d5ad;font-size:.8rem;background:rgba(255,176,32,.05);}
-.dd{border:1px solid;border-radius:6px;padding:10px 13px;margin:9px 0;font-size:.76rem;line-height:1.5;}
-.dd span{display:block;font-family:'Oswald';font-size:.56rem;letter-spacing:2px;margin-bottom:4px;}
-.dd.dont{border-color:rgba(255,51,85,.45);color:#e8b9c2;background:rgba(255,51,85,.04);}
-.dd.dont span{color:#ff3355;}
-.dd.do{border-color:rgba(46,230,168,.45);color:#cdeede;background:rgba(46,230,168,.04);}
-.dd.do span{color:#2ee6a8;}
-.th-nav{display:flex;gap:10px;margin-top:6px;}
-.th-btn{background:transparent;border:1px solid #333;color:#c6c8d4;padding:10px 20px;font-family:'Oswald';font-size:.72rem;letter-spacing:2px;cursor:pointer;}
-.th-btn:hover{border-color:#2ee6a8;color:#2ee6a8;}
-
-/* Révélation */
-.reveal-wrap,.bilan-wrap,.final-wrap{max-width:760px;margin:0 auto;}
-.reveal-choice{border:1px dashed #3a3a46;padding:12px 16px;color:#ffcf7d;font-size:.78rem;letter-spacing:1px;margin-bottom:14px;line-height:1.5;}
-.reveal-detail p{font-size:.8rem;line-height:1.6;color:#c6c8d4;margin-bottom:10px;}
-.reveal-detail b{color:#fff;}
-.rg-row{padding:9px 13px;border-left:3px solid;margin:7px 0;font-size:.76rem;line-height:1.5;}
-.rg-row.ok{border-color:#2ee6a8;color:#cdeede;background:rgba(46,230,168,.05);}
-.rg-row.ko{border-color:#ff3355;color:#e8b9c2;background:rgba(255,51,85,.04);}
-.reveal-common{margin-top:16px;border-top:1px solid #222;padding-top:14px;}
-.reveal-common p{font-size:.8rem;line-height:1.6;color:#c6c8d4;}
-.reveal-common b{color:#fff;}
+/* Reveal */
+.reveal-wrap,.bilan-wrap,.final-wrap{max-width:740px;margin:0 auto;}
+.reveal-choice{border:1px dashed var(--border-soft);padding:10px 14px;color:var(--gold-light);font-size:.74rem;margin-bottom:12px;border-radius:var(--r4);}
+.rg-row{padding:8px 12px;border-left:3px solid;margin:6px 0;font-size:.72rem;line-height:1.5;border-radius:0 var(--r4) var(--r4) 0;}
+.rg-row.ok{border-color:var(--teal);color:#c2f0e0;background:var(--teal-dim);}
+.rg-row.ko{border-color:var(--red);color:#e8b4bc;background:var(--red-dim);}
+.reveal-body p{font-size:.76rem;line-height:1.58;color:var(--txt-med);margin-bottom:9px;}
+.reveal-body b{color:var(--txt-hi);}
+.reveal-common{margin-top:14px;border-top:1px solid var(--border-subtle);padding-top:12px;}
+.reveal-common p{font-size:.76rem;line-height:1.58;color:var(--txt-med);}
 
 /* Bilan */
-.bilan-score{font-family:'Oswald';font-size:3rem;color:#2ee6a8;line-height:1;margin-bottom:4px;}
-.bs-max{font-family:'Oswald';font-size:.78rem;color:#5c5d6e;letter-spacing:3px;margin-bottom:20px;display:block;}
-.bilan-row{display:grid;grid-template-columns:1.2fr 70px 1.6fr;gap:14px;align-items:center;padding:11px 15px;border:1px solid #222;margin-bottom:8px;background:rgba(255,255,255,.02);}
-.br-skill{font-family:'Oswald';font-size:.82rem;letter-spacing:1px;color:#fff;}
-.br-pts{font-family:'Oswald';font-size:1.05rem;text-align:center;}
-.br-verdict{font-size:.72rem;color:#9a9baa;line-height:1.4;}
-.bilan-row.ok{border-left:3px solid #2ee6a8;} .bilan-row.ok .br-pts{color:#2ee6a8;}
-.bilan-row.mid{border-left:3px solid #ffb020;} .bilan-row.mid .br-pts{color:#ffb020;}
-.bilan-row.ko{border-left:3px solid #ff3355;} .bilan-row.ko .br-pts{color:#ff3355;}
-.bilan-revise{margin:18px 0 8px;padding:12px 15px;background:rgba(255,176,32,.05);border-left:3px solid #ffb020;font-size:.76rem;line-height:1.55;color:#e8d5ad;}
+.bilan-score{font-family:var(--font-display);font-size:3rem;color:var(--teal);line-height:1;}
+.bs-max{font-family:var(--font-display);font-size:.7rem;color:var(--txt-lo);letter-spacing:3px;margin-bottom:16px;display:block;}
+.bilan-row{display:grid;grid-template-columns:1.3fr 60px 1.6fr;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--border-subtle);margin-bottom:7px;background:var(--bg-card);border-radius:var(--r4);}
+.br-skill{font-family:var(--font-display);font-size:.78rem;color:var(--txt-hi);}
+.br-pts{font-family:var(--font-display);font-size:1rem;text-align:center;}
+.br-verdict{font-size:.68rem;color:var(--txt-lo);line-height:1.4;}
+.bilan-row.ok{border-left:3px solid var(--teal);}.bilan-row.ok .br-pts{color:var(--teal);}
+.bilan-row.mid{border-left:3px solid var(--gold);}.bilan-row.mid .br-pts{color:var(--gold);}
+.bilan-row.ko{border-left:3px solid var(--red);}.bilan-row.ko .br-pts{color:var(--red);}
+.bilan-verdict{margin:14px 0 7px;padding:11px 14px;background:var(--bg-card);border-left:3px solid var(--txt-lo);font-size:.72rem;line-height:1.55;color:var(--txt-med);border-radius:0 var(--r4) var(--r4) 0;}
+/* Profil SDR */
+.sdr-profile{margin:14px 0;padding:14px 18px;border:1px solid var(--border-soft);border-radius:var(--r8);background:var(--bg-card);}
+.sp-label{font-size:.52rem;letter-spacing:2.5px;color:var(--txt-xlo);font-family:var(--font-display);margin-bottom:3px;}
+.sp-title{font-family:var(--font-display);font-size:1.1rem;letter-spacing:1px;margin-bottom:4px;}
+.sp-desc{font-size:.72rem;color:var(--txt-med);line-height:1.5;}
+.rep-profile{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.rp-item{display:flex;align-items:center;gap:8px;}
+.rp-label{font-size:.6rem;color:var(--txt-lo);width:60px;flex-shrink:0;}
+.rp-track{flex:1;height:5px;background:var(--bg-deep);border-radius:3px;overflow:hidden;}
+.rp-fill{height:100%;border-radius:3px;}
+.rp-fill.posture{background:var(--blue);}
+.rp-fill.cadre{background:var(--gold);}
+.rp-fill.integrite{background:var(--teal);}
+.rp-fill.alliance{background:#9b7dd4;}
+/* Mémo Bruno */
+.bruno-memo{margin:12px 0;padding:14px 18px;background:var(--bg-deep);border:1px solid var(--border-subtle);border-radius:var(--r8);font-size:.7rem;line-height:1.6;color:var(--txt-med);}
+.bruno-memo-head{font-family:var(--font-display);font-size:.58rem;letter-spacing:3px;color:var(--teal);margin-bottom:6px;}
+.bruno-memo b{color:var(--txt-hi);}
 
-/* Fin */
-.final-wrap{text-align:center;padding-top:26px;}
-.final-title{font-size:2.2rem;}
-.next-ep{margin:26px auto;max-width:560px;border:1px solid #2b2b36;padding:22px 26px;background:rgba(255,51,85,.03);}
-.ne-label{font-family:'Oswald';font-size:.6rem;letter-spacing:4px;color:#ff3355;margin-bottom:8px;}
-.ne-title{font-family:'Oswald';font-size:1.25rem;color:#fff;letter-spacing:1px;margin-bottom:12px;}
-.ne-tease{font-size:.76rem;line-height:1.6;color:#9a9baa;}
+/* Final */
+.final-wrap{text-align:center;padding-top:20px;}
+.next-ep{margin:20px auto;max-width:540px;border:1px solid var(--border-soft);padding:20px 24px;background:var(--bg-card);border-radius:var(--r8);}
+.ne-label{font-family:var(--font-display);font-size:.56rem;letter-spacing:4px;color:var(--red);margin-bottom:6px;}
+.ne-title{font-family:var(--font-display);font-size:1.15rem;color:var(--txt-hi);margin-bottom:10px;}
+.ne-tease{font-size:.72rem;line-height:1.6;color:var(--txt-med);}
+/* Cliffhanger "locked" transcript */
+.transcript-locked{margin:16px auto;max-width:480px;border:1px solid var(--border-soft);border-radius:var(--r4);overflow:hidden;}
+.tr-line{padding:8px 14px;font-size:.68rem;color:var(--txt-med);border-bottom:1px solid var(--border-subtle);}
+.tr-line:last-child{border-bottom:none;}
+.tr-speaker{font-family:var(--font-display);font-size:.55rem;letter-spacing:2px;margin-bottom:2px;}
+.tr-blurred{filter:blur(4px);user-select:none;pointer-events:none;color:var(--txt-hi);}
+.tr-locked{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;background:rgba(232,68,90,.08);border-top:2px solid var(--red);}
+.tr-locked-text{font-family:var(--font-display);font-size:.7rem;letter-spacing:2px;color:var(--red);}
 
-::-webkit-scrollbar{width:5px;} ::-webkit-scrollbar-track{background:#111;} ::-webkit-scrollbar-thumb{background:#333;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg-mid);}
+::-webkit-scrollbar-thumb{background:var(--border-soft);border-radius:2px;}
 </style>
 </head>
 <body>
+<div id="shell">
 
-<div id="game-container">
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-ep">ALIZÉO · S1·E1 — LE BOUCLIER</div>
+    <div class="hud-score">Score <b id="score-val">0</b>/12</div>
+    <div class="hud-right">
+      <div class="profile-tag"><span class="profile-name" id="sdr-name-hud">Vous</span><span class="profile-title" id="sdr-title-hud">SDR</span></div>
+      <div class="hud-status"><span class="dot"></span><span id="status-lbl">OUVERTURE</span></div>
+    </div>
+  </div>
 
-    <!-- HUD -->
-    <div id="hud">
-        <div class="hud-left">ALIZÉO · SAISON 1 — ÉPISODE 1 : « LE BOUCLIER »</div>
-        <div class="hud-score">SCORE <b id="score-val">0</b>/12</div>
-        <div class="hud-status"><span class="dot"></span><span id="status-label">OUVERTURE</span></div>
+  <!-- BARRES RÉPUTATION -->
+  <div id="rep-bar">
+    <div class="rep-item">
+      <span class="rep-label">Posture</span>
+      <div class="rep-track"><div class="rep-fill posture" id="rp-posture"></div></div>
+      <span class="rep-val" id="rv-posture">—</span>
+    </div>
+    <div class="rep-item">
+      <span class="rep-label">Cadre</span>
+      <div class="rep-track"><div class="rep-fill cadre" id="rp-cadre"></div></div>
+      <span class="rep-val" id="rv-cadre">—</span>
+    </div>
+    <div class="rep-item">
+      <span class="rep-label">Intégrité</span>
+      <div class="rep-track"><div class="rep-fill integrite" id="rp-integrite"></div></div>
+      <span class="rep-val" id="rv-integrite">—</span>
+    </div>
+    <div class="rep-item">
+      <span class="rep-label">Alliance</span>
+      <div class="rep-track"><div class="rep-fill alliance" id="rp-alliance"></div></div>
+      <span class="rep-val" id="rv-alliance">—</span>
+    </div>
+  </div>
+
+  <!-- SCÈNE -->
+  <div id="stage">
+    <div class="panel" id="pl">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fenêtres immeubles arrière -->
+        <rect x="28" y="32" width="220" height="195" rx="3" fill="#0e1726" stroke="#1d2a3a" stroke-width="2"/>
+        <line x1="138" y1="32" x2="138" y2="227" stroke="#1d2a3a" stroke-width="2"/>
+        <line x1="28" y1="130" x2="248" y2="130" stroke="#1d2a3a" stroke-width="2"/>
+        <g fill="#0c1220"><rect x="38" y="78" width="36" height="140"/><rect x="88" y="108" width="30" height="110"/><rect x="152" y="68" width="42" height="150"/><rect x="202" y="118" width="32" height="100"/></g>
+        <!-- Lumières fenêtres -->
+        <g fill="#e8c070" opacity=".7"><circle cx="54" cy="58" r="2"/><circle cx="78" cy="72" r="2"/><circle cx="108" cy="56" r="2"/><circle cx="154" cy="66" r="2"/><circle cx="178" cy="52" r="2"/><circle cx="204" cy="78" r="2"/><circle cx="94" cy="96" r="2"/><circle cx="162" cy="92" r="2"/><circle cx="214" cy="58" r="2"/><circle cx="62" cy="148" r="2"/><circle cx="122" cy="158" r="2"/><circle cx="192" cy="142" r="2"/></g>
+        <!-- Bureau Lucas -->
+        <rect x="60" y="324" width="120" height="68" rx="5" fill="#1a2030" stroke="#28344a" stroke-width="1.5"/>
+        <rect x="68" y="332" width="104" height="52" rx="3" fill="#232e44"/>
+        <rect x="76" y="340" width="36" height="6" rx="2" fill="#d4a843"/>
+        <rect x="76" y="352" width="58" height="4" rx="2" fill="#5ba3e0" opacity=".7"/>
+        <rect x="76" y="362" width="44" height="4" rx="2" fill="#5ba3e0" opacity=".4"/>
+        <rect x="52" y="390" width="136" height="8" rx="3" fill="#28344a"/>
+        <!-- Téléphone Lucas -->
+        <rect x="210" y="358" width="26" height="32" rx="4" fill="#3a4662"/>
+        <path d="M236 364 q10 7 0 18" stroke="#3a4662" stroke-width="5" fill="none"/>
+        <!-- Sol, plante -->
+        <rect x="0" y="398" width="400" height="14" fill="#1a1e2a"/>
+        <rect x="0" y="412" width="400" height="88" fill="#14171f"/>
+        <path d="M44 398 Q30 366 18 378 Q30 378 42 398" fill="#2a5a3a"/>
+        <path d="M44 398 Q58 358 70 370 Q56 374 46 398" fill="#3a6e4a"/>
+        <circle cx="44" cy="400" r="7" fill="#3a3228"/>
+      </svg>
+      <div class="ts-label" id="ts-l">OPEN SPACE ALIZÉO — 18H47</div>
+    </div>
+    <div class="panel" id="pr">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <!-- Vue ville de nuit -->
+        <rect x="206" y="26" width="170" height="210" rx="3" fill="#0a1018" stroke="#1e2c38" stroke-width="2"/>
+        <g fill="#08101a"><rect x="220" y="120" width="38" height="115"/><rect x="268" y="88" width="32" height="147"/><rect x="310" y="128" width="46" height="107"/></g>
+        <g fill="#6ab8e8" opacity=".65"><circle cx="232" cy="78" r="1.8"/><circle cx="250" cy="98" r="1.8"/><circle cx="282" cy="110" r="1.8"/><circle cx="298" cy="68" r="1.8"/><circle cx="324" cy="148" r="1.8"/><circle cx="340" cy="94" r="1.8"/></g>
+        <!-- Bureau direction -->
+        <rect x="226" y="318" width="130" height="74" rx="4" fill="#121820" stroke="#1e2c38" stroke-width="1.5"/>
+        <rect x="234" y="326" width="114" height="58" rx="2" fill="#192436"/>
+        <rect x="242" y="334" width="44" height="5" rx="2" fill="#5ba3e0" opacity=".75"/>
+        <rect x="242" y="345" width="76" height="4" rx="2" fill="#5ba3e0" opacity=".45"/>
+        <rect x="242" y="355" width="60" height="4" rx="2" fill="#5ba3e0" opacity=".3"/>
+        <rect x="276" y="390" width="22" height="8" fill="#1a2030"/>
+        <rect x="258" y="396" width="58" height="5" rx="2" fill="#1a2030"/>
+        <!-- Téléphone Nadine (sonnant) -->
+        <rect x="94" y="350" width="76" height="36" rx="7" fill="#101318" stroke="#1e2c38" stroke-width="1.5"/>
+        <rect x="102" y="356" width="28" height="8" rx="2" fill="#1a2432"/>
+        <circle id="phone-led" cx="152" cy="360" r="4" fill="#e8445a" style="animation:ledslow 2.8s infinite;"/>
+        <!-- Plaque Roussel -->
+        <rect x="228" y="404" width="128" height="20" rx="3" fill="#191410" stroke="#2c2018" stroke-width="1"/>
+        <text x="292" y="418" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e8850" text-anchor="middle" letter-spacing="1">GROUPE ROUSSEL</text>
+        <!-- Sol -->
+        <rect x="0" y="398" width="400" height="14" fill="#2a1c14"/>
+        <rect x="0" y="412" width="400" height="88" fill="#1c130e"/>
+      </svg>
+      <div class="ts-label" id="ts-r">DIRECTION GÉN. — 18H47</div>
     </div>
 
-    <!-- SCÈNE -->
-    <div id="stage">
-        <!-- Panneau gauche : open space Alizéo -->
-        <div class="panel" id="panel-left">
-            <svg class="decor" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                <rect x="30" y="36" width="210" height="180" rx="4" fill="#0c1420" stroke="#232b3a" stroke-width="3"/>
-                <line x1="135" y1="36" x2="135" y2="216" stroke="#232b3a" stroke-width="3"/>
-                <line x1="30" y1="126" x2="240" y2="126" stroke="#232b3a" stroke-width="3"/>
-                <g fill="#0a101b">
-                    <rect x="40" y="80" width="34" height="136"/><rect x="86" y="110" width="28" height="106"/>
-                    <rect x="150" y="70" width="40" height="146"/><rect x="200" y="120" width="30" height="96"/>
-                </g>
-                <g fill="#f4b860" opacity=".85">
-                    <circle cx="55" cy="60" r="2"/><circle cx="80" cy="75" r="2"/><circle cx="110" cy="58" r="2"/>
-                    <circle cx="150" cy="70" r="2"/><circle cx="175" cy="55" r="2"/><circle cx="200" cy="80" r="2"/>
-                    <circle cx="95" cy="100" r="2"/><circle cx="160" cy="95" r="2"/><circle cx="215" cy="60" r="2"/>
-                    <circle cx="60" cy="150" r="2"/><circle cx="120" cy="160" r="2"/><circle cx="190" cy="145" r="2"/>
-                    <circle cx="210" cy="170" r="2"/><circle cx="70" cy="190" r="2"/><circle cx="140" cy="185" r="2"/>
-                </g>
-                <rect x="290" y="60" width="86" height="34" rx="6" fill="#0d1119" stroke="#232b3a" stroke-width="2"/>
-                <text x="333" y="83" font-family="JetBrains Mono, monospace" font-size="17" fill="#ffb020" text-anchor="middle">18:47</text>
-                <rect x="296" y="130" width="70" height="92" rx="3" fill="#11151f" stroke="#232b3a" stroke-width="2"/>
-                <circle cx="331" cy="160" r="14" fill="none" stroke="#39445a" stroke-width="3"/>
-                <line x1="318" y1="198" x2="344" y2="198" stroke="#39445a" stroke-width="3"/>
-                <rect x="0" y="392" width="400" height="14" fill="#20242e"/>
-                <rect x="0" y="406" width="400" height="94" fill="#141822"/>
-                <rect x="70" y="330" width="110" height="64" rx="6" fill="#1a1f2b" stroke="#2b3345" stroke-width="2"/>
-                <rect x="78" y="338" width="94" height="48" rx="3" fill="#26314a"/>
-                <g fill="#ffb020">
-                    <rect x="86" y="346" width="30" height="6" rx="2"/>
-                    <rect x="86" y="358" width="52" height="4" rx="2" opacity=".6"/>
-                    <rect x="86" y="368" width="40" height="4" rx="2" opacity=".4"/>
-                </g>
-                <rect x="62" y="392" width="126" height="8" rx="3" fill="#262c3a"/>
-                <rect x="216" y="362" width="24" height="30" rx="4" fill="#374059"/>
-                <path d="M240 368 q10 6 0 16" stroke="#374059" stroke-width="4" fill="none"/>
-                <path d="M222 356 q3 -6 0 -11 M232 356 q3 -6 0 -11" stroke="#5c6478" stroke-width="2" fill="none"/>
-                <g transform="rotate(-6 300 380)">
-                    <rect x="286" y="366" width="30" height="30" fill="#e8c766" opacity=".85"/>
-                    <line x1="292" y1="376" x2="308" y2="376" stroke="#8a7434" stroke-width="2"/>
-                    <line x1="292" y1="384" x2="304" y2="384" stroke="#8a7434" stroke-width="2"/>
-                </g>
-                <g transform="rotate(5 340 400)">
-                    <rect x="326" y="386" width="28" height="28" fill="#7fb0d8" opacity=".7"/>
-                    <line x1="332" y1="396" x2="346" y2="396" stroke="#3d5a70" stroke-width="2"/>
-                </g>
-                <path d="M30 392 L58 392 L52 424 L36 424 Z" fill="#3d2f26"/>
-                <path d="M44 392 Q30 360 18 372 Q30 372 40 392" fill="#2e5a3f"/>
-                <path d="M44 392 Q58 356 68 366 Q56 370 46 392" fill="#3a6b4c"/>
-            </svg>
-            <div class="ts-label" id="ts-left">OPEN SPACE ALIZÉO — 18H47</div>
+    <!-- Personnages -->
+    <div class="char" id="c-lucas"></div>
+    <div class="char" id="c-nadine"></div>
+    <div class="char" id="c-bruno"></div>
+    <div class="char" id="c-roussel"></div>
+    <!-- Bruno réaction mini -->
+    <div id="bruno-react"></div>
+
+    <!-- Bulles -->
+    <div class="bubble" id="bl"><div class="b-speaker"></div><div class="b-text"></div></div>
+    <div class="bubble" id="br"><div class="b-speaker"></div><div class="b-text"></div></div>
+    <div class="bubble" id="bc"><div class="b-speaker"></div><div class="b-text"></div></div>
+    <!-- Voix off -->
+    <div id="voff"><span id="voff-text"></span></div>
+    <div id="click-hint">CLIQUER POUR AVANCER ▸</div>
+    <div id="clicker"></div>
+
+    <!-- Freeze théorie -->
+    <div id="freeze-overlay">
+      <div class="freeze-inner">
+        <div class="freeze-char" id="freeze-char"></div>
+        <div class="freeze-bubble">
+          <div class="theory-kicker" id="th-kicker"></div>
+          <div class="theory-title" id="th-title"></div>
+          <div class="theory-count" id="th-count"></div>
+          <div class="theory-body" id="th-body"></div>
+          <div class="theory-nav">
+            <button class="th-btn" id="th-prev" onclick="thPrev()">◂ Précédent</button>
+            <button class="th-btn" id="th-next" onclick="thNext()">Suivant ▸</button>
+          </div>
         </div>
-
-        <!-- Panneau droit : direction générale Groupe Roussel -->
-        <div class="panel" id="panel-right">
-            <svg class="decor" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                <rect x="210" y="30" width="160" height="200" rx="4" fill="#0a1118" stroke="#243038" stroke-width="3"/>
-                <g fill="#080d13">
-                    <rect x="222" y="120" width="36" height="110"/><rect x="268" y="90" width="30" height="140"/>
-                    <rect x="308" y="130" width="44" height="100"/><rect x="228" y="60" width="26" height="40"/>
-                </g>
-                <g fill="#79b8d8" opacity=".75">
-                    <circle cx="234" cy="80" r="1.8"/><circle cx="252" cy="100" r="1.8"/><circle cx="280" cy="112" r="1.8"/>
-                    <circle cx="296" cy="70" r="1.8"/><circle cx="322" cy="150" r="1.8"/><circle cx="340" cy="96" r="1.8"/>
-                    <circle cx="238" cy="150" r="1.8"/><circle cx="288" cy="160" r="1.8"/><circle cx="352" cy="180" r="1.8"/>
-                </g>
-                <rect x="52" y="52" width="100" height="76" rx="3" fill="#10161d" stroke="#2c3a44" stroke-width="3"/>
-                <circle cx="102" cy="64" r="8" fill="none" stroke="#b8a76a" stroke-width="2"/>
-                <line x1="66" y1="74" x2="138" y2="74" stroke="#3d5261" stroke-width="3"/>
-                <line x1="72" y1="90" x2="132" y2="90" stroke="#3d5261" stroke-width="2"/>
-                <line x1="80" y1="102" x2="124" y2="102" stroke="#3d5261" stroke-width="2"/>
-                <rect x="60" y="180" width="8" height="90" fill="#22282e"/>
-                <path d="M40 168 L92 168 L80 140 L52 140 Z" fill="#2c333b"/>
-                <ellipse cx="66" cy="180" rx="34" ry="10" fill="#f4d9a0" opacity=".12"/>
-                <rect x="0" y="392" width="400" height="14" fill="#3a2c22"/>
-                <rect x="0" y="406" width="400" height="94" fill="#241a13"/>
-                <rect x="228" y="316" width="120" height="70" rx="5" fill="#141a21" stroke="#2c3a44" stroke-width="2"/>
-                <rect x="236" y="324" width="104" height="54" rx="2" fill="#1d3040"/>
-                <g fill="#4da3ff" opacity=".7">
-                    <rect x="244" y="332" width="40" height="5" rx="2"/>
-                    <rect x="244" y="344" width="70" height="4" rx="2" opacity=".5"/>
-                    <rect x="244" y="354" width="56" height="4" rx="2" opacity=".35"/>
-                </g>
-                <rect x="278" y="386" width="20" height="8" fill="#22282e"/>
-                <rect x="262" y="392" width="52" height="6" rx="2" fill="#22282e"/>
-                <rect x="96" y="352" width="72" height="34" rx="8" fill="#101318" stroke="#2c3a44" stroke-width="2"/>
-                <rect x="104" y="358" width="26" height="8" rx="2" fill="#1d2c38"/>
-                <circle class="phone-led" cx="150" cy="362" r="3.5" fill="#ff3355"/>
-                <rect x="90" y="336" width="84" height="14" rx="7" fill="#181d24" transform="rotate(-4 132 343)"/>
-                <rect x="230" y="398" width="120" height="20" rx="3" fill="#1a1410" stroke="#3a2c22" stroke-width="2"/>
-                <text x="290" y="412" font-family="JetBrains Mono, monospace" font-size="10" fill="#b8a76a" text-anchor="middle" letter-spacing="2">GROUPE ROUSSEL</text>
-                <rect x="30" y="380" width="52" height="12" rx="2" fill="#d8d5c8" opacity=".8" transform="rotate(-4 56 386)"/>
-                <rect x="36" y="372" width="48" height="12" rx="2" fill="#c9c6ba" opacity=".8" transform="rotate(2 60 378)"/>
-            </svg>
-            <div class="ts-label" id="ts-right">DIRECTION GÉNÉRALE — 18H47</div>
-        </div>
-
-        <!-- Personnages -->
-        <div class="char" id="char-lucas"><div class="slot"></div></div>
-        <div class="char" id="char-nadine"><div class="slot"></div></div>
-        <div class="char" id="char-bruno"><div class="slot"></div></div>
-        <div class="char" id="char-roussel"><div class="slot"></div></div>
-
-        <!-- Bulles -->
-        <div class="bubble" id="bubble-left"><div class="b-speaker"></div><div class="b-text"></div></div>
-        <div class="bubble" id="bubble-right"><div class="b-speaker"></div><div class="b-text"></div></div>
-        <div class="bubble" id="bubble-center"><div class="b-speaker"></div><div class="b-text"></div></div>
-
-        <!-- Voix off -->
-        <div id="voff"><span id="voff-text"></span></div>
-
-        <div id="stage-hint">CLIQUER POUR AVANCER ▸</div>
-        <div id="click-catcher"></div>
+      </div>
     </div>
+  </div>
 
-    <!-- ZONE QCM -->
-    <div id="interaction"><div id="zone"></div></div>
-
-    <!-- ÉCRAN THÉORIE -->
-    <div class="overlay-screen" id="theory-screen">
-        <div class="ov-kicker">ÉTAPE 3 — LE BRIEFING DU MENTOR</div>
-        <h2 class="ov-title">Ce qui se passe vraiment de l'autre côté du fil</h2>
-        <div class="theory-wrap">
-            <div class="theory-left">
-                <div class="char-bruno-mini"><div class="slot"></div></div>
-                <div class="theory-bubble"><span class="tb-name">BRUNO — À RETENIR</span><span id="tb-text"></span></div>
-            </div>
-            <div class="theory-right">
-                <div class="theory-count" id="theory-count"></div>
-                <div class="theory-card" id="theory-card-slot"></div>
-                <div class="th-nav">
-                    <button class="th-btn" id="th-prev" onclick="thPrev()">◂ PRÉCÉDENT</button>
-                    <button class="th-btn" id="th-next" onclick="thNext()">SUIVANT ▸</button>
-                </div>
-            </div>
-        </div>
+  <!-- INTERACTION -->
+  <div id="interaction">
+    <div id="izone">
+      <div class="idle-msg">— SCÈNE EN COURS —</div>
     </div>
+    <!-- Feedback panel (overlay sans scroll, sur la zone) -->
+    <div id="feedback-panel"></div>
+  </div>
 
-    <!-- ÉCRAN RÉVÉLATION -->
-    <div class="overlay-screen" id="reveal-screen">
-        <div class="reveal-wrap">
-            <div class="ov-kicker">ÉTAPE 4 — LA RÉPONSE À LA QUESTION D'OUVERTURE</div>
-            <h2 class="ov-title">« Pourquoi neuf appels sur dix sont-ils filtrés ? »</h2>
-            <div id="reveal-choice" class="reveal-choice"></div>
-            <div id="reveal-detail" class="reveal-detail"></div>
-            <div class="reveal-common"><p>Retenez la nuance : une position basse ne se corrige pas avec un meilleur discours — elle se corrige avec un <b>meilleur cadre</b>. C'est tout l'objet du cadrage administratif. Et Lucas va l'appliquer… maintenant.</p></div>
-            <button class="btn-continue big" onclick="startReplay()">LE LENDEMAIN, 9H12 ▸</button>
-        </div>
+  <!-- OVERLAYS -->
+  <div class="overlay" id="ov-reveal">
+    <div class="reveal-wrap">
+      <div class="ov-kicker">Réponse à votre question d'ouverture</div>
+      <h2 class="ov-title">Pourquoi neuf appels sur dix sont-ils filtrés ?</h2>
+      <div id="rv-choice" class="reveal-choice"></div>
+      <div id="rv-body" class="reveal-body"></div>
+      <div class="reveal-common"><p>Retenez l'essentiel : une posture basse ne se corrige pas avec un meilleur discours. Elle se corrige avec un <b>meilleur cadre</b>. Lucas va l'appliquer — dès maintenant.</p></div>
+      <div style="margin-top:16px;"><button class="btn-continue" onclick="startReplay()">Le lendemain, 9h12 ▸</button></div>
     </div>
+  </div>
 
-    <!-- ÉCRAN BILAN -->
-    <div class="overlay-screen" id="bilan-screen">
-        <div class="bilan-wrap">
-            <div class="ov-kicker">ÉTAPE 6 — BILAN PERSONNALISÉ</div>
-            <h2 class="ov-title" id="bilan-title"></h2>
-            <div class="bilan-score" id="bilan-pts">0</div>
-            <span class="bs-max">POINTS SUR 12</span>
-            <div id="bilan-rows"></div>
-            <p class="bilan-revise" id="bilan-revise"></p>
-            <button class="btn-continue big" onclick="cliffhanger()">10H30 — LA SUITE ▸</button>
-        </div>
+  <div class="overlay" id="ov-bilan">
+    <div class="bilan-wrap">
+      <div class="ov-kicker">Bilan personnalisé</div>
+      <h2 class="ov-title" id="bil-title"></h2>
+      <div class="bilan-score" id="bil-pts">0</div>
+      <span class="bs-max">points sur 12</span>
+      <div class="sdr-profile">
+        <div class="sp-label">PROFIL SDR — ÉPISODE 1</div>
+        <div class="sp-title" id="sdr-profile-title"></div>
+        <div class="sp-desc" id="sdr-profile-desc"></div>
+        <div class="rep-profile" id="rep-profile-bars"></div>
+      </div>
+      <div id="bil-rows"></div>
+      <div class="bruno-memo" id="bruno-memo-text"></div>
+      <div style="margin-top:14px;"><button class="btn-continue" onclick="cliffhanger()">10h30 — La suite ▸</button></div>
     </div>
+  </div>
 
-    <!-- ÉCRAN FINAL -->
-    <div class="overlay-screen" id="final-screen">
-        <div class="final-wrap">
-            <div class="ov-kicker" style="color:#ff3355;">FIN DE L'ÉPISODE 1</div>
-            <h2 class="ov-title final-title">« LE BOUCLIER »</h2>
-            <div class="next-ep">
-                <div class="ne-label">PROCHAINEMENT</div>
-                <div class="ne-title">ÉPISODE 2 — LES QUINZE PREMIÈRES SECONDES</div>
-                <p class="ne-tease">Lucien Roussel a une règle, et elle ne se négocie pas : quinze secondes pour lui donner envie d'écouter la seizième. Ceux qui récitent décrochent. Ceux qui intriguent continuent. Nouvelle erreur à éviter : la phrase d'ouverture que tout le monde prononce — et le réflexe de rejet qu'elle déclenche instantanément.</p>
-            </div>
-            <button class="btn-continue big ghost" onclick="location.reload()">↺ REVOIR L'ÉPISODE</button>
+  <div class="overlay" id="ov-final">
+    <div class="final-wrap">
+      <div class="ov-kicker" style="color:var(--red);">Fin de l'épisode 1</div>
+      <h2 class="ov-title" style="font-size:2rem;">« Le Bouclier »</h2>
+      <div class="next-ep">
+        <div class="ne-label">Prochainement</div>
+        <div class="ne-title">Épisode 2 — Les quinze premières secondes</div>
+        <p class="ne-tease">Roussel a une règle, et elle ne se négocie pas : quinze secondes pour lui donner envie d'écouter la seizième. Ceux qui récitent décrochent. Ceux qui intriguent continuent. L'erreur que tout le monde fait — et le réflexe de rejet qu'elle déclenche instantanément.</p>
+      </div>
+      <div class="transcript-locked">
+        <div class="tr-line"><div class="tr-speaker" style="color:var(--gold);">LUCAS</div><div>Monsieur Roussel, bonjour. Je vous appelle au sujet de…</div></div>
+        <div class="tr-line"><div class="tr-speaker" style="color:var(--red);">M. ROUSSEL</div><div class="tr-blurred">— Ah, encore un qui commence par "je vous appelle au sujet de". Vous avez dix secondes.</div></div>
+        <div class="tr-line"><div class="tr-speaker" style="color:var(--gold);">LUCAS</div><div class="tr-blurred">— Vos ateliers perdent… je veux dire, j'ai calculé que vous pourriez…</div></div>
+        <div class="tr-locked">
+          <span class="tr-locked-text">⊘ ACCÈS REFUSÉ — ÉPISODE 2 VERROUILLÉ</span>
         </div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;">
+        <button class="btn-continue ghost" onclick="location.reload()">↺ Revoir l'épisode</button>
+      </div>
     </div>
+  </div>
 
 </div>
 
+<style>
+@keyframes ledslow{0%,100%{opacity:.2;}50%{opacity:.9;}}
+</style>
+
 <script>
-/* =========================================================
-   PERSONNAGES (SVG)
-========================================================= */
-const SVG_LUCAS = `
-<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-  <path d="M38 240 L38 206 Q38 178 66 168 L134 168 Q162 178 162 206 L162 240 Z" fill="#232c40"/>
-  <path d="M86 168 L100 186 L114 168 L108 164 L100 178 L92 164 Z" fill="#31405e"/>
+/* ═══════════════════════════════════════════════════
+   SVG PERSONNAGES
+═══════════════════════════════════════════════════ */
+const SVG = {
+LUCAS:`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+  <path d="M38 240 L38 206 Q38 178 66 168 L134 168 Q162 178 162 206 L162 240 Z" fill="#252e45"/>
+  <path d="M86 168 L100 186 L114 168 L108 164 L100 178 L92 164 Z" fill="#334060"/>
   <rect x="89" y="140" width="22" height="32" rx="8" fill="#e0ac7d"/>
   <ellipse cx="58" cy="112" rx="8" ry="11" fill="#e0ac7d"/>
   <ellipse cx="142" cy="112" rx="8" ry="11" fill="#e0ac7d"/>
@@ -394,636 +483,790 @@ const SVG_LUCAS = `
   <ellipse cx="58" cy="116" rx="10" ry="13" fill="#cdd2dd"/>
   <path d="M62 128 Q76 156 98 152" stroke="#cdd2dd" stroke-width="4" fill="none" stroke-linecap="round"/>
   <circle cx="100" cy="152" r="6" fill="#cdd2dd"/>
-  <g class="brows-neutral">
-    <path d="M76 96 q10 -4 20 0" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M104 96 q10 -4 20 0" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </g>
-  <g class="brows-stressed">
-    <path d="M78 90 q8 -4 16 4" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M106 94 q8 -8 16 -4" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </g>
-  <g class="brows-confident">
-    <path d="M76 94 h20" stroke="#26262e" stroke-width="4" stroke-linecap="round"/>
-    <path d="M104 92 h20" stroke="#26262e" stroke-width="4" stroke-linecap="round"/>
-  </g>
+  <g class="brows-n"><path d="M76 96 q10 -4 20 0" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M104 96 q10 -4 20 0" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  <g class="brows-s"><path d="M78 90 q8 -4 16 4" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M106 94 q8 -8 16 -4" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  <g class="brows-c"><path d="M76 94 h20" stroke="#26262e" stroke-width="4" stroke-linecap="round"/><path d="M104 92 h20" stroke="#26262e" stroke-width="4" stroke-linecap="round"/></g>
   <ellipse cx="86" cy="108" rx="5" ry="6" fill="#1c1c24"/>
   <ellipse cx="114" cy="108" rx="5" ry="6" fill="#1c1c24"/>
   <path d="M100 112 q4 8 -2 12" stroke="#c98d5f" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <path class="mouth-neutral" d="M90 134 q10 4 20 0" stroke="#7a4a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path class="mouth-n" d="M90 134 q10 4 20 0" stroke="#7a4a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>
   <path class="mouth-sad" d="M90 138 q10 -6 20 0" stroke="#7a4a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  <path class="mouth-smile" d="M88 130 q12 9 24 0" stroke="#7a4a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path class="mouth-ok" d="M88 130 q12 9 24 0" stroke="#7a4a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>
   <path class="sweat" d="M146 82 q7 11 0 16 q-7 -5 0 -16" fill="#7fd4ff"/>
-</svg>`;
-
-const SVG_NADINE = `
-<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-  <path d="M34 240 L34 208 Q34 180 62 170 L138 170 Q166 180 166 208 L166 240 Z" fill="#2c3340"/>
-  <path d="M84 170 L100 200 L116 170 L110 166 L100 188 L90 166 Z" fill="#3d4657"/>
+</svg>`,
+NADINE:`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+  <path d="M34 240 L34 208 Q34 180 62 170 L138 170 Q166 180 166 208 L166 240 Z" fill="#2a3240"/>
+  <path d="M84 170 L100 200 L116 170 L110 166 L100 188 L90 166 Z" fill="#3a4455"/>
   <path d="M90 170 L100 196 L110 170 Z" fill="#e9e9ef"/>
   <rect x="90" y="142" width="20" height="30" rx="8" fill="#e6bd97"/>
   <ellipse cx="100" cy="106" rx="42" ry="48" fill="#f0c8a4"/>
-  <path d="M58 106 Q54 54 100 52 Q146 54 142 106 Q140 66 100 66 Q60 66 58 106 Z" fill="#57504a"/>
-  <circle cx="100" cy="50" r="13" fill="#57504a"/>
-  <circle cx="60" cy="124" r="3" fill="#e8e8f0"/>
-  <circle cx="140" cy="124" r="3" fill="#e8e8f0"/>
-  <path d="M74 92 q12 2 18 6" stroke="#57504a" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M126 92 q-12 2 -18 6" stroke="#57504a" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <circle cx="84" cy="106" r="14" fill="none" stroke="#d7dbe2" stroke-width="2.5"/>
-  <circle cx="116" cy="106" r="14" fill="none" stroke="#d7dbe2" stroke-width="2.5"/>
-  <path d="M98 106 L102 106" stroke="#d7dbe2" stroke-width="2.5"/>
+  <path d="M58 106 Q54 54 100 52 Q146 54 142 106 Q140 66 100 66 Q60 66 58 106 Z" fill="#4e4842"/>
+  <circle cx="100" cy="50" r="13" fill="#4e4842"/>
+  <circle cx="60" cy="124" r="3" fill="#e0e0ea"/>
+  <circle cx="140" cy="124" r="3" fill="#e0e0ea"/>
+  <path d="M74 92 q12 2 18 6" stroke="#4e4842" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M126 92 q-12 2 -18 6" stroke="#4e4842" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="84" cy="106" r="14" fill="none" stroke="#cdd2dc" stroke-width="2.5"/>
+  <circle cx="116" cy="106" r="14" fill="none" stroke="#cdd2dc" stroke-width="2.5"/>
+  <path d="M98 106 L102 106" stroke="#cdd2dc" stroke-width="2.5"/>
   <ellipse cx="84" cy="106" rx="4" ry="5" fill="#2a2a32"/>
   <ellipse cx="116" cy="106" rx="4" ry="5" fill="#2a2a32"/>
   <path d="M100 112 q3 8 -2 11" stroke="#cf9a72" stroke-width="3" fill="none" stroke-linecap="round"/>
   <path class="mouth-stern" d="M90 136 L110 136" stroke="#8a4a48" stroke-width="3.5" stroke-linecap="round"/>
   <path class="mouth-smile" d="M88 132 q12 8 24 0" stroke="#8a4a48" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  <path d="M162 236 Q182 206 172 168" stroke="#2c3340" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <path d="M162 236 Q182 206 172 168" stroke="#2a3240" stroke-width="20" fill="none" stroke-linecap="round"/>
   <circle cx="171" cy="162" r="9" fill="#f0c8a4"/>
-  <rect x="148" y="124" width="42" height="18" rx="9" fill="#15151d" transform="rotate(14 169 133)"/>
-</svg>`;
-
-const SVG_BRUNO = `
-<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-  <path d="M36 240 L36 206 Q36 178 64 168 L136 168 Q164 178 164 206 L164 240 Z" fill="#3a4234"/>
-  <path d="M86 168 L100 192 L114 168 L106 165 L100 180 L94 165 Z" fill="#4a5242"/>
-  <path d="M92 168 L100 186 L108 168 Z" fill="#d9d3c4"/>
+  <rect x="148" y="124" width="42" height="18" rx="9" fill="#16161e" transform="rotate(14 169 133)"/>
+</svg>`,
+BRUNO:`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+  <path d="M36 240 L36 206 Q36 178 64 168 L136 168 Q164 178 164 206 L164 240 Z" fill="#38403a"/>
+  <path d="M86 168 L100 192 L114 168 L106 165 L100 180 L94 165 Z" fill="#484e42"/>
+  <path d="M92 168 L100 186 L108 168 Z" fill="#d8d2c2"/>
   <rect x="89" y="140" width="22" height="30" rx="8" fill="#cf9a6c"/>
   <ellipse cx="100" cy="106" rx="43" ry="49" fill="#dfa977"/>
-  <path d="M57 102 Q56 52 100 50 Q144 52 143 102 Q140 70 100 68 Q60 70 57 102 Z" fill="#8e8e96"/>
-  <path d="M57 102 Q56 52 100 50 Q78 54 66 76 Q59 88 57 102 Z" fill="#5c5c64"/>
-  <path d="M57 104 Q58 148 100 152 Q142 148 143 104 Q143 132 122 142 Q110 150 100 149 Q90 150 78 142 Q57 132 57 104 Z" fill="#77777f"/>
+  <path d="M57 102 Q56 52 100 50 Q144 52 143 102 Q140 70 100 68 Q60 70 57 102 Z" fill="#8a8a92"/>
+  <path d="M57 102 Q56 52 100 50 Q78 54 66 76 Q59 88 57 102 Z" fill="#5a5a62"/>
+  <path d="M57 104 Q58 148 100 152 Q142 148 143 104 Q143 132 122 142 Q110 150 100 149 Q90 150 78 142 Q57 132 57 104 Z" fill="#75757d"/>
   <ellipse cx="57" cy="110" rx="8" ry="11" fill="#dfa977"/>
   <ellipse cx="143" cy="110" rx="8" ry="11" fill="#dfa977"/>
-  <path d="M74 92 q10 -5 20 -1" stroke="#6a6a72" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  <path d="M106 87 q10 -4 20 3" stroke="#6a6a72" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M74 92 q10 -5 20 -1" stroke="#686870" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M106 87 q10 -4 20 3" stroke="#686870" stroke-width="4.5" fill="none" stroke-linecap="round"/>
   <ellipse cx="86" cy="105" rx="5" ry="5.5" fill="#20202a"/>
   <ellipse cx="114" cy="105" rx="5" ry="5.5" fill="#20202a"/>
   <path d="M100 108 q5 10 -3 14" stroke="#b57e50" stroke-width="3" fill="none" stroke-linecap="round"/>
   <path d="M88 137 q14 9 26 -2" stroke="#4a3428" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  <path d="M36 216 Q60 238 86 226" stroke="#3a4234" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="M36 216 Q60 238 86 226" stroke="#38403a" stroke-width="18" fill="none" stroke-linecap="round"/>
   <circle cx="90" cy="224" r="8" fill="#dfa977"/>
-  <rect x="80" y="206" width="26" height="20" rx="4" fill="#c96f4a"/>
-  <path d="M106 210 q9 4 0 11" stroke="#c96f4a" stroke-width="4" fill="none"/>
-  <path d="M86 200 q3 -6 0 -11 M96 200 q3 -6 0 -11" stroke="#9aa0a8" stroke-width="2" fill="none" opacity=".7"/>
-</svg>`;
-
-const SVG_ROUSSEL = `
-<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-  <path d="M30 240 L30 210 Q30 182 60 172 L140 172 Q170 182 170 210 L170 240 Z" fill="#0c0c13"/>
-  <rect x="88" y="142" width="24" height="32" fill="#0c0c13"/>
-  <ellipse cx="100" cy="104" rx="45" ry="52" fill="#0c0c13"/>
-  <path d="M54 100 Q52 46 100 44 Q148 46 146 100 Q144 64 100 62 Q56 64 54 100 Z" fill="#0c0c13"/>
-  <path d="M145 98 Q146 46 100 44 Q122 50 132 64 Q143 78 145 102 Z" fill="#ff3355" opacity=".85"/>
-  <path d="M170 216 Q170 186 142 174 L147 169 Q172 183 174 217 Z" fill="#ff3355" opacity=".8"/>
-  <path d="M54 100 Q52 48 100 44 Q84 50 74 64 Q60 80 56 100 Z" fill="#ff3355" opacity=".28"/>
-  <ellipse cx="86" cy="110" rx="3.5" ry="4.5" fill="#ff3355" opacity=".75"/>
-  <ellipse cx="114" cy="110" rx="3.5" ry="4.5" fill="#ff3355" opacity=".75"/>
-</svg>`;
-
-/* =========================================================
-   ÉTAT & SPEAKERS
-========================================================= */
-const SPEAKERS = {
-  LUCAS:{color:"#ffb020",label:"LUCAS MOREAU — SDR, ALIZÉO",short:"LUCAS"},
-  NADINE:{color:"#4da3ff",label:"NADINE FABRE — ASSISTANTE DE DIRECTION",short:"NADINE"},
-  BRUNO:{color:"#2ee6a8",label:"BRUNO — VOTRE MENTOR",short:"BRUNO"},
-  ROUSSEL:{color:"#ff3355",label:"M. ROUSSEL — GROUPE ROUSSEL",short:"M. ROUSSEL"}
+  <rect x="80" y="206" width="26" height="20" rx="4" fill="#c06840"/>
+  <path d="M106 210 q9 4 0 11" stroke="#c06840" stroke-width="4" fill="none"/>
+  <path d="M86 200 q3 -6 0 -11 M96 200 q3 -6 0 -11" stroke="#98a0a8" stroke-width="2" fill="none" opacity=".6"/>
+</svg>`,
+ROUSSEL:`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+  <path d="M30 240 L30 210 Q30 182 60 172 L140 172 Q170 182 170 210 L170 240 Z" fill="#0c0c14"/>
+  <rect x="88" y="142" width="24" height="32" fill="#0c0c14"/>
+  <ellipse cx="100" cy="104" rx="45" ry="52" fill="#0c0c14"/>
+  <path d="M54 100 Q52 46 100 44 Q148 46 146 100 Q144 64 100 62 Q56 64 54 100 Z" fill="#0c0c14"/>
+  <path d="M145 98 Q146 46 100 44 Q122 50 132 64 Q143 78 145 102 Z" fill="#e8445a" opacity=".85"/>
+  <path d="M170 216 Q170 186 142 174 L147 169 Q172 183 174 217 Z" fill="#e8445a" opacity=".75"/>
+  <path d="M54 100 Q52 48 100 44 Q84 50 74 64 Q60 80 56 100 Z" fill="#e8445a" opacity=".25"/>
+  <ellipse cx="86" cy="110" rx="3.5" ry="4.5" fill="#e8445a" opacity=".7"/>
+  <ellipse cx="114" cy="110" rx="3.5" ry="4.5" fill="#e8445a" opacity=".7"/>
+</svg>`
 };
 
-const state = { score:0, trapChoice:null, results:[] };
+/* ═══════════════════════════════════════════════════
+   ÉTAT
+═══════════════════════════════════════════════════ */
+const SP = {
+  LUCAS:{c:"#d4a843",label:"Lucas Moreau — SDR",short:"LUCAS"},
+  NADINE:{c:"#5ba3e0",label:"Nadine Fabre — Assistante de direction",short:"NADINE"},
+  BRUNO:{c:"#2dd4a0",label:"Bruno — Votre mentor",short:"BRUNO"},
+  ROUSSEL:{c:"#e8445a",label:"M. Roussel — Groupe Roussel",short:"M. ROUSSEL"}
+};
+const st = {score:0, trap:null, rep:{posture:0,cadre:0,integrite:0,alliance:0}, results:[]};
 
-/* =========================================================
-   DONNÉES PÉDAGOGIQUES
-========================================================= */
-const TRAP_QCM = {
-  intro:"Avant d'entrer dans la scène, une question. Ne cherchez pas : pour l'instant, personne ne vous donnera la réponse.",
-  question:"Selon vous, pourquoi neuf appels sur dix sont-ils filtrés dès la première phrase ?",
-  options:[
-    {text:"Parce que l'argumentaire n'est pas assez convaincant."},
-    {text:"Parce que les assistantes ont pour consigne de bloquer tous les appels non identifiés."},
-    {text:"Parce que l'appelant se place, sans le savoir, en position de demandeur."}
+/* ═══════════════════════════════════════════════════
+   DONNÉES PÉDAGO
+═══════════════════════════════════════════════════ */
+const TRAP = {
+  intro:"Avant d'entrer dans la scène, une question. Pas de bonne réponse attendue — pour l'instant.",
+  q:"Selon vous, pourquoi neuf appels sur dix sont-ils filtrés dès la première phrase ?",
+  opts:[
+    "Parce que l'argumentaire n'est pas assez convaincant.",
+    "Parce que les assistantes ont pour mission de bloquer tous les appels non identifiés.",
+    "Parce que l'appelant se place, sans le savoir, en position de demandeur."
   ]
 };
 
 const D1 = {
-  question:"À votre avis, qu'est-ce qui a déclenché le filtre de Nadine ?",
-  correct:1,
-  hint:"Dans les trois premières secondes, Nadine ne cherche pas à savoir ce que Lucas vend. Elle cherche à savoir qui il semble être.",
+  q:"Qu'est-ce qui a déclenché le filtre de Nadine ?",
+  correct:1, skill:null,
+  hint:"Dans les trois premières secondes, Nadine ne cherche pas à savoir ce que Lucas vend. Elle cherche à savoir qui il <em>semble être</em>.",
   reveal:"La bonne réponse : B. Lucas s'est annoncé comme un commercial et s'est placé en demandeur — position basse. Le pitch n'a fait que confirmer un diagnostic déjà posé.",
-  options:[
-    {text:"Lucas a annoncé sa solution dès la première phrase — il en a dit trop.",
-     fb:"Mi-figue, mi-raisin : pitcher si tôt dessert l'appel, c'est vrai. Mais ce n'est pas ça qui a déclenché le filtre — ça n'a fait que confirmer un diagnostic déjà posé. Reprenez sa phrase d'ouverture : comment Lucas s'annonce-t-il ?"},
-    {text:"Lucas s'est annoncé comme un commercial, et il demande une faveur : position basse dès la première seconde.",
-     fb:"Exactement. « Lucas Moreau, de la société Alizéo… j'aimerais… s'il vous plaît. » Il s'étiquette, il demande, il justifie. Trois signaux de demandeur en une seule phrase — Nadine n'avait même plus besoin d'écouter la suite."},
-    {text:"Lucas a appelé trop tard : à 18h47, plus personne ne décroche pour un inconnu.",
-     fb:"Contre-intuitif, non ? La fin de journée est parfois le meilleur créneau : les standards lâchent, et les dirigeants répondent parfois eux-mêmes. Ce n'est pas l'heure qui a joué contre Lucas — regardez ce qu'il dit de lui-même dès les premiers mots."}
+  opts:[
+    {t:"Lucas a pitché sa solution dès la première phrase — trop d'information trop tôt.",
+     fb:"Pertinent, mais ce n'est pas ça qui a déclenché le filtre — le pitch n'a fait que confirmer un diagnostic déjà posé. Relisez sa phrase d'ouverture : comment Lucas s'annonce-t-il, avant même de parler du produit ?"},
+    {t:"Lucas s'est identifié comme commercial et a demandé une faveur : position basse dès la première seconde.",
+     fb:"Exactement. « Lucas Moreau, de la société Alizéo… j'aimerais… s'il vous plaît. » Il s'étiquette, il demande, il justifie. Trois signaux de demandeur en une seule phrase — Nadine n'avait plus besoin d'écouter la suite."},
+    {t:"Lucas a appelé à 18h47 — trop tard, les décideurs ne décrochent plus.",
+     fb:"Contre-intuitif : la fin de journée peut être un bon créneau, quand les standards lâchent. Ce n'est pas l'heure qui a joué contre Lucas. Regardez ce qu'il dit de lui-même dans ses tout premiers mots."}
   ]
 };
 
 const D2 = {
-  question:"Et qu'aurait-il fallu faire, dès la première phrase ?",
-  correct:2,
-  hint:"Un avocat ou un banquier qui appelle passe sans jamais se justifier. Qu'est-ce qu'ils font, que Lucas ne fait pas ? Ils informent — ils ne demandent pas.",
+  q:"Qu'aurait-il fallu faire, dès la première phrase ?",
+  correct:2, skill:null,
+  hint:"Un avocat qui rappelle un client passe sans jamais se justifier. Qu'est-ce qu'il fait que Lucas ne fait pas ? Il informe — il ne demande pas.",
   reveal:"La bonne réponse : C. Se poser en pair qui rappelle au sujet d'un dossier — une information à vérifier, pas une faveur à accorder.",
-  options:[
-    {text:"Annoncer un bénéfice chiffré pour intriguer : « j'appelle pour vous faire gagner 12 % de productivité ».",
-     fb:"Tentation classique. Mais réfléchis : à qui parles-tu ? Nadine n'est pas la décisionnaire. Et un bénéfice hurlé dès la première seconde, ça sent le commercial à dix mètres. La question n'est pas d'impressionner — c'est de ressembler à quoi, exactement ?"},
-    {text:"Insister en rappelant plusieurs fois dans la semaine : à force, on finit par passer.",
-     fb:"L'acharnement, c'est le meilleur moyen de se faire bannir d'un standard. Une relation qui commence par de l'insistance finit rarement bien. Ce n'est pas une question de quantité d'appels — mais de posture dans l'appel."},
-    {text:"Se positionner en pair qui rappelle au sujet d'un dossier : une question fermée, simple, presque administrative.",
-     fb:"Voilà. On ne demande pas une faveur — on informe. « Je le rappelle au sujet du dossier de leurs ateliers, il est là ? » Ça ne se discute pas, ça ne se justifie pas. Ça se vérifie. Cette nuance change tout."}
+  opts:[
+    {t:"Annoncer un bénéfice chiffré immédiatement pour susciter l'intérêt.",
+     fb:"Un bénéfice hurlé dès la première seconde, ça sent le commercial à dix mètres. Et Nadine n'est pas la décisionnaire. La question n'est pas d'impressionner — c'est de ressembler à quoi ?"},
+    {t:"Insister en rappelant plusieurs fois dans la semaine : la persévérance finit par payer.",
+     fb:"L'acharnement est le meilleur moyen de se faire bannir d'un standard. Ce n'est pas une question de quantité — c'est une question de posture dans l'appel."},
+    {t:"Se positionner en pair qui rappelle au sujet d'un dossier, avec une question fermée et simple.",
+     fb:"Voilà. On n'implore pas une faveur — on signale une information à vérifier. « Je le rappelle au sujet du dossier de leurs ateliers, il est là ? » Ça ne se discute pas, ça ne se justifie pas. Cette nuance change tout."}
   ]
 };
 
-const S1 = {
-  skill:"La posture vocale",
-  question:"Au téléphone, ni le visage ni la tenue de Lucas ne seront visibles. Qu'est-ce qui va trahir sa position s'il n'y prend pas garde ?",
-  correct:0,
-  hint:"Le briefing disait que le corps vous suit, même à distance. Que fait ta voix quand tu te sens en position basse ?",
-  reveal:"La bonne réponse : A. La voix qui monte, le débit qui s'accélère — le stress s'entend, même au téléphone. Un pair respire, pose sa voix, laisse respirer ses phrases.",
-  options:[
-    {text:"La voix qui monte dans les aigus et le débit qui s'accélère — le stress s'entend.",
-     fb:"Exact. Un pair respire, pose sa voix, laisse des silences. Un demandeur presse, justifie, monte dans les aigus. Nadine n'a pas besoin de te voir : elle l'entend."},
-    {text:"Le vocabulaire technique : trop de jargon donne l'impression de vouloir impressionner.",
-     fb:"Le jargon dessert parfois, c'est vrai. Mais des experts légitimes en utilisent toute la journée — ce n'est pas ça qui te classera. Rappelez-vous le briefing : qu'est-ce que ton corps fait entendre quand tu te sens en position basse ?"},
-    {text:"L'absence de sourire : sans sourire, la voix sonne froid.",
-     fb:"Le fameux « sourire au téléphone ». Ça ne fait pas de mal… mais des vendeurs très souriants se font filtrer tous les jours. Le sourire n'a jamais fait passer personne pour un pair. Qu'est-ce qui, dans le son de ta voix, change quand tu demandes une faveur ?"}
-  ]
-};
-
-const S2 = {
-  skill:"Le cadrage administratif",
-  question:"Nadine demande : « C'est à quel sujet ? ». C'est le moment décisif. Que répond Lucas ?",
-  correct:1,
-  hint:"Le briefing parlait d'un objet banal, presque ennuyeux, qui donne à l'appel des allures de simple formalité. Un… quoi ?",
-  reveal:"La bonne réponse : B. « C'est au sujet du dossier de leurs ateliers. Il est joignable ? » — un objet neutre, une question fermée. Rien à juger, rien à débattre.",
-  options:[
-    {text:"« Nous accompagnons les industriels sur la performance de leurs ateliers. Je peux vous en dire deux mots ? »",
-     fb:"Relis la phrase : « nous accompagnons », « je peux » — c'est un pitch qui demande la permission. Du commercial, donc. Rappelez-vous le briefing : quel objet, neutre et banal, remplace avantageusement un discours ?"},
-    {text:"« C'est au sujet du dossier de leurs ateliers. Il est joignable ? »",
-     fb:"Parfait. Un objet neutre, une question fermée — pas une virgule de trop. Nadine n'a rien à juger : juste une information à vérifier. C'est exactement le cadrage administratif."},
-    {text:"« C'est confidentiel — je ne peux en parler qu'à monsieur Roussel directement. »",
-     fb:"Deux erreurs d'un coup : tu braques (« confidentiel ») et tu forces la porte. Rappelez-vous la règle : un pair se justifie-t-il ? Non — un pair informe. Quel objet neutre pouviez-vous invoquer ?"}
-  ]
-};
-
-const S3 = {
-  skill:"L'intégrité",
-  question:"Ce matin, un collègue a suggéré à Lucas de dire : « Je le rappelle suite à nos échanges de mails » — alors qu'aucun mail n'a jamais été échangé. Qu'en penser ?",
-  correct:2,
-  hint:"Le briefing mentionnait une règle sans exception — une seule chose qu'on ne fait jamais, même si « personne ne vérifie ».",
-  reveal:"La bonne réponse : C. On ne ment jamais. Un vrai dossier, un vrai sujet — sinon le filtre finit par se refermer, définitivement.",
-  options:[
-    {text:"C'est une astuce comme une autre : l'objectif est de passer, pas d'être aimable.",
-     fb:"Court-termisme pur. Quand ça marche, tu démarres la relation sur un mensonge. Quand ça échoue — et ça finit par échouer — tu es grillé, parfois auprès de toute l'entreprise. Rappelez-vous la règle absolue du briefing sur le « il m'a demandé de le rappeler »."},
-    {text:"C'est discutable, mais l'essentiel est de paraître crédible — peu importe le moyen.",
-     fb:"« Crédible », justement : c'est le mot. Un mensonge découvert détruit en une seconde une crédibilité construite en dix appels. Et les assistants comparent leurs notes — c'est leur métier. Que disait la règle « jamais » du briefing ?"},
-    {text:"À proscrire : un mensonge finit presque toujours par se retourner contre vous — et vous coupe l'accès durablement.",
-     fb:"Sans exception. Le cadrage administratif s'appuie sur du crédible, jamais du faux : un vrai sujet, une vraie raison de rappeler. On peut simplifier — on ne travestit pas."}
-  ]
-};
-
-const S4 = {
-  skill:"L'assistante alliée",
-  question:"Nadine tend une perche : « Il est en réunion jusqu'à 10h30. Vous voulez que je lui transmette un message ? ». Que répond Lucas ?",
-  correct:1,
-  hint:"Le briefing disait qu'on ne « passe » pas un standard — on le traverse… avec qui ?",
-  reveal:"La bonne réponse : B. La remercier, vérifier le bon décideur, proposer un créneau précis. L'assistante devient alliée — et l'appel de 10h30 est déjà à moitié gagné.",
-  options:[
-    {text:"Dérouler un argumentaire court et percutant qu'elle pourra transmettre tel quel.",
-     fb:"Elle proposait un message, pas un discours. Tu la transformes en secrétaire de ton pitch — et personne ne transmet ça. Rappelez-vous le briefing : que peut-on demander à une alliée, plutôt que de lui imposer ?"},
-    {text:"La remercier sincèrement, vérifier que monsieur Roussel est bien la personne à voir sur ce sujet, et proposer de rappeler à 10h30.",
-     fb:"Élégant. Tu la respectes dans son rôle, tu vérifies le décideur — elle sait — et tu poses un rendez-vous ferme, avec elle pour témoin. C'est exactement ça : traverser le mur avec elle."},
-    {text:"Remercier et raccrocher poliment : inutile de la déranger davantage.",
-     fb:"Politesse appréciée… mais occasion manquée. Une assistante qui propose son aide vous tend une perche : information, accès, créneau. La refuser, c'est repartir de zéro demain. Que valait une alliée à ce poste, selon le briefing ?"}
-  ]
-};
+const THEORY = [
+  {k:"De l'autre côté du fil : un métier, pas un mur",
+   kicker:"COMPRENDRE L'ÉCRAN — POINT 1/4",
+   key:"Nadine ne trie pas des appels. Elle trie des statuts.",
+   h:`<p>Nadine ne déteste pas les commerciaux. Elle protège une seule chose : <b>le temps de son dirigeant</b>. Trente à quarante appels par jour tentent de passer — impossible de tous les analyser. Depuis vingt-deux ans, son cerveau trie en trois secondes sur un unique critère :</p>
+   <blockquote>« Cette personne a-t-elle légitimement affaire à monsieur Roussel, ou cherche-t-elle une ouverture ? »</blockquote>
+   <p>Avocats, experts-comptables, fournisseurs habituels : ils passent tous. Sans argumentaire, sans charme particulier. Pourquoi ? Parce qu'ils <b>semblent avoir raison d'être là</b>. Le filtre ne juge ni votre produit, ni votre mérite — il juge le <b>statut que vous affichez</b>.</p>`},
+  {k:"La position basse : les trois signaux du demandeur",
+   kicker:"COMPRENDRE L'ÉCRAN — POINT 2/4",
+   key:"Un pair n'implore pas. Il informe.",
+   h:`<p>Trois comportements vous classent immédiatement côté demandeurs :</p>
+   <div class="dd dont"><span>À ne pas faire</span>« Bonjour, Lucas Moreau <b>de la société Alizéo</b>… » — vous livrez votre étiquette commerciale avant qu'on la demande.</div>
+   <div class="dd dont"><span>À ne pas faire</span>« <b>J'aimerais</b> parler à monsieur Roussel, <b>s'il vous plaît</b>… » — vous sollicitez une faveur.</div>
+   <div class="dd dont"><span>À ne pas faire</span>« Nous éditons une solution <b>qui pourrait l'intéresser</b>… » — vous plaidez votre cause avant même qu'on vous demande.</div>
+   <p>Et le téléphone amplifie tout : la voix qui monte dans les aigus, le débit qui s'accélère, les phrases qui s'allongent. <b>Le corps vous suit — même à distance.</b> Nadine l'entend sans vous voir.</p>`},
+  {k:"Le cadrage administratif : le réflexe du dossier",
+   kicker:"COMPRENDRE L'ÉCRAN — POINT 3/4",
+   key:"Un cadre banal passe mieux qu'un discours brillant.",
+   h:`<p>Ce qui passe un filtre, ce n'est pas un discours convaincant. C'est un <b>cadre banal</b> — presque ennuyeux.</p>
+   <div class="dd do"><span>Ce qu'il faut faire</span>« Je le rappelle <b>au sujet du dossier de leurs ateliers</b>. Il est joignable ? »</div>
+   <p>Pas de promesse, pas de chiffre, pas d'entreprise. Un objet neutre et crédible, puis une <b>question fermée</b> à laquelle on répond en trois mots. La question fermée est votre meilleure arme : elle force une réponse courte et ne ressemble à rien de commercial.</p>
+   <p>Deux garde-fous : le dossier doit être <b>crédible</b> — un vrai sujet de son métier, jamais une invention grossière. Et on ne ment jamais. <b>Jamais.</b></p>`},
+  {k:"L'assistante n'est pas l'ennemie",
+   kicker:"COMPRENDRE L'ÉCRAN — POINT 4/4",
+   key:"On ne passe pas le mur. On le traverse avec elle.",
+   h:`<p>Nadine peut être le filtre… ou votre meilleure alliée. Les assistants connaissent l'organigramme, les priorités du moment, parfois l'humeur du jour.</p>
+   <p>Ceux qui les bousculent ou tentent de les contourner se font repérer — et se grillent parfois définitivement. Ceux qui les traitent en professionnelles respectées obtiennent ce qu'aucune base de données ne contient : <b>le bon interlocuteur, le bon créneau, parfois un mot de recommandation</b>.</p>
+   <div class="dd do"><span>La règle</span>On ne « passe » pas un standard. On le traverse <b>avec</b> lui.</div>`}
+];
 
 const REVEAL_TEXTS = [
-  "<p><b>Faux — et c'est la réponse la plus choisie.</b> Un argumentaire brillant, débité en position de demandeur, se fait filtrer exactement de la même manière. Le contenu n'arrive qu'après le statut : Nadine juge le porteur du message avant le message.</p>",
-  "<p><b>Faux — et c'est une excellente nouvelle.</b> Avocats, experts-comptables, fournisseurs, pairs : des dizaines d'appels passent chaque jour, sans mots doux ni argumentaire. Le filtre ne bloque pas les appels. Il bloque les <b>postures</b>.</p>",
-  "<p><b>Exactement.</b> Les neuf téléprospecteurs sur dix qui se font filtrer se sont classés eux-mêmes : ils s'annoncent, ils demandent, ils justifient. La preuve ? L'appel de Lucas hier soir : le produit n'y était pour rien — la phrase, si. Et une position, ça se corrige en une phrase.</p>"
+  `<p><b>Faux — et c'est la réponse la plus choisie.</b> Un argumentaire brillant, débité en position de demandeur, se fait filtrer de la même manière. Le contenu n'arrive qu'après le statut : Nadine juge le porteur du message avant le message lui-même.</p>`,
+  `<p><b>Faux — et c'est une bonne nouvelle.</b> Avocats, experts-comptables, fournisseurs, pairs : des dizaines d'appels passent chaque jour, sans charme particulier ni argumentaire. Le filtre ne bloque pas les appels. Il bloque les <b>postures</b>.</p>`,
+  `<p><b>Exactement.</b> Les neuf sur dix qui se font filtrer se sont classés eux-mêmes : ils s'annoncent, ils demandent, ils justifient. La preuve ? L'appel de Lucas hier soir : le produit n'y était pour rien — la phrase d'ouverture, oui. Et une position, ça se corrige en une seule phrase.</p>`
 ];
 
-const REVEAL_GRID = `
-<div class="rg-row ko">A — Un argumentaire plus convaincant ? Il n'est même jamais jugé : le statut de l'appelant, lui, l'est déjà.</div>
-<div class="rg-row ko">B — Les assistantes bloquent tout ? Non : avocats, experts-comptables et fournisseurs passent chaque jour.</div>
-<div class="rg-row ok">C — La position basse. La seule des trois causes qui se corrige… en une seule phrase.</div>`;
+const QS1 = {
+  q:"Au téléphone, ni le visage ni la tenue ne seront visibles. Qu'est-ce qui va trahir la position de Lucas si sa voix ne suit pas ?",
+  correct:0, skill:"Posture vocale", rep:"posture",
+  hint:"Bruno l'a dit : le corps vous suit, même à distance. Qu'est-ce que fait physiquement votre voix quand vous sentez que vous êtes en position basse ?",
+  reveal:"La bonne réponse : A. Un pair respire, pose sa voix, laisse ses phrases se terminer. Un demandeur presse, monte dans les aigus, s'accélère. Nadine n'a pas besoin de voir Lucas — elle l'entend.",
+  opts:[
+    {t:"La voix qui monte dans les aigus et le débit qui s'emballe — le stress s'entend.",
+     fb:"Exact. Un pair respire, laisse des silences. Un demandeur presse et justifie. Nadine n'a pas besoin de vous voir : elle l'entend clairement."},
+    {t:"Le vocabulaire trop technique — le jargon donne l'impression de vouloir impressionner.",
+     fb:"Le jargon peut parfois desservir, mais des experts légitimes en utilisent toute la journée sans se faire filtrer. Ce n'est pas ça qui vous classera. Qu'est-ce que votre corps fait entendre quand vous sentez que vous demandez une faveur ?"},
+    {t:"L'absence de sourire — sans sourire dans la voix, on sonne froid et peu engageant.",
+     fb:"Le fameux « sourire au téléphone ». Ça ne fait pas de mal — mais des commerciaux très souriants se font filtrer chaque jour. Le sourire n'a jamais fait passer personne pour un pair. Qu'est-ce qui change réellement dans le son de votre voix quand vous êtes en position basse ?"}
+  ]
+};
 
-const THEORY_CARDS = [
-  { title:"De l'autre côté du fil : un métier, pas un mur",
-    key:"Nadine ne trie pas les appels. Elle trie des statuts.",
-    html:`<p>Nadine ne déteste pas les vendeurs. Elle protège une chose : <b>le temps de son dirigeant</b>. Trente à quarante appels par jour tentent de passer. Impossible de tous les vérifier — alors, depuis vingt-deux ans, son cerveau trie en trois secondes, sur un seul critère :</p>
-    <blockquote>« Cette personne a-t-elle légitimement affaire à monsieur Roussel, ou cherche-t-elle une ouverture ? »</blockquote>
-    <p>Avocats, experts-comptables, banquiers, fournisseurs habituels : ils passent tous. Sans argumentaire. Sans charme. Pourquoi ? Parce qu'ils semblent <b>avoir raison d'être là</b>. Le filtre ne juge ni votre produit, ni votre mérite : il juge le <b>statut que vous affichez</b>.</p>` },
-  { title:"La position basse : les trois signaux du demandeur",
-    key:"Un pair ne plaide pas sa cause. Il vérifie une information.",
-    html:`<p>Trois comportements vous classent immédiatement côté demandeurs :</p>
-    <div class="dd dont"><span>À NE PAS FAIRE</span>« Bonjour, Lucas Moreau <b>de la société Alizéo</b>… » — vous livrez votre étiquette avant qu'on la demande.</div>
-    <div class="dd dont"><span>À NE PAS FAIRE</span>« <b>J'aimerais</b> parler à monsieur Roussel, <b>s'il vous plaît</b>… » — vous sollicitez une faveur.</div>
-    <div class="dd dont"><span>À NE PAS FAIRE</span>« Nous éditons une solution <b>qui pourrait l'intéresser</b>… » — vous plaidez votre cause.</div>
-    <p>Un pair plaide-t-il sa cause ? Non. <b>Il informe.</b> Et le téléphone amplifie tout : la voix qui monte, le débit qui s'accélère, les phrases qui s'allongent. Le corps vous suit — même à distance.</p>` },
-  { title:"Le cadrage administratif : le réflexe du dossier",
-    key:"Un cadre banal passe mieux qu'un discours brillant.",
-    html:`<p>Ce qui passe un filtre, ce n'est pas un discours brillant. C'est un <b>cadre banal</b> — presque ennuyeux : le dossier.</p>
-    <div class="dd do"><span>CE QU'IL FAUT FAIRE</span>« Je le rappelle <b>au sujet du dossier de leurs ateliers</b>. Il est joignable ? »</div>
-    <p>Pas de promesse, pas de chiffre, pas d'entreprise — un objet, neutre et crédible. Puis une <b>question fermée</b>, à laquelle on répond en trois mots : « Il est là ? », « Il est en réunion ? ». La question fermée est votre meilleure arme : elle force une réponse courte et ne ressemble à rien de commercial.</p>
-    <p>Deux garde-fous : le dossier doit être <b>crédible</b> — un vrai sujet de son métier, jamais une invention grossière. Et vous ne mentez jamais. <b>Jamais.</b> « Il m'a demandé de le rappeler » ne se dit que si c'est vrai.</p>` },
-  { title:"L'assistante n'est pas l'ennemie",
-    key:"On ne passe pas le mur. On le traverse avec elle.",
-    html:`<p>Dernier point, et pas le moindre : Nadine peut être le filtre… ou la meilleure alliée de votre prospection. Les assistants connaissent l'organigramme, les priorités, l'humeur du jour.</p>
-    <p>Ceux qui les bousculent, les flattent ou tentent de les contourner se font repérer — et se grillent parfois définitivement. Ceux qui les traitent en professionnelles respectées obtiennent ce qu'aucune base de données ne contient : <b>le bon interlocuteur, le bon créneau, parfois un mot de recommandation</b>.</p>
-    <div class="dd do"><span>LA RÈGLE</span>On ne « passe » pas un standard. On le traverse <b>avec</b> lui.</div>` }
+const QS2 = {
+  q:"Nadine demande : « C'est à quel sujet ? » Que répond Lucas ?",
+  correct:1, skill:"Cadrage administratif", rep:"cadre",
+  hint:"Un objet neutre, presque banal — le fameux dossier — et une question fermée. Rien à juger, rien à débattre.",
+  reveal:"La bonne réponse : B. Un objet neutre, une question fermée, pas une virgule de trop. Nadine n'a rien à évaluer : juste une information à vérifier.",
+  opts:[
+    {t:"« Nous accompagnons les industriels sur la performance de leurs ateliers. Je peux vous en dire deux mots ? »",
+     fb:"Relisez la phrase : « nous accompagnons », « je peux » — c'est un pitch qui demande la permission. Du commercial pur. Quel objet banal et neutre aurait mieux fonctionné ?"},
+    {t:"« C'est au sujet du dossier de leurs ateliers. Il est joignable ? »",
+     fb:"Parfait. Un objet neutre, une question fermée — pas une virgule de trop. Nadine n'a rien à juger : juste une information à vérifier. C'est exactement le cadrage administratif."},
+    {t:"« C'est confidentiel — je ne peux en parler qu'à monsieur Roussel directement. »",
+     fb:"Deux erreurs simultanées : vous signalez du mystère (méfiance immédiate) et vous forcez la porte. Un pair se justifie-t-il ? Non — il informe. Quel objet neutre pouviez-vous invoquer ?"}
+  ]
+};
+
+const QS3 = {
+  q:"Un collègue a conseillé à Lucas de dire : « Je le rappelle suite à nos échanges de mails » — alors qu'aucun mail n'a jamais été envoyé. Qu'en penser ?",
+  correct:2, skill:"Intégrité", rep:"integrite",
+  hint:"Bruno avait posé une règle sans exception dans son briefing. Une seule chose qu'on ne fait jamais — même si « personne ne vérifie ».",
+  reveal:"La bonne réponse : C. On ne ment jamais. Un vrai dossier, un vrai sujet — c'est la seule base qui tienne sur la durée.",
+  opts:[
+    {t:"C'est une astuce comme une autre : l'objectif est de passer, et le résultat justifie le moyen.",
+     fb:"Court-termisme pur. Quand ça marche, vous démarrez sur un mensonge. Quand ça échoue — et ça finit par arriver — vous êtes grillé, parfois auprès de toute l'entreprise. Rappellez-vous la règle absolue de Bruno."},
+    {t:"C'est discutable, mais l'essentiel est de paraître crédible — peu importe le chemin emprunté.",
+     fb:"Justement : « crédible ». Un mensonge découvert détruit en une seconde une crédibilité construite en dix appels. Et les assistantes comparent leurs notes — c'est leur métier. Que disait la règle « jamais » du briefing ?"},
+    {t:"À proscrire sans exception : un mensonge finit toujours par se retourner contre vous — et coupe l'accès définitivement.",
+     fb:"Sans exception. Le cadrage administratif s'appuie sur du crédible, jamais du faux. On peut simplifier — on ne travestit pas. C'est aussi ce qui distingue un commercial fiable d'un commercial tolerable."}
+  ]
+};
+
+const QS4 = {
+  q:"Nadine tend une perche : « Il est en réunion jusqu'à 10h30. Vous voulez que je lui transmette un message ? » Que fait Lucas ?",
+  correct:1, skill:"Alliance standard", rep:"alliance",
+  hint:"Bruno disait qu'on ne « passe » pas un standard — on le traverse avec lui. Qu'est-ce que cela implique concrètement ici ?",
+  reveal:"La bonne réponse : B. Remercier, vérifier le bon décideur, poser un créneau précis. L'assistante devient alliée — et l'appel de 10h30 est à moitié gagné.",
+  opts:[
+    {t:"Dérouler un argumentaire court et percutant qu'elle pourra transmettre fidèlement.",
+     fb:"Elle proposait un message, pas un discours. Vous la transformez en porte-voix de votre pitch — personne ne transmet ça. Que peut-on demander à une alliée, plutôt que de lui imposer un contenu ?"},
+    {t:"La remercier sincèrement, vérifier que monsieur Roussel est bien le bon interlocuteur sur ce sujet, et proposer de rappeler à 10h30.",
+     fb:"Élégant. Vous la respectez dans son rôle, vous vérifiez le décideur — elle sait — et vous posez un créneau ferme, avec elle pour témoin. C'est traverser le mur avec elle, pas contre elle."},
+    {t:"Remercier et raccrocher poliment — inutile de la solliciter davantage.",
+     fb:"Politesse appréciée… mais occasion manquée. Elle vous tend une perche : information, accès, créneau. La refuser, c'est repartir de zéro demain matin. Quelle valeur avait cette alliée, selon le briefing de Bruno ?"}
+  ]
+};
+
+const SDR_PROFILES = [
+  {range:[0,4],  color:"var(--red)",   title:"L'Instruit",   desc:"Les fondations sont posées. Les réflexes ne sont pas encore automatiques — c'est normal au premier épisode. La répétition fait le reste."},
+  {range:[5,7],  color:"var(--gold)",  title:"Le Praticien", desc:"Les mécaniques sont comprises. Quelques automatismes manquent encore — les prochains épisodes s'en chargent, souvent sans prévenir."},
+  {range:[8,10], color:"var(--teal)",  title:"Le Stratège",  desc:"Solide. Le cadre est intégré, les nuances aussi. Le réflexe de pair est presque là — il manque juste l'automatisme sous pression."},
+  {range:[11,12],color:"var(--blue)",  title:"Le Partenaire","desc":"Maîtrise complète sur cet épisode. Attention : les prochains épisodes testent d'autres couches — le vernis craque parfois là où on ne l'attend pas."}
 ];
 
-/* =========================================================
-   MOTEUR : BULLES, VOIX OFF, SÉQUENCES
-========================================================= */
-function showBubble(side, speaker, text){
-  const b = document.getElementById("bubble-"+side);
-  b.style.setProperty("--bc", SPEAKERS[speaker].color);
-  const sp = b.querySelector(".b-speaker");
-  sp.textContent = SPEAKERS[speaker].label;
-  sp.style.color = SPEAKERS[speaker].color;
-  b.querySelector(".b-text").textContent = text;
-  b.classList.add("show");
+/* ═══════════════════════════════════════════════════
+   UTILITAIRES UI
+═══════════════════════════════════════════════════ */
+function setStatus(label,c){
+  document.getElementById("status-lbl").textContent=label;
+  const hs=document.querySelector(".hud-status");
+  hs.style.color=c||"var(--gold)";
+  hs.querySelector(".dot").style.background=c||"var(--gold)";
 }
-function hideBubbles(){
-  ["left","right","center"].forEach(s=>document.getElementById("bubble-"+s).classList.remove("show"));
+function setTs(side,text){ document.getElementById("ts-"+side).textContent=text; }
+function showOv(id){
+  document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
 }
+function popPts(pts){
+  const p=document.createElement("div");
+  p.className="pts-pop";p.textContent="+"+pts+" pt"+(pts>1?"s":"");
+  document.body.appendChild(p);setTimeout(()=>p.remove(),1600);
+}
+function updateRep(skill,pts){
+  const map={posture:"posture",cadre:"cadre",integrite:"integrite",alliance:"alliance"};
+  const k=map[skill];if(!k)return;
+  st.rep[k]+=pts;
+  const pct=Math.min(100,Math.round(st.rep[k]/3*100));
+  document.getElementById("rp-"+k).style.width=pct+"%";
+  document.getElementById("rv-"+k).textContent=st.rep[k]+"/3";
+}
+function brunoReact(type){
+  const el=document.getElementById("bruno-react");
+  if(!el.innerHTML) return;
+  el.classList.add("show","nudge");
+  setTimeout(()=>el.classList.remove("nudge"),400);
+}
+
+/* ═══════════════════════════════════════════════════
+   SCÈNE : BULLES + VOIX OFF
+═══════════════════════════════════════════════════ */
+function bubble(side,speaker,text){
+  const id={left:"bl",right:"br",center:"bc"}[side];
+  const el=document.getElementById(id);
+  el.style.setProperty("--bc",SP[speaker].c);
+  el.querySelector(".b-speaker").textContent=SP[speaker].label;
+  el.querySelector(".b-speaker").style.color=SP[speaker].c;
+  el.querySelector(".b-text").textContent=text;
+  el.classList.add("show");
+}
+function hideBubbles(){["bl","br","bc"].forEach(id=>document.getElementById(id).classList.remove("show"));}
 function setTalking(side){
-  document.getElementById("panel-left").classList.toggle("talking", side==="left");
-  document.getElementById("panel-right").classList.toggle("talking", side==="right");
+  document.getElementById("pl").classList.toggle("lit",side==="left");
+  document.getElementById("pr").classList.toggle("lit",side==="right");
+  document.getElementById("pl").classList.toggle("dim",side==="right");
+  document.getElementById("pr").classList.toggle("dim",side==="left");
+  if(!side){document.getElementById("pl").classList.remove("dim");document.getElementById("pr").classList.remove("dim");}
 }
 function applyMood(m){
-  const lucas = document.getElementById("char-lucas");
-  const nadine = document.getElementById("char-nadine");
-  lucas.classList.remove("stressed","confident");
-  nadine.classList.remove("smile");
-  if(m){
-    if(m.lucas) lucas.classList.add(m.lucas);
-    if(m.nadine) nadine.classList.add(m.nadine);
-  }
+  const lc=document.getElementById("c-lucas");
+  const nd=document.getElementById("c-nadine");
+  lc.classList.remove("stressed","confident");
+  nd.classList.remove("smile");
+  if(m&&m.lucas)lc.classList.add(m.lucas);
+  if(m&&m.nadine)nd.classList.add(m.nadine);
 }
-
-let voffTimer=null, voffActive=false, voffFullText="";
+let vTimer=null,vActive=false,vFull="";
 function typeVoff(text){
-  const el = document.getElementById("voff-text");
+  const el=document.getElementById("voff-text");
   document.getElementById("voff").classList.add("show");
-  voffFullText=text; voffActive=true;
-  let i=0; el.textContent="";
-  clearInterval(voffTimer);
-  voffTimer=setInterval(()=>{
-    i++; el.textContent=text.slice(0,i);
-    if(i>=text.length){ clearInterval(voffTimer); voffActive=false; }
-  },16);
+  vFull=text;vActive=true;let i=0;el.textContent="";
+  clearInterval(vTimer);
+  vTimer=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(vTimer);vActive=false;}},15);
 }
-function voffComplete(){
-  if(voffActive){
-    clearInterval(voffTimer);
-    document.getElementById("voff-text").textContent=voffFullText;
-    voffActive=false; return false;
-  }
+function voffDone(){
+  if(vActive){clearInterval(vTimer);document.getElementById("voff-text").textContent=vFull;vActive=false;return false;}
   return true;
 }
 function clearVoff(){
-  clearInterval(voffTimer); voffActive=false;
+  clearInterval(vTimer);vActive=false;
   document.getElementById("voff").classList.remove("show");
   document.getElementById("voff-text").textContent="";
 }
 
-let seqState={active:false,lines:[],idx:0,onDone:null};
-function playSequence(lines,onDone){
-  seqState={active:true,lines,idx:0,onDone};
-  document.getElementById("zone").innerHTML=`<div class="zone-idle">— SCÈNE EN COURS · CLIQUEZ SUR L'IMAGE POUR AVANCER —</div>`;
-  document.getElementById("click-catcher").classList.add("on");
-  document.getElementById("stage-hint").classList.add("show");
+/* ═══════════════════════════════════════════════════
+   SÉQUENCEUR DE SCÈNE
+═══════════════════════════════════════════════════ */
+let seq={active:false,lines:[],idx:0,done:null};
+function playSeq(lines,done){
+  seq={active:true,lines,idx:0,done};
+  document.getElementById("izone").innerHTML=`<div class="idle-msg">— Cliquez sur la scène pour avancer —</div>`;
+  document.getElementById("feedback-panel").style.display="none";
+  document.getElementById("clicker").classList.add("on");
+  document.getElementById("click-hint").classList.add("show");
   showLine();
 }
 function showLine(){
-  const st=seqState;
-  if(st.idx>=st.lines.length){ endSequence(); return; }
-  const line=st.lines[st.idx];
-  hideBubbles(); clearVoff(); setTalking(null);
-  if(line.mood) applyMood(line.mood);
-  if(line.enter) document.getElementById("char-"+line.enter).classList.add("in");
-  if(line.exit) document.getElementById("char-"+line.exit).classList.remove("in");
-  if(line.dim) document.getElementById("panel-"+line.dim).classList.add("dimmed");
-  if(line.undim){ ["left","right"].forEach(s=>document.getElementById("panel-"+s).classList.remove("dimmed")); }
-  if(line.voff){ typeVoff(line.voff); }
-  else { showBubble(line.side,line.speaker,line.text); setTalking(line.side); }
+  const s=seq;
+  if(s.idx>=s.lines.length){endSeq();return;}
+  const l=s.lines[s.idx];
+  hideBubbles();clearVoff();setTalking(null);
+  if(l.mood)applyMood(l.mood);
+  if(l.enter)document.getElementById("c-"+l.enter).classList.add("in");
+  if(l.exit)document.getElementById("c-"+l.exit).classList.remove("in");
+  if(l.voff)typeVoff(l.voff);
+  else{bubble(l.side,l.speaker,l.text);setTalking(l.side);}
 }
-function endSequence(){
-  seqState.active=false;
-  document.getElementById("click-catcher").classList.remove("on");
-  document.getElementById("stage-hint").classList.remove("show");
-  setTalking(null);
-  if(seqState.onDone) seqState.onDone();
+function endSeq(){
+  seq.active=false;
+  document.getElementById("clicker").classList.remove("on");
+  document.getElementById("click-hint").classList.remove("show");
+  hideBubbles();clearVoff();setTalking(null);
+  if(seq.done)seq.done();
 }
 
-/* =========================================================
-   MOTEUR : QCM
-========================================================= */
-function popPts(pts){
-  const pop=document.createElement("div");
-  pop.className="pts-pop"; pop.textContent="+"+pts+" PTS";
-  document.getElementById("interaction").appendChild(pop);
-  setTimeout(()=>pop.remove(),1500);
-}
-
-function askTrap(q,onDone){
-  const zone=document.getElementById("zone");
-  zone.innerHTML=`
-    <div class="q-head"><span class="q-badge">ÉTAPE 2 — AVANT LA SCÈNE</span></div>
-    <div class="q-intro">${q.intro}</div>
-    <div class="q-question">${q.question}</div>
-    <div class="q-options"></div>
-    <div class="q-feedback"></div>`;
-  const wrap=zone.querySelector(".q-options");
-  const fb=zone.querySelector(".q-feedback");
+/* ═══════════════════════════════════════════════════
+   QCM — SANS SCROLL (feedback remplace options)
+═══════════════════════════════════════════════════ */
+function askTrap(onDone){
+  const iz=document.getElementById("izone");
+  const fp=document.getElementById("feedback-panel");
+  fp.style.display="none";fp.innerHTML="";
+  iz.style.display="flex";
+  iz.innerHTML=`
+    <div class="q-wrap">
+      <div class="q-head"><span class="q-badge">Avant la scène</span></div>
+      <div class="q-question">${TRAP.q}</div>
+      <div style="font-size:.68rem;color:var(--txt-lo);margin-bottom:10px;">${TRAP.intro}</div>
+      <div class="q-options" id="trap-opts"></div>
+      <div id="trap-fb" style="margin-top:8px;"></div>
+    </div>`;
+  const wrap=document.getElementById("trap-opts");
   let picked=false;
-  q.options.forEach((o,i)=>{
+  TRAP.opts.forEach((o,i)=>{
     const b=document.createElement("button");
     b.className="q-btn";
-    b.innerHTML=`<span class="q-letter">${"ABC"[i]}</span><span>${o.text}</span>`;
+    b.innerHTML=`<span class="q-letter">${"ABC"[i]}</span><span>${o}</span>`;
     b.addEventListener("click",()=>{
-      if(picked) return;
-      picked=true; state.trapChoice=i;
+      if(picked)return;picked=true;st.trap=i;
       b.classList.add("chosen");
-      zone.querySelectorAll(".q-btn").forEach(x=>{ if(x!==b) x.classList.add("dim"); });
-      fb.innerHTML=`<div class="fb-card note"><span class="fb-name" style="color:#8f8fa3">RÉPONSE ENREGISTRÉE</span><br>On y reviendra dans quelques minutes — et la réponse risque de vous surprendre.</div>`;
-      const btn=document.createElement("button");
-      btn.className="btn-continue";
-      btn.textContent="ENTRER DANS LA SCÈNE ▸";
-      btn.addEventListener("click",onDone);
-      fb.appendChild(btn);
+      wrap.querySelectorAll(".q-btn").forEach(x=>{if(x!==b)x.classList.add("dim");});
+      const fb=document.getElementById("trap-fb");
+      fb.innerHTML=`<div class="fb-card note" style="margin-bottom:10px;"><span class="fb-name" style="color:var(--txt-lo)">Réponse enregistrée</span>On y revient dans quelques minutes — et la réponse risque de vous surprendre.</div>
+        <button class="btn-continue" id="trap-go">Entrer dans la scène ▸</button>`;
+      document.getElementById("trap-go").addEventListener("click",onDone);
     });
     wrap.appendChild(b);
   });
 }
 
-function askQCM(q,opts){
-  const zone=document.getElementById("zone");
-  zone.innerHTML=`
-    <div class="q-head">
-      <span class="q-badge">${opts.badge||"QUESTION"}</span>
-      ${opts.scored?`<span class="q-pts">3 PTS SANS INDICE · 1 PT AVEC · 0 SINON</span>`:""}
-    </div>
-    <div class="q-question">${q.question}</div>
-    <div class="q-options"></div>
-    <div class="q-feedback"></div>`;
-  const wrap=zone.querySelector(".q-options");
-  const fb=zone.querySelector(".q-feedback");
-  let attempts=0, hintShown=false, resolved=false;
+function askQCM(qdata, opts){
+  const iz=document.getElementById("izone");
+  const fp=document.getElementById("feedback-panel");
+  iz.style.display="flex";
+  fp.style.display="none";fp.innerHTML="";
+
+  iz.innerHTML=`
+    <div class="q-wrap">
+      <div class="q-head">
+        <span class="q-badge">${opts.badge||"Question"}</span>
+        ${opts.scored?`<span class="q-pts">3 pts sans indice · 1 pt avec · 0 sinon</span>`:""}
+      </div>
+      <div class="q-question">${qdata.q}</div>
+      <div class="q-options" id="qopts"></div>
+    </div>`;
+
+  const wrap=document.getElementById("qopts");
   const spk=opts.speaker||"BRUNO";
-  const sCol=SPEAKERS[spk].color, sName=SPEAKERS[spk].short;
-  q.options.forEach((o,i)=>{
+  let attempts=0, hintShown=false, resolved=false;
+
+  qdata.opts.forEach((o,i)=>{
     const b=document.createElement("button");
     b.className="q-btn";
-    b.innerHTML=`<span class="q-letter">${"ABC"[i]}</span><span>${o.text}</span>`;
+    b.innerHTML=`<span class="q-letter">${"ABC"[i]}</span><span>${o.t}</span>`;
     b.addEventListener("click",()=>handle(i,b));
     wrap.appendChild(b);
   });
-  function feedback(html,cls){ fb.innerHTML=`<div class="fb-card ${cls||""}">${html}</div>`; }
-  function addContinue(){
-    const btn=document.createElement("button");
-    btn.className="btn-continue";
-    btn.textContent=opts.continueLabel||"CONTINUER ▸";
-    btn.addEventListener("click",()=>opts.onDone());
-    fb.appendChild(btn);
-    btn.scrollIntoView({behavior:"smooth",block:"nearest"});
-  }
+
   function handle(i,b){
-    if(resolved||b.disabled) return;
-    if(i===q.correct){
-      resolved=true; b.classList.add("right");
+    if(resolved||b.disabled)return;
+    if(i===qdata.correct){
+      resolved=true;
       let pts=null;
       if(opts.scored){
-        pts = attempts===0 ? 3 : 1;
-        state.score+=pts;
-        state.results.push({skill:q.skill,pts});
-        document.getElementById("score-val").textContent=state.score;
-        if(pts>0) popPts(pts);
+        pts=attempts===0?3:1;
+        st.score+=pts;
+        if(qdata.rep)updateRep(qdata.rep,pts);
+        st.results.push({skill:qdata.skill,pts,rep:qdata.rep});
+        document.getElementById("score-val").textContent=st.score;
+        if(pts>0)popPts(pts);
       }
-      const ptsLine = opts.scored ? `<div class="pts-line">+${pts} POINT${pts>1?"S":""}</div>` : "";
-      feedback(`${ptsLine}<span class="fb-name" style="color:${sCol}">${sName}</span><br>${q.options[i].fb}`,"good");
-      addContinue();
+      brunoReact("right");
+      showFeedback({
+        cls:"good",pts,speaker:spk,
+        text:qdata.opts[i].fb,
+        onContinue:opts.onDone
+      });
     } else {
       attempts++;
-      b.classList.add("wrong"); b.disabled=true;
+      b.classList.add("wrong");b.disabled=true;
       if(!hintShown){
         hintShown=true;
-        feedback(`<span class="fb-name" style="color:${sCol}">${sName}</span><br>${q.options[i].fb}<div class="hint-sep">INDICE</div>${q.hint}`,"hint");
+        brunoReact("wrong");
+        showFeedbackWithRetry({
+          speaker:spk,
+          wrongFb:qdata.opts[i].fb,
+          hint:qdata.hint,
+          qdata,opts,attempts
+        });
       } else {
         resolved=true;
-        zone.querySelectorAll(".q-btn")[q.correct].classList.add("right");
-        if(opts.scored){ state.results.push({skill:q.skill,pts:0}); }
-        feedback(`<span class="fb-name" style="color:#ff3355">LA BONNE RÉPONSE</span><br>${q.reveal}`,"bad");
-        addContinue();
+        if(opts.scored){
+          if(qdata.rep)updateRep(qdata.rep,0);
+          st.results.push({skill:qdata.skill,pts:0,rep:qdata.rep});
+        }
+        brunoReact("double-wrong");
+        showFeedback({
+          cls:"bad",pts:0,speaker:spk,
+          text:qdata.reveal,
+          onContinue:opts.onDone
+        });
       }
     }
   }
 }
 
-/* =========================================================
-   MOTEUR : ÉCRANS, HUD
-========================================================= */
-function showOverlay(id){
-  document.querySelectorAll(".overlay-screen").forEach(o=>o.classList.remove("on"));
-  document.getElementById(id).classList.add("on");
-}
-function setStatus(label,color){
-  document.getElementById("status-label").textContent=label;
-  document.querySelector(".hud-status").style.color=color;
-  document.querySelector(".hud-status .dot").style.background=color;
-}
-function setTs(side,text){ document.getElementById("ts-"+side).textContent=text; }
-
-/* =========================================================
-   THÉORIE (pager)
-========================================================= */
-let theoryIdx=0;
-function renderTheory(){
-  const c=THEORY_CARDS[theoryIdx];
-  document.getElementById("theory-card-slot").innerHTML=`<h3>POINT ${theoryIdx+1} — ${c.title}</h3>${c.html}`;
-  document.getElementById("tb-text").textContent=c.key;
-  document.getElementById("theory-count").textContent=`LE BRIEFING — ${theoryIdx+1} / ${THEORY_CARDS.length}`;
-  document.getElementById("th-prev").style.visibility = theoryIdx===0 ? "hidden" : "visible";
-  const last = theoryIdx===THEORY_CARDS.length-1;
-  document.getElementById("th-next").textContent = last ? "TERMINER LE BRIEFING ▸" : "SUIVANT ▸";
-}
-function thPrev(){ if(theoryIdx>0){ theoryIdx--; renderTheory(); } }
-function thNext(){
-  if(theoryIdx<THEORY_CARDS.length-1){ theoryIdx++; renderTheory(); }
-  else { startReveal(); }
-}
-
-/* =========================================================
-   DÉROULÉ DE L'ÉPISODE
-========================================================= */
-function startIntro(){
-  setStatus("OUVERTURE","#ffb020");
-  playSequence([
-    {voff:"18h47. Boulogne-Billancourt. Dans l'open space d'Alizéo, une seule lumière résiste encore."},
-    {voff:"Celle de Lucas Moreau, 27 ans, téléprospecteur. Quarante-sept appels passés aujourd'hui. Aucun dirigeant au téléphone."},
-    {voff:"De l'autre côté de la ville, au sixième étage du Groupe Roussel, une autre veilleuse est allumée. Nadine Fabre, assistante de direction depuis vingt-deux ans. Certains l'appellent « le filtre ». Les autres, « le mur »."},
-    {voff:"Ce soir, Lucas tente sa chance une dernière fois. Et il s'apprête à commettre l'erreur que neuf téléprospecteurs sur dix commettent… avant même d'avoir dit « bonjour »."}
-  ], ()=>askTrap(TRAP_QCM, scene1));
-}
-
-function scene1(){
-  setStatus("APPEL Nº1 — 18H47","#ff3355");
-  setTs("left","OPEN SPACE ALIZÉO — 18H47");
-  setTs("right","DIRECTION GÉNÉRALE — 18H47");
-  document.getElementById("panel-right").classList.add("ringing");
-  playSequence([
-    {side:"left",speaker:"LUCAS",text:"Allez… Dernier appel de la journée. Après celui-là, je rentre."},
-    {side:"left",speaker:"LUCAS",text:"01 46 22 18 04… Bon. Je me lance.",mood:{lucas:"stressed"}},
-    {voff:"Sixième étage. Le téléphone de la direction générale se met à sonner."},
-    {side:"right",speaker:"NADINE",text:"Groupe Roussel, direction générale. Bonsoir."},
-    {side:"left",speaker:"LUCAS",text:"Bonsoir madame ! Lucas Moreau, de la société Alizéo. J'aimerais parler à monsieur Roussel, s'il vous plaît — nous éditons une solution de pilotage qui pourrait vraiment l'intéresser."},
-    {side:"right",speaker:"NADINE",text:"Monsieur Roussel ne prend pas ce type d'appel. Vous pouvez écrire à contact@groupe-roussel.fr. Bonne soirée."},
-    {side:"left",speaker:"LUCAS",text:"Ah… euh, oui. D'accord. Merci quand même…",mood:{lucas:"stressed"},dim:"right"},
-    {voff:"Clic. Vingt-deux secondes. Personne n'a crié, personne n'a raccroché méchamment. Et pourtant, Lucas vient de commettre trois erreurs. Trois."}
-  ], ()=>{
-    document.getElementById("panel-right").classList.remove("ringing");
-    brunoEnters();
+function showFeedback({cls,pts,speaker,text,onContinue}){
+  const iz=document.getElementById("izone");
+  const fp=document.getElementById("feedback-panel");
+  iz.style.display="none";
+  fp.style.display="flex";fp.style.flexDirection="column";fp.style.padding="14px 22px";
+  const spk=SP[speaker];
+  const ptsLine=pts!==null&&pts!==undefined?`<div class="pts-line">+${pts} point${pts>1?"s":""}</div>`:"";
+  fp.innerHTML=`
+    <div class="fb-inner">
+      <div class="fb-card ${cls}">
+        ${ptsLine}
+        <span class="fb-name" style="color:${spk.c}">${spk.short}</span>
+        ${text}
+      </div>
+    </div>
+    <div class="fb-actions" style="flex-shrink:0;margin-top:10px;">
+      <button class="btn-continue" id="fb-go">Continuer ▸</button>
+    </div>`;
+  document.getElementById("fb-go").addEventListener("click",()=>{
+    fp.style.display="none";fp.innerHTML="";
+    onContinue();
   });
 }
 
-function brunoEnters(){
-  setStatus("COACHING","#2ee6a8");
-  playSequence([
-    {enter:"bruno",voff:"Une silhouette s'approche dans la pénombre. Café à la main, démarche tranquille : Bruno, le mentor de l'équipe."},
-    {side:"center",speaker:"BRUNO",text:"Vingt-deux secondes. Presque un record, ça. T'as même pas eu le temps de finir ta phrase — le mur t'a renvoyé avant la chute."},
-    {side:"center",speaker:"BRUNO",text:"Pas de panique, ça arrive aux meilleurs. La vraie question, c'est : tu sais ce qui vient de se passer, là ?"}
-  ], ()=>askQCM(D1,{badge:"ÉTAPE 3 — DIAGNOSTIC",speaker:"BRUNO",onDone:()=>
-    askQCM(D2,{badge:"ÉTAPE 3 — DIAGNOSTIC",speaker:"BRUNO",onDone:theoryTransition})
+function showFeedbackWithRetry({speaker,wrongFb,hint,qdata,opts,attempts}){
+  const iz=document.getElementById("izone");
+  const fp=document.getElementById("feedback-panel");
+  iz.style.display="none";
+  fp.style.display="flex";fp.style.flexDirection="column";fp.style.padding="14px 22px";
+  const spk=SP[speaker];
+  let resolved=false;
+  fp.innerHTML=`
+    <div class="fb-inner">
+      <div class="fb-card hint">
+        <span class="fb-name" style="color:${spk.c}">${spk.short}</span>
+        ${wrongFb}
+        <div class="hint-label">Indice</div>
+        <span style="color:var(--txt-med);font-size:.7rem;">${hint}</span>
+      </div>
+      <div style="margin-top:10px;font-family:var(--font-display);font-size:.6rem;letter-spacing:2px;color:var(--txt-lo);">Réessayez :</div>
+      <div class="retry-opts" id="retry-opts"></div>
+    </div>`;
+  const ro=document.getElementById("retry-opts");
+  qdata.opts.forEach((o,i)=>{
+    const already=document.querySelectorAll(".q-btn.wrong");
+    let wasWrong=false;
+    // Check if this option was already tried wrong (we track by index)
+    already.forEach(el=>{ if(el.textContent.includes(o.t.slice(0,20))) wasWrong=true; });
+    const b=document.createElement("button");
+    b.className="retry-btn"+(wasWrong?" wrong":"");
+    b.innerHTML=`<span class="q-letter" style="font-family:var(--font-display);color:var(--txt-xlo);font-size:.75rem;flex-shrink:0;">${"ABC"[i]}</span><span>${o.t}</span>`;
+    if(wasWrong){b.disabled=true;}
+    b.addEventListener("click",()=>{
+      if(resolved||wasWrong)return;
+      if(i===qdata.correct){
+        resolved=true;
+        b.classList.add("right");
+        let pts=null;
+        if(opts.scored){
+          pts=1;
+          st.score+=pts;
+          if(qdata.rep)updateRep(qdata.rep,pts);
+          st.results.push({skill:qdata.skill,pts,rep:qdata.rep});
+          document.getElementById("score-val").textContent=st.score;
+          popPts(pts);
+        }
+        // Show final good feedback
+        fp.innerHTML=`
+          <div class="fb-inner">
+            <div class="fb-card good">
+              ${pts!==null?`<div class="pts-line">+${pts} point</div>`:""}
+              <span class="fb-name" style="color:${spk.c}">${spk.short}</span>
+              ${qdata.opts[i].fb}
+            </div>
+          </div>
+          <div class="fb-actions" style="flex-shrink:0;margin-top:10px;">
+            <button class="btn-continue" id="fb-go2">Continuer ▸</button>
+          </div>`;
+        document.getElementById("fb-go2").addEventListener("click",()=>{
+          fp.style.display="none";fp.innerHTML="";
+          opts.onDone();
+        });
+      } else {
+        resolved=true;
+        b.classList.add("wrong");b.disabled=true;
+        if(opts.scored){
+          if(qdata.rep)updateRep(qdata.rep,0);
+          st.results.push({skill:qdata.skill,pts:0,rep:qdata.rep});
+        }
+        fp.innerHTML=`
+          <div class="fb-inner">
+            <div class="fb-card bad">
+              <span class="fb-name" style="color:var(--red)">Bonne réponse</span>
+              ${qdata.reveal}
+            </div>
+          </div>
+          <div class="fb-actions" style="flex-shrink:0;margin-top:10px;">
+            <button class="btn-continue" id="fb-go3">Continuer ▸</button>
+          </div>`;
+        document.getElementById("fb-go3").addEventListener("click",()=>{
+          fp.style.display="none";fp.innerHTML="";
+          opts.onDone();
+        });
+      }
+    });
+    ro.appendChild(b);
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   THÉORIE — FREEZE EN SCÈNE
+═══════════════════════════════════════════════════ */
+let thIdx=0;
+function renderTheory(){
+  const c=THEORY[thIdx];
+  document.getElementById("th-kicker").textContent=c.kicker;
+  document.getElementById("th-title").textContent=c.k;
+  document.getElementById("th-count").textContent=`Briefing Bruno — ${thIdx+1} / ${THEORY.length}`;
+  document.getElementById("th-body").innerHTML=c.h;
+  document.getElementById("th-prev").style.visibility=thIdx===0?"hidden":"visible";
+  const last=thIdx===THEORY.length-1;
+  document.getElementById("th-next").textContent=last?"Terminer le briefing ▸":"Suivant ▸";
+}
+function thPrev(){if(thIdx>0){thIdx--;renderTheory();}}
+function thNext(){
+  if(thIdx<THEORY.length-1){thIdx++;renderTheory();}
+  else{document.getElementById("freeze-overlay").classList.remove("on");startReveal();}
+}
+
+/* ═══════════════════════════════════════════════════
+   DÉROULÉ ÉPISODE
+═══════════════════════════════════════════════════ */
+function startIntro(){
+  setStatus("OUVERTURE","var(--gold)");
+  playSeq([
+    {voff:"18h47. Boulogne-Billancourt. Dans l'open space d'Alizéo, une seule lumière résiste encore."},
+    {voff:"Celle de Lucas Moreau, 27 ans, téléprospecteur. Quarante-sept appels passés aujourd'hui. Aucun dirigeant au téléphone."},
+    {voff:"De l'autre côté de la ville, au sixième étage du Groupe Roussel, Nadine Fabre, assistante de direction depuis vingt-deux ans. Certains l'appellent « le filtre ». Les autres, « le mur »."},
+    {voff:"Lucas tente sa chance une dernière fois. Il s'apprête à commettre l'erreur que neuf téléprospecteurs sur dix commettent… avant même d'avoir dit « bonjour »."}
+  ],()=>askTrap(scene1));
+}
+
+function scene1(){
+  setStatus("APPEL N°1 — 18H47","var(--red)");
+  setTs("l","OPEN SPACE ALIZÉO — 18H47");
+  setTs("r","DIRECTION GÉN. — 18H47");
+  document.getElementById("pr").querySelector("#phone-led").style.animation="ledfast .45s infinite";
+  playSeq([
+    {side:"left",speaker:"LUCAS",text:"Dernier appel de la journée. 01 46 22 18 04… On y va.",mood:{lucas:"stressed"}},
+    {voff:"Sixième étage. Le téléphone de la direction générale se met à sonner."},
+    {side:"right",speaker:"NADINE",text:"Groupe Roussel, direction générale. Bonsoir."},
+    {side:"left",speaker:"LUCAS",text:"Bonsoir madame ! Lucas Moreau, de la société Alizéo. J'aimerais parler à monsieur Roussel, s'il vous plaît — nous éditons une solution de pilotage qui pourrait vraiment l'intéresser.",mood:{lucas:"stressed"}},
+    {side:"right",speaker:"NADINE",text:"Monsieur Roussel ne prend pas ce type d'appel. Vous pouvez écrire à contact@groupe-roussel.fr. Bonne soirée."},
+    {side:"left",speaker:"LUCAS",text:"Ah… euh, d'accord. Merci quand même.",mood:{lucas:"stressed"}},
+    {voff:"Clic. Vingt-deux secondes. Personne n'a raccroché méchamment. Et pourtant, Lucas vient de commettre trois erreurs. Trois."}
+  ],()=>{
+    document.getElementById("pr").querySelector("#phone-led").style.animation="ledslow 2.8s infinite";
+    brunoArrives();
+  });
+}
+
+function brunoArrives(){
+  setStatus("COACHING","var(--teal)");
+  playSeq([
+    {enter:"bruno",voff:"Une silhouette s'approche. Café à la main, démarche tranquille. Bruno, le mentor de l'équipe."},
+    {side:"center",speaker:"BRUNO",text:"Vingt-deux secondes. Presque un record, ça. Le mur t'a renvoyé avant que tu finisses ta phrase."},
+    {side:"center",speaker:"BRUNO",text:"Mais tu sais ce qui vient de se passer, là ? Parce que si tu le sais, on peut avancer."}
+  ],()=>askQCM(D1,{badge:"Diagnostic — 1/2",speaker:"BRUNO",onDone:()=>
+    askQCM(D2,{badge:"Diagnostic — 2/2",speaker:"BRUNO",onDone:theoryTransition})
   }));
 }
 
 function theoryTransition(){
-  playSequence([
-    {side:"center",speaker:"BRUNO",text:"Bien. Assieds-toi. Cinq minutes, je te promets — mais après ça, tu ne verras plus jamais un standard de la même façon."},
-    {side:"center",speaker:"BRUNO",text:"On commence par la seule chose qu'il faut comprendre : de l'autre côté du fil, il n'y a pas un mur. Il y a un métier."}
-  ], ()=>{
-    setStatus("LE BRIEFING","#2ee6a8");
-    showOverlay("theory-screen");
+  playSeq([
+    {side:"center",speaker:"BRUNO",text:"Bien. Assieds-toi. Cinq minutes — et après ça, tu ne verras plus jamais un standard de la même façon."},
+  ],()=>{
+    setStatus("BRIEFING","var(--teal)");
+    document.getElementById("freeze-char").innerHTML=SVG.BRUNO;
+    thIdx=0;renderTheory();
+    document.getElementById("freeze-overlay").classList.add("on");
   });
 }
 
 function startReveal(){
-  setStatus("LA RÉPONSE","#ffb020");
-  const i=state.trapChoice;
-  document.getElementById("reveal-choice").innerHTML=`VOUS AVIEZ RÉPONDU <b>${"ABC"[i]}</b> — « ${TRAP_QCM.options[i].text} »`;
-  document.getElementById("reveal-detail").innerHTML=REVEAL_TEXTS[i]+REVEAL_GRID;
-  showOverlay("reveal-screen");
+  setStatus("LA RÉPONSE","var(--gold)");
+  const i=st.trap;
+  document.getElementById("rv-choice").innerHTML=`Vous aviez répondu <b>${"ABC"[i]}</b> — « ${TRAP.opts[i]} »`;
+  document.getElementById("rv-body").innerHTML=REVEAL_TEXTS[i]+`
+    <div style="margin-top:12px;">
+      <div class="rg-row ko">A — Un argumentaire plus convaincant ? Il n'est même jamais jugé : le statut de l'appelant, lui, l'est déjà.</div>
+      <div class="rg-row ko">B — Les assistantes bloquent tout ? Non : avocats, experts-comptables et fournisseurs passent chaque jour.</div>
+      <div class="rg-row ok">C — La position basse. La seule des trois qui se corrige en une seule phrase.</div>
+    </div>`;
+  showOv("ov-reveal");
 }
 
 function startReplay(){
-  setStatus("REJEU — LENDEMAIN, 9H12","#ffb020");
-  setTs("left","OPEN SPACE ALIZÉO — LENDEMAIN, 9H12");
-  setTs("right","DIRECTION GÉNÉRALE — 9H12");
+  setStatus("REJEU — 9H12","var(--gold)");
+  setTs("l","OPEN SPACE ALIZÉO — LENDEMAIN, 9H12");
+  setTs("r","DIRECTION GÉN. — 9H12");
   applyMood({lucas:"confident"});
-  playSequence([
-    {undim:true,voff:"Le lendemain. 9h12. Lucas a répété sa phrase trois fois à voix haute. Bruno sirote son café à côté. Au sixième étage du Groupe Roussel, le téléphone sonne."},
+  document.getElementById("ov-reveal").classList.remove("on");
+  document.getElementById("bruno-react").innerHTML=SVG.BRUNO;
+  document.getElementById("bruno-react").classList.add("show");
+  playSeq([
+    {voff:"Le lendemain. 9h12. Lucas a répété sa phrase trois fois à voix haute. Bruno observe depuis son bureau."},
     {side:"right",speaker:"NADINE",text:"Groupe Roussel, direction générale. Bonjour."},
-    {side:"center",speaker:"BRUNO",text:"Attends — avant que tu parles. Elle ne verra ni ton visage, ni ta tenue. Rien de tout ça. Alors dis-moi : qu'est-ce qui va trahir ta position, si tu n'y prends pas garde ?"}
-  ], ()=>askQCM(S1,{badge:"QUESTION 1/4",scored:true,speaker:"BRUNO",onDone:s1FollowUp}));
+    {side:"center",speaker:"BRUNO",text:"Stop. Avant que tu parles. Elle ne te voit pas. Qu'est-ce qui va te trahir si ta voix ne suit pas ?"}
+  ],()=>askQCM(QS1,{badge:"Question 1/4",scored:true,speaker:"BRUNO",onDone:seq1}));
 }
 
-function s1FollowUp(){
-  playSequence([
-    {side:"left",speaker:"LUCAS",text:"La voix qui monte, le débit qui s'emballe… Je respire. Voix posée. C'est parti.",mood:{lucas:"confident"}},
+function seq1(){
+  playSeq([
+    {side:"left",speaker:"LUCAS",text:"Voix posée, débit lent. C'est parti.",mood:{lucas:"confident"}},
     {side:"left",speaker:"LUCAS",text:"Bonjour — c'est bien le bureau de monsieur Roussel ?"},
-    {side:"right",speaker:"NADINE",text:"…C'est bien. C'est à quel sujet ?"},
-    {voff:"Le moment décisif. Le filtre vient de poser sa question. À Lucas d'y répondre — et là, chaque mot compte."}
-  ], ()=>askQCM(S2,{badge:"QUESTION 2/4",scored:true,speaker:"BRUNO",onDone:s2FollowUp}));
+    {side:"right",speaker:"NADINE",text:"C'est bien. C'est à quel sujet ?"},
+    {voff:"Le moment décisif. Le filtre vient de poser sa question — chaque mot compte maintenant."}
+  ],()=>askQCM(QS2,{badge:"Question 2/4",scored:true,speaker:"BRUNO",onDone:seq2}));
 }
 
-function s2FollowUp(){
-  playSequence([
-    {side:"right",speaker:"NADINE",text:"…Le dossier des ateliers. Un instant, je vérifie son planning."},
-    {voff:"Pendant que la ligne patiente… Petit retour en arrière : ce matin même, dans la cuisine d'Alizéo, un « vieux briscard » de l'équipe avait un conseil à donner à Lucas."},
-    {side:"center",speaker:"BRUNO",text:"Ah, celui-là. Écoute bien, parce que ce genre de « conseil », tu vas l'entendre toute ta carrière. Qu'est-ce que t'en penses ?"}
-  ], ()=>askQCM(S3,{badge:"QUESTION 3/4",scored:true,speaker:"BRUNO",onDone:s3FollowUp}));
+function seq2(){
+  playSeq([
+    {side:"right",speaker:"NADINE",text:"Le dossier des ateliers… Un instant, je vérifie son planning."},
+    {voff:"Pendant que la ligne patiente, un flash-back. Ce matin, dans la cuisine, un collègue avait un conseil à donner."},
+    {side:"center",speaker:"BRUNO",text:"Ah, ce conseil-là. Écoute bien — parce que tu vas l'entendre toute ta carrière. Qu'est-ce que t'en penses ?"}
+  ],()=>askQCM(QS3,{badge:"Question 3/4",scored:true,speaker:"BRUNO",onDone:seq3}));
 }
 
-function s3FollowUp(){
-  playSequence([
+function seq3(){
+  playSeq([
     {side:"right",speaker:"NADINE",text:"Monsieur Roussel est en réunion jusqu'à 10h30. Vous voulez que je lui transmette un message ?"},
-    {voff:"Dernier test. Nadine vient de tendre une perche. Reste à ne pas la casser."}
-  ], ()=>askQCM(S4,{badge:"QUESTION 4/4",scored:true,speaker:"BRUNO",onDone:s4FollowUp}));
+    {voff:"Nadine tend une perche. Reste à ne pas la casser."}
+  ],()=>askQCM(QS4,{badge:"Question 4/4",scored:true,speaker:"BRUNO",onDone:seq4}));
 }
 
-function s4FollowUp(){
-  playSequence([
-    {side:"right",speaker:"NADINE",text:"C'est bien lui qui suit ce dossier. Rappelez à 10h30 — je vous le passe.",mood:{nadine:"smile"}},
+function seq4(){
+  playSeq([
+    {side:"right",speaker:"NADINE",text:"C'est lui, oui. Rappelez à 10h30 — je vous le passe.",mood:{nadine:"smile"}},
     {side:"left",speaker:"LUCAS",text:"Merci infiniment, madame Fabre. À tout à l'heure.",mood:{lucas:"confident"}},
-    {side:"center",speaker:"BRUNO",text:"Tu vois le tableau ? Hier : vingt-deux secondes et un échec. Ce matin : un créneau et une alliée. Même mur, même Nadine — autre Lucas. Allez, va faire tes comptes."}
-  ], showBilan);
+    {side:"center",speaker:"BRUNO",text:"Hier : vingt-deux secondes et un échec. Ce matin : un créneau et une alliée. Même mur, même Nadine — autre Lucas."}
+  ],showBilan);
 }
 
 function showBilan(){
-  setStatus("BILAN","#2ee6a8");
-  const total=state.score;
-  let title,cls;
-  if(total===12){ title="Sans faute. Le mur a une porte — et vous en avez la clé."; cls="ok"; }
-  else if(total>=8){ title="Solide. Le réflexe se construit — quelques ajustements, et l'épisode 1 est plié."; cls="ok"; }
-  else if(total>=5){ title="Les fondamentaux sont là. Le réflexe, lui, demandera de la répétition — c'est le rôle des prochains épisodes."; cls="mid"; }
-  else { title="Le réflexe n'est pas encore là. Normal : c'est votre premier épisode. On répète, on recommence — et ça rentre."; cls="ko"; }
-  document.getElementById("bilan-title").textContent=title;
-  const ptsEl=document.getElementById("bilan-pts");
+  setStatus("BILAN","var(--teal)");
+  const total=st.score;
+  const prof=SDR_PROFILES.find(p=>total>=p.range[0]&&total<=p.range[1])||SDR_PROFILES[0];
+  document.getElementById("bil-title").textContent="Votre bilan, épisode 1";
+  const ptsEl=document.getElementById("bil-pts");
   ptsEl.textContent=total;
-  ptsEl.style.color = cls==="ok" ? "#2ee6a8" : (cls==="mid" ? "#ffb020" : "#ff3355");
-  const rows=state.results.map(r=>{
-    const c=r.pts===3?"ok":(r.pts===1?"mid":"ko");
-    const v=r.pts===3?"Acquis du premier coup.":(r.pts===1?"Juste — mais l'indice a aidé. À consolider.":"Point fragile. Révision programmée.");
+  ptsEl.style.color=prof.color;
+  document.getElementById("sdr-profile-title").textContent=prof.title;
+  document.getElementById("sdr-profile-title").style.color=prof.color;
+  document.getElementById("sdr-profile-desc").textContent=prof.desc;
+  document.getElementById("sdr-name-hud").textContent="Vous";
+  document.getElementById("sdr-title-hud").textContent=prof.title;
+
+  // Rep profile bars in bilan
+  const rb=document.getElementById("rep-profile-bars");
+  rb.innerHTML=["posture","cadre","integrite","alliance"].map(k=>{
+    const pts=st.rep[k]||0;
+    const pct=Math.round(pts/3*100);
+    const label={posture:"Posture",cadre:"Cadre",integrite:"Intégrité",alliance:"Alliance"}[k];
+    return `<div class="rp-item"><span class="rp-label">${label}</span><div class="rp-track"><div class="rp-fill ${k}" style="width:${pct}%"></div></div></div>`;
+  }).join("");
+
+  // Rows
+  const rows=st.results.map(r=>{
+    const c=r.pts===3?"ok":r.pts===1?"mid":"ko";
+    const v=r.pts===3?"Acquis du premier coup.":r.pts===1?"Acquis avec un indice — à consolider.":"Point fragile — révision programmée.";
     return `<div class="bilan-row ${c}"><div class="br-skill">${r.skill}</div><div class="br-pts">${r.pts}/3</div><div class="br-verdict">${v}</div></div>`;
   }).join("");
-  document.getElementById("bilan-rows").innerHTML=rows;
-  const weak=state.results.filter(r=>r.pts<3);
-  document.getElementById("bilan-revise").innerHTML = weak.length
-    ? "Ces points reviendront dans les prochains jours, glissés dans d'autres scènes — sans annonce. Des révisions déguisées : votre mémoire s'en chargera, même sans vous."
-    : "Rien à réviser sur cet épisode. Profitez-en — ça ne durera pas.";
-  showOverlay("bilan-screen");
+  document.getElementById("bil-rows").innerHTML=rows;
+
+  // Memo Bruno personnalisé
+  const weak=st.results.filter(r=>r.pts<3);
+  const memo=weak.length===0
+    ? `<b>Rien à réviser sur cet épisode.</b> Profitez-en — ça ne durera pas. Les prochains épisodes testent d'autres couches.`
+    : `Ces points — <b>${weak.map(r=>r.skill).join(", ")}</b> — reviendront dans les prochains jours, glissés dans d'autres scènes, sans annonce. Des révisions déguisées : la mémoire s'en charge, même sans vous.`;
+  document.getElementById("bruno-memo-text").innerHTML=`<div class="bruno-memo-head">NOTE DE BRUNO</div>${memo}`;
+
+  showOv("ov-bilan");
 }
 
 function cliffhanger(){
-  setStatus("10H30 — LIGNE ROUSSEL","#ff3355");
-  setTs("left","OPEN SPACE ALIZÉO — 10H30");
-  setTs("right","DIRECTION GÉNÉRALE — 10H30");
-  document.getElementById("char-bruno").classList.remove("in");
-  document.getElementById("panel-right").classList.add("ringing");
-  playSequence([
-    {voff:"10h30, pile. Lucas recompose le numéro. Deux sonneries. Puis le déclic."},
+  setStatus("10H30 — LIGNE ROUSSEL","var(--red)");
+  setTs("l","OPEN SPACE ALIZÉO — 10H30");
+  setTs("r","DIRECTION GÉN. — 10H30");
+  document.getElementById("ov-bilan").classList.remove("on");
+  document.getElementById("bruno-react").classList.remove("show");
+  document.getElementById("c-bruno").classList.remove("in");
+  document.getElementById("pr").querySelector("#phone-led").style.animation="ledfast .45s infinite";
+  playSeq([
+    {voff:"10h30, pile. Lucas recompose le numéro. Deux sonneries. Le déclic."},
     {side:"right",speaker:"NADINE",text:"Je vous le passe. Bonne chance.",mood:{nadine:"smile"}},
-    {enter:"roussel",voff:"Un silence. Un souffle. Et une voix que Lucas n'a pas anticipée — celle qui décide de tout."},
+    {enter:"roussel",voff:"Un silence. Un souffle. Et une voix que Lucas n'avait pas anticipée."},
     {side:"center",speaker:"ROUSSEL",text:"Oui, monsieur Moreau ? Je vous écoute. Vous avez trente secondes.",mood:{lucas:"stressed"}}
-  ], ()=>{
-    document.getElementById("panel-right").classList.remove("ringing");
-    showOverlay("final-screen");
+  ],()=>{
+    document.getElementById("pr").querySelector("#phone-led").style.animation="ledslow 2.8s infinite";
+    showOv("ov-final");
   });
 }
 
-/* =========================================================
+/* ═══════════════════════════════════════════════════
    INIT
-========================================================= */
+═══════════════════════════════════════════════════ */
 function init(){
-  document.querySelector("#char-lucas .slot").innerHTML=SVG_LUCAS;
-  document.querySelector("#char-nadine .slot").innerHTML=SVG_NADINE;
-  document.querySelector("#char-bruno .slot").innerHTML=SVG_BRUNO;
-  document.querySelector("#char-roussel .slot").innerHTML=SVG_ROUSSEL;
-  document.querySelector("#theory-screen .char-bruno-mini .slot").innerHTML=SVG_BRUNO;
-  document.getElementById("click-catcher").addEventListener("click",()=>{
-    if(!seqState.active) return;
-    if(!voffComplete()) return;
-    seqState.idx++;
-    showLine();
+  document.getElementById("c-lucas").innerHTML=SVG.LUCAS;
+  document.getElementById("c-nadine").innerHTML=SVG.NADINE;
+  document.getElementById("c-bruno").innerHTML=SVG.BRUNO;
+  document.getElementById("c-roussel").innerHTML=SVG.ROUSSEL;
+
+  // Expression toggles via CSS classes déjà dans le SVG
+  const lc=document.getElementById("c-lucas");
+  lc.querySelectorAll(".brows-s,.brows-c,.mouth-sad,.mouth-ok,.sweat").forEach(el=>el.style.display="none");
+  const nd=document.getElementById("c-nadine");
+  nd.querySelectorAll(".mouth-smile").forEach(el=>el.style.display="none");
+
+  document.getElementById("clicker").addEventListener("click",()=>{
+    if(!seq.active)return;
+    if(!voffDone())return;
+    seq.idx++;showLine();
   });
-  renderTheory();
+
   startIntro();
 }
 window.addEventListener("load",init);
+
+// Dynamique LED phone
+document.addEventListener("DOMContentLoaded",()=>{
+  const style=document.createElement("style");
+  style.textContent=`@keyframes ledfast{0%,100%{opacity:1;}50%{opacity:.1;}} @keyframes ledslow{0%,100%{opacity:.2;}50%{opacity:.9;}}`;
+  document.head.appendChild(style);
+});
 </script>
 </body>
 </html>
