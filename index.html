@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TITAN COLD CALL - Ep 1 : Split Screen</title>
+    <title>SDR ACADEMY - Épisode : Le Premier Contact</title>
     <style>
-        /* --- FONT & RESET --- */
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Oswald:wght@500;700&display=swap');
-        
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Permanent+Marker&display=swap');
+
         * {
             margin: 0;
             padding: 0;
@@ -16,591 +15,348 @@
         }
 
         body {
-            background-color: #050505;
-            color: #fff;
-            font-family: 'JetBrains Mono', monospace;
-            overflow: hidden;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            font-family: 'Montserrat', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            overflow: hidden;
         }
 
-        /* --- MAIN CONTAINER --- */
-        #game-container {
+        #game-wrapper {
             width: 100%;
             max-width: 1000px;
             aspect-ratio: 16/9;
-            background-color: #0a0a0a;
-            border: 2px solid #1a1a1a;
+            background: #111827;
+            border: 2px solid #374151;
+            border-radius: 12px;
             position: relative;
-            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
-            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
 
-        /* --- HUD / UI ELEMENTS --- */
-        #hud {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 15px 20px;
+        /* --- BARRE DE STATUT / HUD --- */
+        .game-hud {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
-            z-index: 100;
-            font-size: 0.8rem;
-            color: #555;
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            padding: 12px 20px;
+            background: #1f2937;
+            border-bottom: 2px solid #374151;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
         }
 
-        .hud-status {
-            color: #ff0033;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .hud-title { color: #60a5fa; }
+        .hud-score { color: #34d399; }
 
-        .hud-status::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: #ff0033;
-            border-radius: 50%;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 0, 51, 0.7); }
-            70% { opacity: 0.5; box-shadow: 0 0 0 10px rgba(255, 0, 51, 0); }
-            100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 0, 51, 0); }
-        }
-
-        /* --- SCENE MANAGEMENT --- */
-        .scene {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+        /* --- SCÈNES --- */
+        .game-scene {
+            flex: 1;
+            position: relative;
             display: none;
             flex-direction: column;
-            justify-content: flex-end;
-            padding: 0;
-            background: radial-gradient(circle, rgba(20,20,20,1) 0%, rgba(5,5,5,1) 100%);
-            opacity: 0;
-            transition: opacity 0.5s ease;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
         }
 
-        .scene.active {
+        .game-scene.active {
             display: flex;
-            opacity: 1;
         }
 
-        /* --- SPLIT SCREEN LAYOUT --- */
-        .split-screen {
-            display: flex;
-            width: 100%;
-            height: 65%;
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
-
-        .character-panel {
+        /* --- ZONE VISUELLE TYPE BD (PERSONNAGES & DÉCOR) --- */
+        .stage-area {
             flex: 1;
             position: relative;
             display: flex;
+            justify-content: space-around;
             align-items: flex-end;
-            justify-content: center;
             padding: 20px;
-            overflow: hidden;
         }
 
-        .character-mathieu {
-            background: linear-gradient(180deg, rgba(255, 174, 0, 0.05) 0%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.9) 100%);
-            border-right: 1px solid #333;
+        .character-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease;
         }
 
-        .character-chloe {
-            background: linear-gradient(180deg, rgba(0, 168, 255, 0.05) 0%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.9) 100%);
-            border-left: 1px solid #333;
+        .character-card.speaking {
+            transform: scale(1.05);
         }
 
-        /* Visual placeholders for characters */
-        .avatar {
-            width: 120px;
+        .avatar-box {
+            width: 130px;
             height: 160px;
-            position: absolute;
-            bottom: 40px;
-            filter: grayscale(80%) contrast(120%);
-            opacity: 0.8;
+            background: #334155;
+            border: 3px solid #475569;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
         }
 
-        .mathieu-avatar {
-            background: linear-gradient(45deg, #ffae00, transparent);
-            clip-path: polygon(20% 0, 80% 0, 100% 100%, 0% 100%);
+        .character-card.speaking .avatar-box {
+            border-color: #60a5fa;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.4);
         }
 
-        .chloe-avatar {
-            background: linear-gradient(45deg, #00a8ff, transparent);
-            clip-path: polygon(20% 0, 80% 0, 100% 100%, 0% 100%);
+        .avatar-box img, .avatar-placeholder {
+            font-size: 3rem;
         }
 
-        .char-name {
+        .character-tag {
+            margin-top: 8px;
+            background: #1e293b;
+            border: 1px solid #475569;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Bulle de dialogue BD */
+        .comic-bubble {
             position: absolute;
             top: 20px;
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            color: #111827;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            max-width: 80%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 10;
         }
 
-        .mathieu-name { color: #ffae00; left: 20px; }
-        .chloe-name { color: #00a8ff; right: 20px; }
-
-        /* --- DIALOGUE BOX (Bottom) --- */
-        .dialogue-area {
+        .comic-bubble::after {
+            content: '';
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            min-height: 35%;
-            background: rgba(5, 5, 5, 0.95);
-            border-top: 1px solid #222;
-            padding: 20px 40px;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #ffffff transparent;
+            display: block;
+            width: 0;
+        }
+
+        /* --- ZONE INTERACTIVE (BAS) --- */
+        .interaction-area {
+            min-height: 200px;
+            background: #111827;
+            border-top: 2px solid #374151;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
         }
 
-        .dialogue-text {
-            font-size: 1.1rem;
-            color: #fff;
-            margin-bottom: 15px;
+        .narrator-text {
+            font-size: 0.95rem;
+            color: #9ca3af;
             text-align: center;
-            max-width: 800px;
-            min-height: 30px;
+            margin-bottom: 15px;
+            font-style: italic;
+            min-height: 40px;
         }
 
-        .dialogue-speaker {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        .speaker-mathieu { color: #ffae00; }
-        .speaker-chloe { color: #00a8ff; }
-        .speaker-narrator { color: #555; font-style: italic; font-size: 0.8rem; }
-
-        /* --- QCM BUTTONS --- */
-        .qcm-container {
+        .choices-container {
             display: flex;
             flex-direction: column;
             gap: 10px;
             width: 100%;
             max-width: 800px;
-            margin-top: 10px;
         }
 
-        .qcm-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid #333;
-            color: #fff;
-            padding: 12px 15px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
+        .choice-btn {
+            background: #1f2937;
+            border: 1px solid #374151;
+            color: #f3f4f6;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
             text-align: left;
             cursor: pointer;
             transition: all 0.2s ease;
-            position: relative;
         }
 
-        .qcm-btn::before {
-            content: '>';
-            margin-right: 10px;
-            color: #555;
+        .choice-btn:hover {
+            background: #374151;
+            border-color: #60a5fa;
+            transform: translateX(4px);
         }
 
-        .qcm-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: #00a8ff;
-            color: #00a8ff;
-            transform: translateX(5px);
+        .choice-btn.correct {
+            background: rgba(52, 211, 153, 0.2);
+            border-color: #34d399;
+            color: #34d399;
         }
 
-        .qcm-btn.wrong {
-            border-color: #ff0033;
-            background: rgba(255, 0, 51, 0.1);
-            color: #ff0033;
+        .choice-btn.wrong {
+            background: rgba(248, 113, 113, 0.2);
+            border-color: #f87171;
+            color: #f87171;
         }
 
-        .qcm-btn.right {
-            border-color: #00ff88;
-            background: rgba(0, 255, 136, 0.1);
-            color: #00ff88;
-        }
-
-        .qcm-btn.right::before { content: '✓'; color: #00ff88; }
-
-        /* --- THEORY SCREEN --- */
-        #theory-screen {
-            display: none;
-            flex-direction: column;
-            justify-content: flex-start;
-            padding: 60px 40px;
-            overflow-y: auto;
-        }
-        
-        #theory-screen.active { display: flex; }
-
-        .theory-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .theory-header h1 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 2rem;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            color: #00a8ff;
-        }
-
-        .theory-header p {
-            font-size: 0.8rem;
-            color: #555;
-            text-transform: uppercase;
-        }
-
-        .theory-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-            width: 90%;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .theory-card {
-            background: rgba(0, 168, 255, 0.05);
-            border-left: 3px solid #00a8ff;
-            padding: 15px;
-        }
-
-        .theory-title {
-            font-family: 'Oswald', sans-serif;
-            color: #fff;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .theory-text {
-            font-size: 0.85rem;
-            line-height: 1.5;
-            color: #ccc;
-        }
-
-        .highlight { color: #00a8ff; font-weight: bold; }
-        .bad { color: #ff0033; text-decoration: line-through; opacity: 0.7; }
-
-        .btn-validate {
-            margin: 30px auto 0;
-            background: #00a8ff;
-            color: #000;
+        .action-btn {
+            background: #3b82f6;
+            color: #ffffff;
             border: none;
-            padding: 15px 30px;
-            font-family: 'Oswald', sans-serif;
-            text-transform: uppercase;
-            font-size: 1rem;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
             cursor: pointer;
-            letter-spacing: 2px;
-        }
-
-        /* --- CLIFFHANGER --- */
-        #cliffhanger-screen {
-            display: none;
-            justify-content: center;
-            align-items: center;
-            background: #000;
-            text-align: center;
-        }
-
-        #cliffhanger-screen.active { display: flex; }
-
-        .ch-content h1 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 3rem;
-            color: #ff0033;
-            text-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
-            margin-bottom: 10px;
-        }
-        
-        .ch-content p {
-            color: #555;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
+            transition: background 0.2s;
         }
 
-        /* --- EFFECTS --- */
-        .shake {
-            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        .action-btn:hover {
+            background: #2563eb;
         }
-
-        @keyframes shake {
-            10%, 90% { transform: translate3d(-1px, 0, 0); }
-            20%, 80% { transform: translate3d(2px, 0, 0); }
-            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-            40%, 60% { transform: translate3d(4px, 0, 0); }
-        }
-
-        .cursor::after {
-            content: '_';
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink { 50% { opacity: 0; } }
-
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #111; }
-        ::-webkit-scrollbar-thumb { background: #333; }
-
     </style>
 </head>
 <body>
 
-    <div id="game-container">
-        <div id="hud">
-            <div class="hud-left">TITAN // EPI. 01 : LE BOUCLIER</div>
-            <div class="hud-status" id="status-text">APPEL EN COURS</div>
+    <div id="game-wrapper">
+        <!-- HUD -->
+        <div class="game-hud">
+            <div class="hud-title" id="hud-title">ÉPISODE 1 : L'APPEL D'ACCROCHE</div>
+            <div class="hud-score">SCORE : <span id="current-score">0</span> pts</div>
         </div>
 
-        <!-- SCENE 1: INTRO & PRE-TEST -->
-        <div class="scene active" id="intro-screen">
-            <div class="split-screen">
-                <div class="character-panel character-mathieu">
-                    <div class="char-name mathieu-name">MATHIEU</div>
-                    <div class="avatar mathieu-avatar"></div>
+        <!-- SCÈNE 1 : INTRODUCTION NARRATIVE -->
+        <div class="game-scene active" id="scene-intro">
+            <div class="stage-area">
+                <div class="comic-bubble" id="intro-bubble">Chargement de la mise en scène...</div>
+                <div class="character-card">
+                    <div class="avatar-box"><span class="avatar-placeholder">🧑‍💼</span></div>
+                    <div class="character-tag">Lucas (SDR)</div>
                 </div>
-                <div class="character-panel character-chloe">
-                    <div class="char-name chloe-name">CHLOÉ</div>
-                    <div class="avatar chloe-avatar"></div>
+                <div class="character-card">
+                    <div class="avatar-box"><span class="avatar-placeholder">🧔‍♂️</span></div>
+                    <div class="character-tag">Marc (Mentor)</div>
                 </div>
             </div>
-            
-            <div class="dialogue-area">
-                <div class="dialogue-text cursor" id="intro-text"></div>
-                <div class="qcm-container" id="qcm-pretest" style="display: none;">
-                    <div class="qcm-btn" onclick="handlePreTest(0)">A) "Bonjour, j'appelle de la part de Startup X, je voudrais parler à M. Vance."</div>
-                    <div class="qcm-btn" onclick="handlePreTest(1)">B) "Bonjour, c'est à propos d'un dossier de réduction des coûts."</div>
-                    <div class="qcm-btn" onclick="handlePreTest(2)">C) "Bonjour, pourriez-vous me dire comment je peux joindre M. Vance ?"</div>
-                </div>
+            <div class="interaction-area">
+                <div class="narrator-text" id="intro-narrator">La tension monte sur le plateau de prospection. Lucas décroche son combiné...</div>
+                <button class="action-btn" onclick="goToScene('scene-qcm-1')">Commencer l'épreuve</button>
             </div>
         </div>
 
-        <!-- SCENE 2: THEORY -->
-        <div class="scene" id="theory-screen">
-            <div class="theory-header">
-                <h1>ANALYSE TACTIQUE</h1>
-                <p>// ECHEC DU PRE-TEST // CORTEX PREFRONTAL DE CHLOÉ //</p>
-            </div>
-            
-            <div class="theory-grid">
-                <div class="theory-card">
-                    <div class="theory-title">1. Le Syndrome du Garde</div>
-                    <div class="theory-text">
-                        Chloé n'est pas une secrétaire, c'est le bouclier de Vance. Son cerveau scanne les menaces. 
-                        Si tu dis <span class="bad">"Je vends"</span> ou <span class="bad">"Je voudrais"</span>, tu déclenches son alarme "Vendeur". 
-                        Tu demandes une faveur, ton status est bas. Elle a le pouvoir de te dire non.
-                    </div>
-                </div>
-                <div class="theory-card">
-                    <div class="theory-title">2. Le Framing Administratif</div>
-                    <div class="theory-text">
-                        Pour pirater son filtre, tu dois changer de <span class="highlight">frame</span> (cadre). 
-                        Ne sois pas un vendeur. Sois un pair qui gère une urgence banale. Tu ne demandes pas une faveur, tu vérifies une information.
-                    </div>
-                </div>
-                <div class="theory-card">
-                    <div class="theory-title">3. L'Action Concrete (Le Script)</div>
-                    <div class="theory-text">
-                        Pose une question fermée sur un sujet flou, sans jamais nommer ton entreprise.
-                        <br><br>
-                        <span class="highlight">"C'est bien le bureau de M. Vance ?" -> [Silence] -> "Il m'a demandé de le rappeler concernant le dossier infrastructure 2024. Est-il en réunion ?"</span>
-                    </div>
+        <!-- SCÈNE 2 : PREMIER QCM / PIÈGE -->
+        <div class="game-scene" id="scene-qcm-1">
+            <div class="stage-area">
+                <div class="comic-bubble">"Bonjour, je me présente, Lucas de la société InnovTech, je vous appelle pour..."</div>
+                <div class="character-card speaking">
+                    <div class="avatar-box"><span class="avatar-placeholder">🧑‍💼</span></div>
+                    <div class="character-tag">Lucas (SDR)</div>
                 </div>
             </div>
-            <button class="btn-validate" onclick="nextScene('validation-screen')">REPRENDRE L'APPEL</button>
-        </div>
-
-        <!-- SCENE 3: VALIDATION TEST -->
-        <div class="scene" id="validation-screen">
-            <div class="split-screen">
-                <div class="character-panel character-mathieu">
-                    <div class="char-name mathieu-name">MATHIEU</div>
-                    <div class="avatar mathieu-avatar"></div>
-                </div>
-                <div class="character-panel character-chloe">
-                    <div class="char-name chloe-name">CHLOÉ</div>
-                    <div class="avatar chloe-avatar"></div>
-                </div>
-            </div>
-            
-            <div class="dialogue-area">
-                <div class="dialogue-text" id="val-text"></div>
-                <div class="qcm-container" id="qcm-strategy" style="display: none;">
-                    <div class="dialogue-speaker speaker-narrator" style="text-align:center; margin-bottom:5px;">[ Q1 ] Quelle approche adoptes-tu ?</div>
-                    <div class="qcm-btn" onclick="handleStrategy(0, this)">A) Utiliser une question ouverte pour créer du lien.</div>
-                    <div class="qcm-btn" onclick="handleStrategy(1, this)">B) Exposer ma valeur immédiatement pour prouver que je suis important.</div>
-                    <div class="qcm-btn" onclick="handleStrategy(2, this)">C) Utiliser le framing administratif pour créer une autorité légitime.</div>
+            <div class="interaction-area">
+                <div class="narrator-text">[ Q1 ] Quelle erreur majeure Lucas vient-il de commettre dans ses premières secondes ?</div>
+                <div class="choices-container" id="qcm1-choices">
+                    <button class="choice-btn" onclick="handleQCM1(0, false)">A) Il a parlé trop vite sans articuler.</button>
+                    <button class="choice-btn" onclick="handleQCM1(1, true)">B) Il s'est présenté trop tôt et a déclenché le réflexe "vendeur" de sa cible.</button>
+                    <button class="choice-btn" onclick="handleQCM1(2, false)">C) Il n'a pas demandé si c'était le bon moment pour parler.</button>
                 </div>
             </div>
         </div>
 
-        <!-- SCENE 4: EXECUTION SCRIPT -->
-        <div class="scene" id="execution-screen">
-            <div class="split-screen">
-                <div class="character-panel character-mathieu">
-                    <div class="char-name mathieu-name">MATHIEU</div>
-                    <div class="avatar mathieu-avatar"></div>
-                </div>
-                <div class="character-panel character-chloe">
-                    <div class="char-name chloe-name">CHLOÉ</div>
-                    <div class="avatar chloe-avatar"></div>
+        <!-- SCÈNE 3 : THÉORIE DU MENTOR -->
+        <div class="game-scene" id="scene-theory">
+            <div class="stage-area">
+                <div class="comic-bubble">"Erreur classique, Lucas ! En balançant ta boîte et ton pitch de vente direct, tu réveilles le gardien. En B2B, on ne vend pas un produit, on vend une conversation."</div>
+                <div class="character-card speaking">
+                    <div class="avatar-box"><span class="avatar-placeholder">🧔‍♂️</span></div>
+                    <div class="character-tag">Marc (Mentor)</div>
                 </div>
             </div>
-            
-            <div class="dialogue-area">
-                <div class="dialogue-text" id="exec-text"></div>
-                <div class="qcm-container" id="qcm-script" style="display: none;">
-                    <div class="dialogue-speaker speaker-narrator" style="text-align:center; margin-bottom:5px;">[ Q2 ] Choisis ta phrase :</div>
-                    <div class="qcm-btn" onclick="handleScript(0, this)">A) "C'est à propos d'une solution pour optimiser vos coûts."</div>
-                    <div class="qcm-btn" onclick="handleScript(1, this)">B) "C'est concernant le dossier budget infrastructure. Est-il disponible ?"</div>
-                    <div class="qcm-btn" onclick="handleScript(2, this)">C) "Je préfère en parler directement à M. Vance, c'est personnel."</div>
-                </div>
+            <div class="interaction-area">
+                <div class="narrator-text">Le Mentor détaille la règle d'or : Utiliser le pattern interrupt et masquer son statut commercial au démarrage.</div>
+                <button class="action-btn" onclick="goToScene('scene-cliffhanger')">Voir le bilan et la suite</button>
             </div>
         </div>
 
-        <!-- SCENE 5: CLIFFHANGER -->
-        <div class="scene" id="cliffhanger-screen">
-            <div class="ch-content">
-                <div class="dialogue-speaker speaker-narrator" style="margin-bottom: 20px;">CONNEXION ÉTABLIE // ACCÈS AUTORISÉ</div>
-                <div class="dialogue-text" style="font-size: 1.5rem; color: #fff; margin-bottom: 30px;">"Oui ? Qu'est-ce que vous me voulez ?"</div>
-                <h1>FIN DE L'ÉPISODE 1</h1>
-                <p style="margin-top: 20px;">ÉPISODE 2 : LE PATTERN INTERRUPT - BIENTÔT DISPONIBLE</p>
+        <!-- SCÈNE 4 : CLIFFHANGER -->
+        <div class="game-scene" id="scene-cliffhanger">
+            <div class="stage-area" style="justify-content: center; align-items: center;">
+                <div style="text-align: center;">
+                    <h2 style="color: #60a5fa; margin-bottom: 10px; font-size: 1.8rem;">FIN DE L'ÉPISODE 1</h2>
+                    <p style="color: #9ca3af; font-size: 0.95rem;">Score total enregistré : <span id="final-score" style="color: #34d399; font-weight: bold;">3</span> points.</p>
+                </div>
+            </div>
+            <div class="interaction-area">
+                <div class="narrator-text">Dans l'épisode 2 : Le prospect vous coupe la parole en disant "Je n'ai pas le temps". Comment réagir sans perdre l'ascendant ?</div>
+                <button class="action-btn" onclick="alert('Épisode 2 bientôt disponible !')">Accéder à l'Épisode 2</button>
             </div>
         </div>
 
     </div>
 
     <script>
-        // --- TYPEWRITER EFFECT ---
-        function typeWriter(elementId, text, i, callback) {
-            const el = document.getElementById(elementId);
-            if (i < text.length) {
-                el.innerHTML = text.substring(0, i+1) + '<span style="opacity:0;">_</span>';
-                el.classList.add("cursor");
-                setTimeout(() => typeWriter(elementId, text, i + 1, callback), 35);
-            } else {
-                el.classList.remove("cursor");
-                el.innerHTML = text;
-                if(callback) callback();
-            }
+        let score = 0;
+
+        function updateScore(points) {
+            score += points;
+            document.getElementById('current-score').innerText = score;
+            document.getElementById('final-score').innerText = score;
         }
 
-        // --- SCENE TRANSITION ---
-        let currentScene = 'intro-screen';
-
-        function nextScene(sceneId) {
-            const currentEl = document.getElementById(currentScene);
-            currentEl.classList.remove('active');
-            
-            const nextEl = document.getElementById(sceneId);
-            nextEl.classList.add('active');
-            currentScene = sceneId;
-
-            // Trigger specific dialogue
-            if(sceneId === 'validation-screen') {
-                typeWriter('val-text', '"Standard de Titan. C\'est pour quoi ?"', 0, () => {
-                    document.getElementById('qcm-strategy').style.display = 'flex';
-                });
-            }
-        }
-
-        // --- PRE-TEST LOGIC (ALWAYS FAIL) ---
-        function handlePreTest(choiceIndex) {
-            const buttons = document.querySelectorAll('#qcm-pretest .qcm-btn');
-            buttons.forEach(btn => btn.style.pointerEvents = 'none');
-            
-            buttons[choiceIndex].classList.add('wrong');
-            
-            const container = document.getElementById('game-container');
-            container.classList.add('shake');
-            document.getElementById('status-text').innerHTML = "APPEL REJETÉ";
-
-            // Chloé reacts
-            const txtEl = document.getElementById('intro-text');
-            txtEl.style.color = "#ff0033";
-            txtEl.innerHTML = '"On ne le dérange pas pour des appels non sollicités. Au revoir."';
-
-            setTimeout(() => {
-                container.classList.remove('shake');
-                nextScene('theory-screen');
-                document.getElementById('status-text').innerHTML = "ANALYSE TACTIQUE";
-                document.getElementById('status-text').style.color = "#00a8ff";
-            }, 2000);
-        }
-
-        // --- STRATEGY QCM ---
-        function handleStrategy(choiceIndex, btn) {
-            if(choiceIndex === 2) { // Correct
-                btn.classList.add('right');
-                document.getElementById('val-text').style.color = "#ffae00";
-                document.getElementById('val-text').innerHTML = "Mathieu prend une grande inspiration. Il change de posture.";
-                
-                setTimeout(() => {
-                    nextScene('execution-screen');
-                }, 1500);
-            } else {
-                btn.classList.add('wrong');
-                setTimeout(() => { btn.classList.remove('wrong'); }, 800);
-            }
-        }
-
-        // --- SCRIPT QCM ---
-        function handleScript(choiceIndex, btn) {
-            if(choiceIndex === 1) { // Correct
-                btn.classList.add('right');
-                document.getElementById('status-text').innerHTML = "ACCÈS AUTORISÉ";
-                document.getElementById('status-text').style.color = "#00ff88";
-                
-                document.getElementById('exec-text').style.color = "#00a8ff";
-                document.getElementById('exec-text').innerHTML = '"Euh... Un instant, je vérifie."';
-
-                setTimeout(() => {
-                    nextScene('cliffhanger-screen');
-                }, 2000);
-            } else {
-                btn.classList.add('wrong');
-                setTimeout(() => { btn.classList.remove('wrong'); }, 800);
-            }
-        }
-
-        // --- INIT ---
-        window.onload = () => {
-            typeWriter('intro-text', '"Standard de Titan. C\'est pour quoi ?"', 0, () => {
-                document.getElementById('qcm-pretest').style.display = 'flex';
+        function goToScene(sceneId) {
+            document.querySelectorAll('.game-scene').forEach(scene => {
+                scene.classList.remove('active');
             });
-        };
+            document.getElementById(sceneId).classList.add('active');
 
+            if(sceneId === 'scene-intro') {
+                typeWriter('intro-bubble', "Le téléphone sonne. C'est le moment fatidique du premier cold call de la journée...");
+            }
+        }
+
+        function typeWriter(elementId, text, i = 0) {
+            const el = document.getElementById(elementId);
+            if (i === 0) el.innerHTML = "";
+            if (i < text.length) {
+                el.innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(elementId, text, i + 1), 30);
+            }
+        }
+
+        function handleQCM1(index, isCorrect) {
+            const buttons = document.querySelectorAll('#qcm1-choices .choice-btn');
+            buttons.forEach(btn => btn.style.pointerEvents = 'none');
+
+            if(isCorrect) {
+                buttons[index].classList.add('correct');
+                updateScore(3);
+                setTimeout(() => goToScene('scene-theory'), 1500);
+            } else {
+                buttons[index].classList.add('wrong');
+                setTimeout(() => {
+                    goToScene('scene-theory');
+                }, 1500);
+            }
+        }
+
+        window.onload = () => {
+            typeWriter('intro-bubble', "Le téléphone sonne. C'est le moment fatidique du premier cold call de la journée...");
+        };
     </script>
 </body>
 </html>
