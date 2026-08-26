@@ -10,27 +10,27 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 
 :root{
-  --bg-deep:#f0f1f5;
-  --bg-mid:#f7f8fa;
-  --bg-panel:#ffffff;
-  --bg-card:#ffffff;
-  --bg-card-hover:#f0f1f5;
-  --border-subtle:#e2e4ea;
-  --border-soft:#d0d3dc;
-  --border-em:#b8bcc8;
-  --gold:#b8860b;
-  --gold-light:#d4a030;
-  --gold-dim:rgba(184,134,11,.10);
-  --teal:#0d9373;
-  --teal-dim:rgba(13,147,115,.08);
-  --red:#c0392b;
-  --red-dim:rgba(192,57,43,.08);
-  --blue:#2b6cb0;
-  --blue-dim:rgba(43,108,176,.08);
-  --txt-hi:#1a1c2e;
-  --txt-med:#4a4c5e;
-  --txt-lo:#7a7c8e;
-  --txt-xlo:#a8aab8;
+  --bg-deep:#12131a;
+  --bg-mid:#1a1b26;
+  --bg-panel:#21222f;
+  --bg-card:#272836;
+  --bg-card-hover:#2e2f42;
+  --border-subtle:#2e2f42;
+  --border-soft:#3a3b52;
+  --border-em:#4a4b6a;
+  --gold:#d4a843;
+  --gold-light:#e8c070;
+  --gold-dim:rgba(212,168,67,.18);
+  --teal:#2dd4a0;
+  --teal-dim:rgba(45,212,160,.14);
+  --red:#e8445a;
+  --red-dim:rgba(232,68,90,.14);
+  --blue:#5ba3e0;
+  --blue-dim:rgba(91,163,224,.14);
+  --txt-hi:#e8e9f2;
+  --txt-med:#b0b1c8;
+  --txt-lo:#72738a;
+  --txt-xlo:#4e4f68;
   --font-mono:'JetBrains Mono',monospace;
   --font-display:'Oswald',sans-serif;
   --r4:4px; --r8:8px; --r12:12px;
@@ -40,7 +40,7 @@
 body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px;}
 
 /* ── LAYOUT ─────────────────────────────────────── */
-#shell{width:100%;max-width:1100px;background:var(--bg-mid);border:1px solid var(--border-subtle);display:flex;flex-direction:column;box-shadow:0 8px 40px rgba(0,0,0,.08);overflow:hidden;border-radius:var(--r8);}
+#shell{width:100%;max-width:1100px;background:var(--bg-mid);border:1px solid var(--border-subtle);display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.55);overflow:hidden;border-radius:var(--r8);}
 
 /* ── HUD ─────────────────────────────────────────── */
 #hud{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--bg-panel);border-bottom:1px solid var(--border-subtle);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:80;}
@@ -53,30 +53,30 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 .profile-title{color:var(--gold);font-family:var(--font-display);letter-spacing:1px;}
 .hud-status{display:flex;align-items:center;gap:6px;color:var(--gold);}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 1.6s infinite;}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,134,11,.35);}70%{box-shadow:0 0 0 8px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,168,67,.45);}70%{box-shadow:0 0 0 8px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
 
 /* ── REPUTATION BARS ─────────────────────────────── */
-#rep-bar{height:34px;display:flex;align-items:center;gap:0;padding:0 18px;background:var(--bg-panel);border-bottom:1px solid var(--border-subtle);}
+#rep-bar{height:34px;display:flex;align-items:center;gap:0;padding:0 18px;background:var(--bg-deep);border-bottom:1px solid var(--border-subtle);}
 .rep-item{display:flex;align-items:center;gap:7px;flex:1;padding:0 10px;}
 .rep-item:not(:last-child){border-right:1px solid var(--border-subtle);}
 .rep-label{font-size:.52rem;letter-spacing:1.5px;color:var(--txt-lo);white-space:nowrap;text-transform:uppercase;}
-.rep-track{flex:1;height:4px;background:var(--bg-deep);border-radius:2px;overflow:hidden;}
+.rep-track{flex:1;height:4px;background:var(--bg-card);border-radius:2px;overflow:hidden;}
 .rep-fill{height:100%;width:0%;border-radius:2px;transition:width .6s var(--ease-spring);}
 .rep-fill.posture{background:var(--blue);}
 .rep-fill.cadre{background:var(--gold);}
 .rep-fill.integrite{background:var(--teal);}
-.rep-fill.alliance{background:#7c5cbf;}
+.rep-fill.alliance{background:#9b7dd4;}
 .rep-val{font-family:var(--font-display);font-size:.62rem;color:var(--txt-lo);min-width:20px;text-align:right;}
 
 /* ── SCÈNE ───────────────────────────────────────── */
 #stage{height:52%;min-height:290px;position:relative;overflow:hidden;background:var(--bg-deep);flex-shrink:0;}
-#stage::after{content:'';position:absolute;inset:0;box-shadow:inset 0 -40px 60px rgba(240,241,245,.8);pointer-events:none;z-index:12;}
+#stage::after{content:'';position:absolute;inset:0;box-shadow:inset 0 -40px 60px rgba(18,19,26,.8);pointer-events:none;z-index:12;}
 .panel{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:filter .35s;}
-#pl{left:0;background:linear-gradient(180deg,#e8eaf0,#dfe1e8);}
-#pr{right:0;background:linear-gradient(180deg,#e0e8ec,#d8dfe5);border-left:1px solid var(--border-subtle);}
-.panel.lit{filter:brightness(1.05) saturate(1.1);}
-.panel.dim{filter:brightness(.82) saturate(.7);}
-.ts-label{position:absolute;top:10px;font-size:.52rem;letter-spacing:2px;color:var(--txt-xlo);background:rgba(240,241,245,.85);border:1px solid var(--border-subtle);padding:3px 8px;z-index:15;border-radius:var(--r4);}
+#pl{left:0;background:linear-gradient(180deg,#171824,#121318);}
+#pr{right:0;background:linear-gradient(180deg,#141c22,#0f1318);border-left:1px solid var(--border-subtle);}
+.panel.lit{filter:brightness(1.35) saturate(1.1);}
+.panel.dim{filter:brightness(.38) saturate(.5);}
+.ts-label{position:absolute;top:10px;font-size:.52rem;letter-spacing:2px;color:var(--txt-xlo);background:rgba(18,19,26,.75);border:1px solid var(--border-subtle);padding:3px 8px;z-index:15;border-radius:var(--r4);}
 #ts-l{left:10px;}#ts-r{right:10px;}
 
 /* ── CHARS ───────────────────────────────────────── */
@@ -89,99 +89,10 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 #c-roussel{left:50%;bottom:1%;width:18%;aspect-ratio:200/240;transform:translateX(-50%) translateY(80px);opacity:0;z-index:35;}
 #c-roussel.in{transform:translateX(-50%) translateY(0);opacity:1;}
 
-/* ── CHARACTER ANIMATIONS ────────────────────────── */
-@keyframes charBreathe{
-  0%,100%{transform:translateY(0);}
-  50%{transform:translateY(-2px);}
-}
-@keyframes charBreatheStressed{
-  0%,100%{transform:translateY(0);}
-  30%{transform:translateY(-1.5px);}
-  60%{transform:translateY(-3px);}
-}
-@keyframes mouthTalk{
-  0%{transform:scaleY(1);}
-  15%{transform:scaleY(1.8);}
-  30%{transform:scaleY(.6);}
-  45%{transform:scaleY(1.5);}
-  60%{transform:scaleY(.8);}
-  75%{transform:scaleY(1.3);}
-  90%{transform:scaleY(.9);}
-  100%{transform:scaleY(1);}
-}
-@keyframes mouthTalkWide{
-  0%{transform:scaleY(1);}
-  12%{transform:scaleY(2.2);}
-  25%{transform:scaleY(.5);}
-  37%{transform:scaleY(1.8);}
-  50%{transform:scaleY(.7);}
-  62%{transform:scaleY(1.6);}
-  75%{transform:scaleY(.85);}
-  87%{transform:scaleY(1.2);}
-  100%{transform:scaleY(1);}
-}
-@keyframes armWave{
-  0%,100%{transform:rotate(0deg);}
-  25%{transform:rotate(-8deg);}
-  50%{transform:rotate(5deg);}
-  75%{transform:rotate(-3deg);}
-}
-@keyframes armRaisePhone{
-  0%{transform:rotate(0deg) translateY(0);}
-  40%{transform:rotate(-30deg) translateY(-20px);}
-  100%{transform:rotate(-28deg) translateY(-18px);}
-}
-@keyframes armLowerPhone{
-  0%{transform:rotate(-28deg) translateY(-18px);}
-  100%{transform:rotate(0deg) translateY(0);}
-}
-@keyframes nodYes{
-  0%,100%{transform:rotate(0deg);}
-  20%{transform:rotate(4deg);}
-  40%{transform:rotate(-3deg);}
-  60%{transform:rotate(2deg);}
-  80%{transform:rotate(-1deg);}
-}
-@keyframes shakeNo{
-  0%,100%{transform:translateX(0);}
-  20%{transform:translateX(-4px);}
-  40%{transform:translateX(4px);}
-  60%{transform:translateX(-3px);}
-  80%{transform:translateX(2px);}
-}
-@keyframes eyebrowRaise{
-  0%,100%{transform:translateY(0);}
-  50%{transform:translateY(-4px);}
-}
-@keyframes sweatDrip{
-  0%{transform:translateY(0);opacity:.9;}
-  100%{transform:translateY(12px);opacity:0;}
-}
-@keyframes leanForward{
-  0%,100%{transform:translateX(0) rotate(0deg);}
-  50%{transform:translateX(3px) rotate(1.5deg);}
-}
-@keyframes eyeBlink{
-  0%,42%,46%,100%{transform:scaleY(1);}
-  44%{transform:scaleY(.1);}
-}
-
-.char.idle-breathe{animation:charBreathe 3.5s ease-in-out infinite;}
-.char.idle-breathe-stressed{animation:charBreatheStressed 2s ease-in-out infinite;}
-.char.talking .mouth-group{animation:mouthTalk .45s ease-in-out infinite;transform-origin:center center;transform-box:fill-box;}
-.char.talking-wide .mouth-group{animation:mouthTalkWide .5s ease-in-out infinite;transform-origin:center center;transform-box:fill-box;}
-.char.nodding{animation:nodYes .8s ease-in-out;}
-.char.shaking{animation:shakeNo .5s ease-in-out;}
-.char.eyebrow-up .brows-group{animation:eyebrowRaise 1.2s ease-in-out infinite;}
-.char.sweating .sweat-drop{animation:sweatDrip 1.5s ease-in-out infinite;}
-.char.leaning{animation:leanForward 2.5s ease-in-out infinite;}
-.char.blinking .eyes-group{animation:eyeBlink 4s ease-in-out infinite;}
-
-/* Arm animations via CSS classes on arm elements */
-.arm-idle{transition:transform .4s ease;}
-.arm-raised{animation:armRaisePhone .6s ease-out forwards;}
-.arm-lowered{animation:armLowerPhone .6s ease-in forwards;}
-.arm-waving{animation:armWave 1.2s ease-in-out infinite;}
+/* Bruno mini-réaction dans coin */
+#bruno-react{position:absolute;bottom:10px;left:10px;width:50px;aspect-ratio:200/240;z-index:50;display:none;transition:transform .25s var(--ease-spring);}
+#bruno-react.show{display:block;}
+#bruno-react.nudge{transform:scale(1.12);}
 
 /* Lucas expressions */
 #c-lucas .brows-s,#c-lucas .brows-c,#c-lucas .mouth-sad,#c-lucas .mouth-ok,#c-lucas .sweat{display:none;}
@@ -194,23 +105,18 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 #c-nadine .mouth-smile{display:none;}
 #c-nadine.smile .mouth-stern{display:none;}#c-nadine.smile .mouth-smile{display:block;}
 
-/* Bruno mini-réaction dans coin */
-#bruno-react{position:absolute;bottom:10px;left:10px;width:50px;aspect-ratio:200/240;z-index:50;display:none;transition:transform .25s var(--ease-spring);}
-#bruno-react.show{display:block;}
-#bruno-react.nudge{transform:scale(1.12);}
-
 /* ── BULLES BD ───────────────────────────────────── */
-.bubble{position:absolute;z-index:45;display:none;width:28%;max-width:300px;background:rgba(255,255,255,.96);border:1.5px solid var(--bc,#d0d3dc);border-radius:var(--r8);padding:9px 12px;backdrop-filter:blur(4px);box-shadow:0 4px 16px rgba(0,0,0,.06);}
+.bubble{position:absolute;z-index:45;display:none;width:28%;max-width:300px;background:rgba(26,27,38,.96);border:1.5px solid var(--bc,#444);border-radius:var(--r8);padding:9px 12px;backdrop-filter:blur(4px);}
 .bubble.show{display:block;animation:bpop .15s var(--ease-spring);}
 @keyframes bpop{from{transform:scale(.92);opacity:.3;}to{transform:scale(1);opacity:1;}}
 .b-speaker{font-family:var(--font-display);font-size:.52rem;letter-spacing:2px;margin-bottom:4px;text-transform:uppercase;}
-.b-text{font-size:.72rem;line-height:1.45;color:var(--txt-hi);min-height:1.45em;}
+.b-text{font-size:.72rem;line-height:1.45;color:var(--txt-hi);}
 #bl{left:2%;top:4%;}#br{right:2%;top:4%;}#bc{left:36%;top:3%;}
-#bl::after,#br::after,#bc::after{content:'';position:absolute;bottom:-6px;width:10px;height:10px;background:rgba(255,255,255,.96);border-right:1.5px solid var(--bc,#d0d3dc);border-bottom:1.5px solid var(--bc,#d0d3dc);transform:rotate(45deg);}
+#bl::after,#br::after,#bc::after{content:'';position:absolute;bottom:-6px;width:10px;height:10px;background:rgba(26,27,38,.96);border-right:1.5px solid var(--bc,#444);border-bottom:1.5px solid var(--bc,#444);transform:rotate(45deg);}
 #bl::after{left:28px;}#br::after{right:28px;}#bc::after{left:calc(50% - 5px);}
 
 /* ── VOIX OFF (typewriter) ────────────────────────── */
-#voff{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;width:86%;max-width:820px;background:rgba(255,255,255,.90);border:1px solid var(--border-soft);border-left:3px solid var(--txt-lo);padding:8px 14px;z-index:48;display:none;border-radius:0 var(--r4) var(--r4) 0;box-shadow:0 4px 16px rgba(0,0,0,.05);}
+#voff{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;width:86%;max-width:820px;background:rgba(18,19,26,.88);border:1px solid var(--border-soft);border-left:3px solid var(--txt-lo);padding:8px 14px;z-index:48;display:none;border-radius:0 var(--r4) var(--r4) 0;}
 #voff.show{display:block;}
 #voff::before{content:'NARRATEUR';display:block;font-family:var(--font-display);font-size:.5rem;letter-spacing:3px;color:var(--txt-xlo);margin-bottom:3px;}
 #voff-text{font-size:.74rem;line-height:1.5;color:var(--txt-med);min-height:30px;}
@@ -221,13 +127,13 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 #clicker.on{display:block;}
 
 /* ── FREEZE OVERLAY (théorie en scène) ───────────── */
-#freeze-overlay{position:absolute;inset:0;background:rgba(240,241,245,.88);z-index:60;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(2px);}
+#freeze-overlay{position:absolute;inset:0;background:rgba(12,13,20,.82);z-index:60;display:none;align-items:center;justify-content:center;padding:16px;}
 #freeze-overlay.on{display:flex;animation:fadein .3s ease;}
 .freeze-inner{display:flex;gap:16px;width:100%;max-width:900px;align-items:flex-start;}
 .freeze-char{flex:0 0 80px;}
 .freeze-char svg{width:100%;height:auto;display:block;}
-.freeze-bubble{flex:1;background:rgba(255,255,255,.98);border:1.5px solid var(--teal);border-radius:var(--r8);padding:12px 16px;position:relative;box-shadow:0 4px 20px rgba(0,0,0,.06);}
-.freeze-bubble::before{content:'';position:absolute;left:-8px;top:16px;width:12px;height:12px;background:rgba(255,255,255,.98);border-left:1.5px solid var(--teal);border-bottom:1.5px solid var(--teal);transform:rotate(45deg);}
+.freeze-bubble{flex:1;background:rgba(26,27,38,.97);border:1.5px solid var(--teal);border-radius:var(--r8);padding:12px 16px;position:relative;}
+.freeze-bubble::before{content:'';position:absolute;left:-8px;top:16px;width:12px;height:12px;background:rgba(26,27,38,.97);border-left:1.5px solid var(--teal);border-bottom:1.5px solid var(--teal);transform:rotate(45deg);}
 .theory-kicker{font-family:var(--font-display);font-size:.52rem;letter-spacing:3px;color:var(--teal);margin-bottom:4px;}
 .theory-title{font-family:var(--font-display);font-size:.92rem;color:var(--txt-hi);margin-bottom:8px;font-weight:600;}
 .theory-body{font-size:.7rem;line-height:1.55;color:var(--txt-med);}
@@ -235,9 +141,9 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 .theory-body blockquote{border-left:2px solid var(--gold);padding:6px 12px;margin:8px 0;color:var(--gold-light);font-size:.68rem;background:var(--gold-dim);border-radius:0 var(--r4) var(--r4) 0;}
 .dd{border:1px solid;border-radius:var(--r4);padding:7px 11px;margin:6px 0;font-size:.65rem;line-height:1.5;}
 .dd span{font-family:var(--font-display);font-size:.5rem;letter-spacing:2px;display:block;margin-bottom:3px;}
-.dd.dont{border-color:rgba(192,57,43,.3);color:#6b2a22;background:var(--red-dim);}
+.dd.dont{border-color:rgba(232,68,90,.4);color:#e8b4bc;background:var(--red-dim);}
 .dd.dont span{color:var(--red);}
-.dd.do{border-color:rgba(13,147,115,.3);color:#1a5c4a;background:var(--teal-dim);}
+.dd.do{border-color:rgba(45,212,160,.4);color:#b4e8d4;background:var(--teal-dim);}
 .dd.do span{color:var(--teal);}
 .theory-nav{display:flex;gap:8px;margin-top:10px;}
 .th-btn{background:transparent;border:1px solid var(--border-soft);color:var(--txt-med);padding:6px 16px;font-family:var(--font-display);font-size:.65rem;letter-spacing:2px;cursor:pointer;border-radius:var(--r4);transition:all .15s;}
@@ -252,16 +158,16 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 /* QCM layout — no scroll */
 .q-wrap{display:flex;flex-direction:column;height:100%;overflow:hidden;}
 .q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-shrink:0;}
-.q-badge{font-family:var(--font-display);font-size:.58rem;letter-spacing:3px;color:var(--gold);border:1px solid rgba(184,134,11,.3);padding:2px 9px;background:var(--gold-dim);border-radius:var(--r4);}
+.q-badge{font-family:var(--font-display);font-size:.58rem;letter-spacing:3px;color:var(--gold);border:1px solid rgba(212,168,67,.35);padding:2px 9px;background:var(--gold-dim);border-radius:var(--r4);}
 .q-pts{font-size:.54rem;color:var(--txt-lo);}
 .q-question{font-family:var(--font-display);font-size:.92rem;color:var(--txt-hi);margin-bottom:10px;line-height:1.35;flex-shrink:0;}
 .q-options{display:flex;flex-direction:column;gap:6px;flex-shrink:0;}
-.q-btn{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--txt-med);padding:9px 12px;font-family:var(--font-mono);font-size:.7rem;line-height:1.38;text-align:left;cursor:pointer;border-radius:var(--r4);transition:all .14s;box-shadow:0 1px 3px rgba(0,0,0,.03);}
-.q-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold-light);transform:translateX(3px);box-shadow:0 2px 8px rgba(184,134,11,.1);}
+.q-btn{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--txt-med);padding:9px 12px;font-family:var(--font-mono);font-size:.7rem;line-height:1.38;text-align:left;cursor:pointer;border-radius:var(--r4);transition:all .14s;}
+.q-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold-light);transform:translateX(3px);}
 .q-letter{font-family:var(--font-display);color:var(--txt-xlo);font-size:.75rem;flex-shrink:0;padding-top:1px;}
-.q-btn.right{border-color:var(--teal);background:var(--teal-dim);color:#0d5c4a;}
+.q-btn.right{border-color:var(--teal);background:var(--teal-dim);color:#c2f0e0;}
 .q-btn.right .q-letter{color:var(--teal);}
-.q-btn.wrong{border-color:var(--red);background:var(--red-dim);color:#6b2a22;opacity:.7;pointer-events:none;}
+.q-btn.wrong{border-color:var(--red);background:var(--red-dim);color:#e8b4bc;opacity:.7;pointer-events:none;}
 .q-btn.chosen{border-color:var(--gold);color:var(--gold-light);background:var(--gold-dim);}
 .q-btn.dim{opacity:.28;pointer-events:none;}
 .q-btn:disabled{pointer-events:none;}
@@ -270,24 +176,25 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 #feedback-panel{display:none;flex-direction:column;height:100%;}
 #feedback-panel.show{display:flex;}
 .fb-inner{flex:1;overflow-y:auto;padding-right:4px;}
-.fb-card{padding:11px 14px;border-left:3px solid #d0d3dc;font-size:.73rem;line-height:1.52;color:var(--txt-med);border-radius:0 var(--r4) var(--r4) 0;background:var(--bg-card);box-shadow:0 1px 4px rgba(0,0,0,.03);}
-.fb-card.good{border-color:var(--teal);background:var(--teal-dim);color:#0d5c4a;}
-.fb-card.hint{border-color:var(--gold);background:var(--gold-dim);color:#7a5c0a;}
-.fb-card.bad{border-color:var(--red);background:var(--red-dim);color:#6b2a22;}
+.fb-card{padding:11px 14px;border-left:3px solid #444;font-size:.73rem;line-height:1.52;color:var(--txt-med);border-radius:0 var(--r4) var(--r4) 0;background:var(--bg-card);}
+.fb-card.good{border-color:var(--teal);background:var(--teal-dim);color:#c2f0e0;}
+.fb-card.hint{border-color:var(--gold);background:var(--gold-dim);color:var(--gold-light);}
+.fb-card.bad{border-color:var(--red);background:var(--red-dim);color:#e8b4bc;}
 .fb-card.note{border-color:var(--txt-lo);color:var(--txt-med);}
 .fb-name{font-family:var(--font-display);font-size:.6rem;letter-spacing:2px;display:block;margin-bottom:4px;}
 .hint-label{font-family:var(--font-display);font-size:.55rem;letter-spacing:2px;color:var(--gold);margin:8px 0 3px;border-top:1px dashed var(--border-soft);padding-top:7px;}
 .pts-line{font-family:var(--font-display);color:var(--teal);letter-spacing:2px;margin-bottom:5px;font-size:.72rem;}
 .fb-actions{display:flex;gap:8px;margin-top:12px;flex-shrink:0;}
+/* If user got it wrong + hint available: show retry */
 .retry-opts{display:flex;flex-direction:column;gap:5px;margin-top:10px;}
 .retry-btn{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--txt-med);padding:7px 11px;font-family:var(--font-mono);font-size:.68rem;line-height:1.35;text-align:left;cursor:pointer;border-radius:var(--r4);transition:all .14s;}
 .retry-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold-light);}
-.retry-btn.right{border-color:var(--teal);background:var(--teal-dim);color:#0d5c4a;pointer-events:none;}
-.retry-btn.wrong{border-color:var(--red);background:var(--red-dim);color:#6b2a22;opacity:.6;pointer-events:none;}
+.retry-btn.right{border-color:var(--teal);background:var(--teal-dim);color:#c2f0e0;pointer-events:none;}
+.retry-btn.wrong{border-color:var(--red);background:var(--red-dim);color:#e8b4bc;opacity:.6;pointer-events:none;}
 
-.btn-continue{background:var(--teal);color:#fff;border:none;padding:9px 22px;font-family:var(--font-display);font-size:.76rem;letter-spacing:2px;cursor:pointer;border-radius:var(--r4);text-transform:uppercase;transition:background .14s;box-shadow:0 2px 8px rgba(13,147,115,.2);}
-.btn-continue:hover{background:#0ba882;}
-.btn-continue.ghost{background:transparent;color:var(--txt-med);border:1px solid var(--border-soft);box-shadow:none;}
+.btn-continue{background:var(--teal);color:#041a12;border:none;padding:9px 22px;font-family:var(--font-display);font-size:.76rem;letter-spacing:2px;cursor:pointer;border-radius:var(--r4);text-transform:uppercase;transition:background .14s;}
+.btn-continue:hover{background:#3de8b0;}
+.btn-continue.ghost{background:transparent;color:var(--txt-med);border:1px solid var(--border-soft);}
 
 /* Pts pop */
 .pts-pop{position:fixed;top:50%;right:80px;font-family:var(--font-display);font-size:1.4rem;color:var(--teal);letter-spacing:2px;animation:ptspop 1.5s ease-out forwards;z-index:200;pointer-events:none;}
@@ -302,10 +209,10 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 
 /* Reveal */
 .reveal-wrap,.bilan-wrap,.final-wrap{max-width:740px;margin:0 auto;}
-.reveal-choice{border:1px dashed var(--border-soft);padding:10px 14px;color:var(--gold-light);font-size:.74rem;margin-bottom:12px;border-radius:var(--r4);background:var(--gold-dim);}
+.reveal-choice{border:1px dashed var(--border-soft);padding:10px 14px;color:var(--gold-light);font-size:.74rem;margin-bottom:12px;border-radius:var(--r4);}
 .rg-row{padding:8px 12px;border-left:3px solid;margin:6px 0;font-size:.72rem;line-height:1.5;border-radius:0 var(--r4) var(--r4) 0;}
-.rg-row.ok{border-color:var(--teal);color:#0d5c4a;background:var(--teal-dim);}
-.rg-row.ko{border-color:var(--red);color:#6b2a22;background:var(--red-dim);}
+.rg-row.ok{border-color:var(--teal);color:#c2f0e0;background:var(--teal-dim);}
+.rg-row.ko{border-color:var(--red);color:#e8b4bc;background:var(--red-dim);}
 .reveal-body p{font-size:.76rem;line-height:1.58;color:var(--txt-med);margin-bottom:9px;}
 .reveal-body b{color:var(--txt-hi);}
 .reveal-common{margin-top:14px;border-top:1px solid var(--border-subtle);padding-top:12px;}
@@ -314,7 +221,7 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 /* Bilan */
 .bilan-score{font-family:var(--font-display);font-size:3rem;color:var(--teal);line-height:1;}
 .bs-max{font-family:var(--font-display);font-size:.7rem;color:var(--txt-lo);letter-spacing:3px;margin-bottom:16px;display:block;}
-.bilan-row{display:grid;grid-template-columns:1.3fr 60px 1.6fr;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--border-subtle);margin-bottom:7px;background:var(--bg-card);border-radius:var(--r4);box-shadow:0 1px 3px rgba(0,0,0,.03);}
+.bilan-row{display:grid;grid-template-columns:1.3fr 60px 1.6fr;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--border-subtle);margin-bottom:7px;background:var(--bg-card);border-radius:var(--r4);}
 .br-skill{font-family:var(--font-display);font-size:.78rem;color:var(--txt-hi);}
 .br-pts{font-family:var(--font-display);font-size:1rem;text-align:center;}
 .br-verdict{font-size:.68rem;color:var(--txt-lo);line-height:1.4;}
@@ -323,7 +230,7 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 .bilan-row.ko{border-left:3px solid var(--red);}.bilan-row.ko .br-pts{color:var(--red);}
 .bilan-verdict{margin:14px 0 7px;padding:11px 14px;background:var(--bg-card);border-left:3px solid var(--txt-lo);font-size:.72rem;line-height:1.55;color:var(--txt-med);border-radius:0 var(--r4) var(--r4) 0;}
 /* Profil SDR */
-.sdr-profile{margin:14px 0;padding:14px 18px;border:1px solid var(--border-soft);border-radius:var(--r8);background:var(--bg-card);box-shadow:0 1px 4px rgba(0,0,0,.03);}
+.sdr-profile{margin:14px 0;padding:14px 18px;border:1px solid var(--border-soft);border-radius:var(--r8);background:var(--bg-card);}
 .sp-label{font-size:.52rem;letter-spacing:2.5px;color:var(--txt-xlo);font-family:var(--font-display);margin-bottom:3px;}
 .sp-title{font-family:var(--font-display);font-size:1.1rem;letter-spacing:1px;margin-bottom:4px;}
 .sp-desc{font-size:.72rem;color:var(--txt-med);line-height:1.5;}
@@ -335,7 +242,7 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 .rp-fill.posture{background:var(--blue);}
 .rp-fill.cadre{background:var(--gold);}
 .rp-fill.integrite{background:var(--teal);}
-.rp-fill.alliance{background:#7c5cbf;}
+.rp-fill.alliance{background:#9b7dd4;}
 /* Mémo Bruno */
 .bruno-memo{margin:12px 0;padding:14px 18px;background:var(--bg-deep);border:1px solid var(--border-subtle);border-radius:var(--r8);font-size:.7rem;line-height:1.6;color:var(--txt-med);}
 .bruno-memo-head{font-family:var(--font-display);font-size:.58rem;letter-spacing:3px;color:var(--teal);margin-bottom:6px;}
@@ -343,17 +250,17 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 
 /* Final */
 .final-wrap{text-align:center;padding-top:20px;}
-.next-ep{margin:20px auto;max-width:540px;border:1px solid var(--border-soft);padding:20px 24px;background:var(--bg-card);border-radius:var(--r8);box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.next-ep{margin:20px auto;max-width:540px;border:1px solid var(--border-soft);padding:20px 24px;background:var(--bg-card);border-radius:var(--r8);}
 .ne-label{font-family:var(--font-display);font-size:.56rem;letter-spacing:4px;color:var(--red);margin-bottom:6px;}
 .ne-title{font-family:var(--font-display);font-size:1.15rem;color:var(--txt-hi);margin-bottom:10px;}
 .ne-tease{font-size:.72rem;line-height:1.6;color:var(--txt-med);}
 /* Cliffhanger "locked" transcript */
-.transcript-locked{margin:16px auto;max-width:480px;border:1px solid var(--border-subtle);border-radius:var(--r4);overflow:hidden;background:var(--bg-card);}
+.transcript-locked{margin:16px auto;max-width:480px;border:1px solid var(--border-soft);border-radius:var(--r4);overflow:hidden;}
 .tr-line{padding:8px 14px;font-size:.68rem;color:var(--txt-med);border-bottom:1px solid var(--border-subtle);}
 .tr-line:last-child{border-bottom:none;}
 .tr-speaker{font-family:var(--font-display);font-size:.55rem;letter-spacing:2px;margin-bottom:2px;}
 .tr-blurred{filter:blur(4px);user-select:none;pointer-events:none;color:var(--txt-hi);}
-.tr-locked{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;background:var(--red-dim);border-top:2px solid var(--red);}
+.tr-locked{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;background:rgba(232,68,90,.08);border-top:2px solid var(--red);}
 .tr-locked-text{font-family:var(--font-display);font-size:.7rem;letter-spacing:2px;color:var(--red);}
 
 ::-webkit-scrollbar{width:4px;}
@@ -403,63 +310,63 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
     <div class="panel" id="pl">
       <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <!-- Fenêtres immeubles arrière -->
-        <rect x="28" y="32" width="220" height="195" rx="3" fill="#d8dae2" stroke="#c0c4d0" stroke-width="2"/>
-        <line x1="138" y1="32" x2="138" y2="227" stroke="#c0c4d0" stroke-width="2"/>
-        <line x1="28" y1="130" x2="248" y2="130" stroke="#c0c4d0" stroke-width="2"/>
-        <g fill="#c8ccd6"><rect x="38" y="78" width="36" height="140"/><rect x="88" y="108" width="30" height="110"/><rect x="152" y="68" width="42" height="150"/><rect x="202" y="118" width="32" height="100"/></g>
+        <rect x="28" y="32" width="220" height="195" rx="3" fill="#0e1726" stroke="#1d2a3a" stroke-width="2"/>
+        <line x1="138" y1="32" x2="138" y2="227" stroke="#1d2a3a" stroke-width="2"/>
+        <line x1="28" y1="130" x2="248" y2="130" stroke="#1d2a3a" stroke-width="2"/>
+        <g fill="#0c1220"><rect x="38" y="78" width="36" height="140"/><rect x="88" y="108" width="30" height="110"/><rect x="152" y="68" width="42" height="150"/><rect x="202" y="118" width="32" height="100"/></g>
         <!-- Lumières fenêtres -->
-        <g fill="#d4a030" opacity=".6"><circle cx="54" cy="58" r="2"/><circle cx="78" cy="72" r="2"/><circle cx="108" cy="56" r="2"/><circle cx="154" cy="66" r="2"/><circle cx="178" cy="52" r="2"/><circle cx="204" cy="78" r="2"/><circle cx="94" cy="96" r="2"/><circle cx="162" cy="92" r="2"/><circle cx="214" cy="58" r="2"/><circle cx="62" cy="148" r="2"/><circle cx="122" cy="158" r="2"/><circle cx="192" cy="142" r="2"/></g>
+        <g fill="#e8c070" opacity=".7"><circle cx="54" cy="58" r="2"/><circle cx="78" cy="72" r="2"/><circle cx="108" cy="56" r="2"/><circle cx="154" cy="66" r="2"/><circle cx="178" cy="52" r="2"/><circle cx="204" cy="78" r="2"/><circle cx="94" cy="96" r="2"/><circle cx="162" cy="92" r="2"/><circle cx="214" cy="58" r="2"/><circle cx="62" cy="148" r="2"/><circle cx="122" cy="158" r="2"/><circle cx="192" cy="142" r="2"/></g>
         <!-- Bureau Lucas -->
-        <rect x="60" y="324" width="120" height="68" rx="5" fill="#e8eaf0" stroke="#c8ccd6" stroke-width="1.5"/>
-        <rect x="68" y="332" width="104" height="52" rx="3" fill="#f4f5f8"/>
-        <rect x="76" y="340" width="36" height="6" rx="2" fill="#b8860b"/>
-        <rect x="76" y="352" width="58" height="4" rx="2" fill="#2b6cb0" opacity=".5"/>
-        <rect x="76" y="362" width="44" height="4" rx="2" fill="#2b6cb0" opacity=".3"/>
-        <rect x="52" y="390" width="136" height="8" rx="3" fill="#c8ccd6"/>
+        <rect x="60" y="324" width="120" height="68" rx="5" fill="#1a2030" stroke="#28344a" stroke-width="1.5"/>
+        <rect x="68" y="332" width="104" height="52" rx="3" fill="#232e44"/>
+        <rect x="76" y="340" width="36" height="6" rx="2" fill="#d4a843"/>
+        <rect x="76" y="352" width="58" height="4" rx="2" fill="#5ba3e0" opacity=".7"/>
+        <rect x="76" y="362" width="44" height="4" rx="2" fill="#5ba3e0" opacity=".4"/>
+        <rect x="52" y="390" width="136" height="8" rx="3" fill="#28344a"/>
         <!-- Téléphone Lucas -->
-        <rect x="210" y="358" width="26" height="32" rx="4" fill="#a0a4b0"/>
-        <path d="M236 364 q10 7 0 18" stroke="#a0a4b0" stroke-width="5" fill="none"/>
+        <rect x="210" y="358" width="26" height="32" rx="4" fill="#3a4662"/>
+        <path d="M236 364 q10 7 0 18" stroke="#3a4662" stroke-width="5" fill="none"/>
         <!-- Sol, plante -->
-        <rect x="0" y="398" width="400" height="14" fill="#d0d2da"/>
-        <rect x="0" y="412" width="400" height="88" fill="#c8cad2"/>
-        <path d="M44 398 Q30 366 18 378 Q30 378 42 398" fill="#4a8a5a"/>
-        <path d="M44 398 Q58 358 70 370 Q56 374 46 398" fill="#5aa06a"/>
-        <circle cx="44" cy="400" r="7" fill="#8a7a68"/>
+        <rect x="0" y="398" width="400" height="14" fill="#1a1e2a"/>
+        <rect x="0" y="412" width="400" height="88" fill="#14171f"/>
+        <path d="M44 398 Q30 366 18 378 Q30 378 42 398" fill="#2a5a3a"/>
+        <path d="M44 398 Q58 358 70 370 Q56 374 46 398" fill="#3a6e4a"/>
+        <circle cx="44" cy="400" r="7" fill="#3a3228"/>
       </svg>
       <div class="ts-label" id="ts-l">OPEN SPACE ALIZÉO — 18H47</div>
     </div>
     <div class="panel" id="pr">
       <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <!-- Vue ville de nuit -->
-        <rect x="206" y="26" width="170" height="210" rx="3" fill="#d0d8e0" stroke="#b8c0cc" stroke-width="2"/>
-        <g fill="#c0c8d2"><rect x="220" y="120" width="38" height="115"/><rect x="268" y="88" width="32" height="147"/><rect x="310" y="128" width="46" height="107"/></g>
-        <g fill="#4a90c8" opacity=".5"><circle cx="232" cy="78" r="1.8"/><circle cx="250" cy="98" r="1.8"/><circle cx="282" cy="110" r="1.8"/><circle cx="298" cy="68" r="1.8"/><circle cx="324" cy="148" r="1.8"/><circle cx="340" cy="94" r="1.8"/></g>
+        <rect x="206" y="26" width="170" height="210" rx="3" fill="#0a1018" stroke="#1e2c38" stroke-width="2"/>
+        <g fill="#08101a"><rect x="220" y="120" width="38" height="115"/><rect x="268" y="88" width="32" height="147"/><rect x="310" y="128" width="46" height="107"/></g>
+        <g fill="#6ab8e8" opacity=".65"><circle cx="232" cy="78" r="1.8"/><circle cx="250" cy="98" r="1.8"/><circle cx="282" cy="110" r="1.8"/><circle cx="298" cy="68" r="1.8"/><circle cx="324" cy="148" r="1.8"/><circle cx="340" cy="94" r="1.8"/></g>
         <!-- Bureau direction -->
-        <rect x="226" y="318" width="130" height="74" rx="4" fill="#e0e4ea" stroke="#c0c4d0" stroke-width="1.5"/>
-        <rect x="234" y="326" width="114" height="58" rx="2" fill="#eef0f4"/>
-        <rect x="242" y="334" width="44" height="5" rx="2" fill="#2b6cb0" opacity=".5"/>
-        <rect x="242" y="345" width="76" height="4" rx="2" fill="#2b6cb0" opacity=".3"/>
-        <rect x="242" y="355" width="60" height="4" rx="2" fill="#2b6cb0" opacity=".2"/>
-        <rect x="276" y="390" width="22" height="8" fill="#d8dce4"/>
-        <rect x="258" y="396" width="58" height="5" rx="2" fill="#d8dce4"/>
+        <rect x="226" y="318" width="130" height="74" rx="4" fill="#121820" stroke="#1e2c38" stroke-width="1.5"/>
+        <rect x="234" y="326" width="114" height="58" rx="2" fill="#192436"/>
+        <rect x="242" y="334" width="44" height="5" rx="2" fill="#5ba3e0" opacity=".75"/>
+        <rect x="242" y="345" width="76" height="4" rx="2" fill="#5ba3e0" opacity=".45"/>
+        <rect x="242" y="355" width="60" height="4" rx="2" fill="#5ba3e0" opacity=".3"/>
+        <rect x="276" y="390" width="22" height="8" fill="#1a2030"/>
+        <rect x="258" y="396" width="58" height="5" rx="2" fill="#1a2030"/>
         <!-- Téléphone Nadine (sonnant) -->
-        <rect x="94" y="350" width="76" height="36" rx="7" fill="#e8eaf0" stroke="#c0c4d0" stroke-width="1.5"/>
-        <rect x="102" y="356" width="28" height="8" rx="2" fill="#d0d4dc"/>
-        <circle id="phone-led" cx="152" cy="360" r="4" fill="#c0392b" style="animation:ledslow 2.8s infinite;"/>
+        <rect x="94" y="350" width="76" height="36" rx="7" fill="#101318" stroke="#1e2c38" stroke-width="1.5"/>
+        <rect x="102" y="356" width="28" height="8" rx="2" fill="#1a2432"/>
+        <circle id="phone-led" cx="152" cy="360" r="4" fill="#e8445a" style="animation:ledslow 2.8s infinite;"/>
         <!-- Plaque Roussel -->
-        <rect x="228" y="404" width="128" height="20" rx="3" fill="#e8e0d4" stroke="#d0c8b8" stroke-width="1"/>
-        <text x="292" y="418" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a7a50" text-anchor="middle" letter-spacing="1">GROUPE ROUSSEL</text>
+        <rect x="228" y="404" width="128" height="20" rx="3" fill="#191410" stroke="#2c2018" stroke-width="1"/>
+        <text x="292" y="418" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e8850" text-anchor="middle" letter-spacing="1">GROUPE ROUSSEL</text>
         <!-- Sol -->
-        <rect x="0" y="398" width="400" height="14" fill="#d8ccc0"/>
-        <rect x="0" y="412" width="400" height="88" fill="#d0c4b8"/>
+        <rect x="0" y="398" width="400" height="14" fill="#2a1c14"/>
+        <rect x="0" y="412" width="400" height="88" fill="#1c130e"/>
       </svg>
       <div class="ts-label" id="ts-r">DIRECTION GÉN. — 18H47</div>
     </div>
 
     <!-- Personnages -->
-    <div class="char idle-breathe blinking" id="c-lucas"></div>
-    <div class="char idle-breathe blinking" id="c-nadine"></div>
-    <div class="char idle-breathe blinking" id="c-bruno"></div>
+    <div class="char" id="c-lucas"></div>
+    <div class="char" id="c-nadine"></div>
+    <div class="char" id="c-bruno"></div>
     <div class="char" id="c-roussel"></div>
     <!-- Bruno réaction mini -->
     <div id="bruno-react"></div>
@@ -561,280 +468,100 @@ body{background:var(--bg-deep);color:var(--txt-hi);font-family:var(--font-mono);
 
 <script>
 /* ═══════════════════════════════════════════════════
-   SVG PERSONNAGES (avec groupes d'animation)
+   SVG PERSONNAGES
 ═══════════════════════════════════════════════════ */
 const SVG = {
 LUCAS:`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-  <g class="body-group">
-  <path d="M38 240 L38 206 Q38 178 66 168 L134 168 Q162 178 162 206 L162 240 Z" fill="#3a4a6a"/>
-  <path d="M86 168 L100 186 L114 168 L108 164 L100 178 L92 164 Z" fill="#4a5a7a"/>
-  </g>
-  <g class="arm-group arm-idle">
+  <path d="M38 240 L38 206 Q38 178 66 168 L134 168 Q162 178 162 206 L162 240 Z" fill="#252e45"/>
+  <path d="M86 168 L100 186 L114 168 L108 164 L100 178 L92 164 Z" fill="#334060"/>
+  <rect x="89" y="140" width="22" height="32" rx="8" fill="#e0ac7d"/>
   <ellipse cx="58" cy="112" rx="8" ry="11" fill="#e0ac7d"/>
-  </g>
-  <g class="head-group">
+  <ellipse cx="142" cy="112" rx="8" ry="11" fill="#e0ac7d"/>
   <ellipse cx="100" cy="106" rx="43" ry="50" fill="#eebd8f"/>
-  <path d="M57 108 Q52 52 100 50 Q148 52 143 108 Q141 80 124 74 Q130 84 114 80 Q108 66 86 72 Q72 76 66 90 Q60 96 57 108 Z" fill="#3a3a42"/>
-  <path d="M56 104 Q100 42 144 104" stroke="#e8eaf0" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <ellipse cx="58" cy="116" rx="10" ry="13" fill="#e8eaf0"/>
-  <path d="M62 128 Q76 156 98 152" stroke="#e8eaf0" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <circle cx="100" cy="152" r="6" fill="#e8eaf0"/>
-  </g>
-  <g class="brows-group">
-  <g class="brows-n"><path d="M76 96 q10 -4 20 0" stroke="#3a3a42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M104 96 q10 -4 20 0" stroke="#3a3a42" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-  <g class="brows-s"><path d="M78 90 q8 -4 16 4" stroke="#3a3a42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M106 94 q8 -8 16 -4" stroke="#3a3a42" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-  <g class="brows-c"><path d="M76 94 h20" stroke="#3a3a42" stroke-width="4" stroke-linecap="round"/><path d="M104 92 h20" stroke="#3a3a42" stroke-width="4" stroke-linecap="round"/></g>
-  </g>
-  <g class="eyes-group">
+  <path d="M57 108 Q52 52 100 50 Q148 52 143 108 Q141 80 124 74 Q130 84 114 80 Q108 66 86 72 Q72 76 66 90 Q60 96 57 108 Z" fill="#26262e"/>
+  <path d="M56 104 Q100 42 144 104" stroke="#cdd2dd" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse cx="58" cy="116" rx="10" ry="13" fill="#cdd2dd"/>
+  <path d="M62 128 Q76 156 98 152" stroke="#cdd2dd" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="100" cy="152" r="6" fill="#cdd2dd"/>
+  <g class="brows-n"><path d="M76 96 q10 -4 20 0" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M104 96 q10 -4 20 0" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  <g class="brows-s"><path d="M78 90 q8 -4 16 4" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M106 94 q8 -8 16 -4" stroke="#26262e" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  <g class="brows-c"><path d="M76 94 h20" stroke="#26262e" stroke-width="4" stroke-linecap="round"/><path d="M104 92 h20" stroke="#26262e" stroke-width="4" stroke-linecap="round"/></g>
   <ellipse cx="86" cy="108" rx="5" ry="6" fill="#1c1c24"/>
   <ellipse cx="114" cy="108" rx="5" ry="6" fill="#1c1c24"/>
   <path d="M100 112 q4 8 -2 12" stroke="#c98d5f" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </g>
-  <g class="mouth-group">
-  <rect x="89" y="140" width="22" height="32" rx="8" fill="#e0ac7d"/>
   <path class="mouth-n" d="M90 134 q10 4 20 0" stroke="#7a4a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>
   <path class="mouth-sad" d="M90 138 q10 -6 20 0" stroke="#7a4a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>
   <path class="mouth-ok" d="M88 130 q12 9 24 0" stroke="#7a4a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  </g>
-  <g class="sweat">
-  <path class="sweat-drop" d="M146 82 q7 11 0 16 q-7 -5 0 -16" fill="#4a90c8"/>
-  </g>
+  <path class="sweat" d="M146 82 q7 11 0 16 q-7 -5 0 -16" fill="#7fd4ff"/>
 </svg>`,
 NADINE:`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-  <g class="body-group">
-  <path d="M34 240 L34 208 Q34 180 62 170 L138 170 Q166 180 166 208 L166 240 Z" fill="#4a5260"/>
-  <path d="M84 170 L100 200 L116 170 L110 166 L100 188 L90 166 Z" fill="#5a6270"/>
-  <path d="M90 170 L100 196 L110 170 Z" fill="#f0f0f6"/>
-  </g>
-  <g class="arm-group arm-idle">
-  <path d="M162 236 Q182 206 172 168" stroke="#4a5260" stroke-width="20" fill="none" stroke-linecap="round"/>
-  <circle cx="171" cy="162" r="9" fill="#f0c8a4"/>
-  <rect class="phone-hand" x="148" y="124" width="42" height="18" rx="9" fill="#2a2a34" transform="rotate(14 169 133)"/>
-  </g>
-  <g class="head-group">
+  <path d="M34 240 L34 208 Q34 180 62 170 L138 170 Q166 180 166 208 L166 240 Z" fill="#2a3240"/>
+  <path d="M84 170 L100 200 L116 170 L110 166 L100 188 L90 166 Z" fill="#3a4455"/>
+  <path d="M90 170 L100 196 L110 170 Z" fill="#e9e9ef"/>
+  <rect x="90" y="142" width="20" height="30" rx="8" fill="#e6bd97"/>
   <ellipse cx="100" cy="106" rx="42" ry="48" fill="#f0c8a4"/>
-  <path d="M58 106 Q54 54 100 52 Q146 54 142 106 Q140 66 100 66 Q60 66 58 106 Z" fill="#5e5852"/>
-  <circle cx="100" cy="50" r="13" fill="#5e5852"/>
-  <circle cx="60" cy="124" r="3" fill="#f0f0f6"/>
-  <circle cx="140" cy="124" r="3" fill="#f0f0f6"/>
-  <path d="M74 92 q12 2 18 6" stroke="#5e5852" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M126 92 q-12 2 -18 6" stroke="#5e5852" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </g>
-  <g class="eyes-group">
-  <circle cx="84" cy="106" r="14" fill="none" stroke="#e0e4ea" stroke-width="2.5"/>
-  <circle cx="116" cy="106" r="14" fill="none" stroke="#e0e4ea" stroke-width="2.5"/>
-  <path d="M98 106 L102 106" stroke="#e0e4ea" stroke-width="2.5"/>
+  <path d="M58 106 Q54 54 100 52 Q146 54 142 106 Q140 66 100 66 Q60 66 58 106 Z" fill="#4e4842"/>
+  <circle cx="100" cy="50" r="13" fill="#4e4842"/>
+  <circle cx="60" cy="124" r="3" fill="#e0e0ea"/>
+  <circle cx="140" cy="124" r="3" fill="#e0e0ea"/>
+  <path d="M74 92 q12 2 18 6" stroke="#4e4842" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M126 92 q-12 2 -18 6" stroke="#4e4842" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="84" cy="106" r="14" fill="none" stroke="#cdd2dc" stroke-width="2.5"/>
+  <circle cx="116" cy="106" r="14" fill="none" stroke="#cdd2dc" stroke-width="2.5"/>
+  <path d="M98 106 L102 106" stroke="#cdd2dc" stroke-width="2.5"/>
   <ellipse cx="84" cy="106" rx="4" ry="5" fill="#2a2a32"/>
   <ellipse cx="116" cy="106" rx="4" ry="5" fill="#2a2a32"/>
   <path d="M100 112 q3 8 -2 11" stroke="#cf9a72" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </g>
-  <g class="brows-group">
-  </g>
-  <g class="mouth-group">
-  <rect x="90" y="142" width="20" height="30" rx="8" fill="#e6bd97"/>
   <path class="mouth-stern" d="M90 136 L110 136" stroke="#8a4a48" stroke-width="3.5" stroke-linecap="round"/>
   <path class="mouth-smile" d="M88 132 q12 8 24 0" stroke="#8a4a48" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  </g>
+  <path d="M162 236 Q182 206 172 168" stroke="#2a3240" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <circle cx="171" cy="162" r="9" fill="#f0c8a4"/>
+  <rect x="148" y="124" width="42" height="18" rx="9" fill="#16161e" transform="rotate(14 169 133)"/>
 </svg>`,
 BRUNO:`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-  <g class="body-group">
-  <path d="M36 240 L36 206 Q36 178 64 168 L136 168 Q164 178 164 206 L164 240 Z" fill="#4a5244"/>
-  <path d="M86 168 L100 192 L114 168 L106 165 L100 180 L94 165 Z" fill="#5a6254"/>
-  <path d="M92 168 L100 186 L108 168 Z" fill="#e8e2d2"/>
-  </g>
-  <g class="arm-group arm-idle">
-  <path d="M36 216 Q60 238 86 226" stroke="#4a5244" stroke-width="18" fill="none" stroke-linecap="round"/>
-  <circle cx="90" cy="224" r="8" fill="#dfa977"/>
-  <rect class="phone-hand" x="80" y="206" width="26" height="20" rx="4" fill="#c06840"/>
-  <path d="M106 210 q9 4 0 11" stroke="#c06840" stroke-width="4" fill="none"/>
-  </g>
-  <g class="head-group">
+  <path d="M36 240 L36 206 Q36 178 64 168 L136 168 Q164 178 164 206 L164 240 Z" fill="#38403a"/>
+  <path d="M86 168 L100 192 L114 168 L106 165 L100 180 L94 165 Z" fill="#484e42"/>
+  <path d="M92 168 L100 186 L108 168 Z" fill="#d8d2c2"/>
+  <rect x="89" y="140" width="22" height="30" rx="8" fill="#cf9a6c"/>
   <ellipse cx="100" cy="106" rx="43" ry="49" fill="#dfa977"/>
   <path d="M57 102 Q56 52 100 50 Q144 52 143 102 Q140 70 100 68 Q60 70 57 102 Z" fill="#8a8a92"/>
-  <path d="M57 102 Q56 52 100 50 Q78 54 66 76 Q59 88 57 102 Z" fill="#6a6a72"/>
-  <path d="M57 104 Q58 148 100 152 Q142 148 143 104 Q143 132 122 142 Q110 150 100 149 Q90 150 78 142 Q57 132 57 104 Z" fill="#85858d"/>
+  <path d="M57 102 Q56 52 100 50 Q78 54 66 76 Q59 88 57 102 Z" fill="#5a5a62"/>
+  <path d="M57 104 Q58 148 100 152 Q142 148 143 104 Q143 132 122 142 Q110 150 100 149 Q90 150 78 142 Q57 132 57 104 Z" fill="#75757d"/>
   <ellipse cx="57" cy="110" rx="8" ry="11" fill="#dfa977"/>
   <ellipse cx="143" cy="110" rx="8" ry="11" fill="#dfa977"/>
-  <path d="M86 200 q3 -6 0 -11 M96 200 q3 -6 0 -11" stroke="#a0a8b0" stroke-width="2" fill="none" opacity=".6"/>
-  </g>
-  <g class="brows-group">
   <path d="M74 92 q10 -5 20 -1" stroke="#686870" stroke-width="4.5" fill="none" stroke-linecap="round"/>
   <path d="M106 87 q10 -4 20 3" stroke="#686870" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  </g>
-  <g class="eyes-group">
   <ellipse cx="86" cy="105" rx="5" ry="5.5" fill="#20202a"/>
   <ellipse cx="114" cy="105" rx="5" ry="5.5" fill="#20202a"/>
   <path d="M100 108 q5 10 -3 14" stroke="#b57e50" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </g>
-  <g class="mouth-group">
-  <rect x="89" y="140" width="22" height="30" rx="8" fill="#cf9a6c"/>
   <path d="M88 137 q14 9 26 -2" stroke="#4a3428" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  </g>
+  <path d="M36 216 Q60 238 86 226" stroke="#38403a" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <circle cx="90" cy="224" r="8" fill="#dfa977"/>
+  <rect x="80" y="206" width="26" height="20" rx="4" fill="#c06840"/>
+  <path d="M106 210 q9 4 0 11" stroke="#c06840" stroke-width="4" fill="none"/>
+  <path d="M86 200 q3 -6 0 -11 M96 200 q3 -6 0 -11" stroke="#98a0a8" stroke-width="2" fill="none" opacity=".6"/>
 </svg>`,
 ROUSSEL:`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-  <g class="body-group">
-  <path d="M30 240 L30 210 Q30 182 60 172 L140 172 Q170 182 170 210 L170 240 Z" fill="#1a1a24"/>
-  </g>
-  <g class="head-group">
-  <rect x="88" y="142" width="24" height="32" fill="#1a1a24"/>
-  <ellipse cx="100" cy="104" rx="45" ry="52" fill="#1a1a24"/>
-  <path d="M54 100 Q52 46 100 44 Q148 46 146 100 Q144 64 100 62 Q56 64 54 100 Z" fill="#1a1a24"/>
-  <path d="M145 98 Q146 46 100 44 Q122 50 132 64 Q143 78 145 102 Z" fill="#c0392b" opacity=".85"/>
-  <path d="M170 216 Q170 186 142 174 L147 169 Q172 183 174 217 Z" fill="#c0392b" opacity=".75"/>
-  <path d="M54 100 Q52 48 100 44 Q84 50 74 64 Q60 80 56 100 Z" fill="#c0392b" opacity=".25"/>
-  </g>
-  <g class="eyes-group">
-  <ellipse cx="86" cy="110" rx="3.5" ry="4.5" fill="#c0392b" opacity=".7"/>
-  <ellipse cx="114" cy="110" rx="3.5" ry="4.5" fill="#c0392b" opacity=".7"/>
-  </g>
-  <g class="brows-group">
-  </g>
-  <g class="mouth-group">
-  </g>
+  <path d="M30 240 L30 210 Q30 182 60 172 L140 172 Q170 182 170 210 L170 240 Z" fill="#0c0c14"/>
+  <rect x="88" y="142" width="24" height="32" fill="#0c0c14"/>
+  <ellipse cx="100" cy="104" rx="45" ry="52" fill="#0c0c14"/>
+  <path d="M54 100 Q52 46 100 44 Q148 46 146 100 Q144 64 100 62 Q56 64 54 100 Z" fill="#0c0c14"/>
+  <path d="M145 98 Q146 46 100 44 Q122 50 132 64 Q143 78 145 102 Z" fill="#e8445a" opacity=".85"/>
+  <path d="M170 216 Q170 186 142 174 L147 169 Q172 183 174 217 Z" fill="#e8445a" opacity=".75"/>
+  <path d="M54 100 Q52 48 100 44 Q84 50 74 64 Q60 80 56 100 Z" fill="#e8445a" opacity=".25"/>
+  <ellipse cx="86" cy="110" rx="3.5" ry="4.5" fill="#e8445a" opacity=".7"/>
+  <ellipse cx="114" cy="110" rx="3.5" ry="4.5" fill="#e8445a" opacity=".7"/>
 </svg>`
 };
-
-/* ═══════════════════════════════════════════════════
-   TYPEWRITER ENGINE — universel (bulles + voix off)
-═══════════════════════════════════════════════════ */
-let _twTimer = null;
-let _twResolve = null;
-let _twDone = false;
-
-function typewriterWrite(el, text, speed) {
-  speed = speed || 28;
-  return new Promise(function(resolve) {
-    clearTimeout(_twTimer);
-    _twResolve = resolve;
-    _twDone = false;
-    el.textContent = '';
-    let i = 0;
-    function tick() {
-      if (i < text.length) {
-        el.textContent += text.charAt(i);
-        i++;
-        _twTimer = setTimeout(tick, speed);
-      } else {
-        _twDone = true;
-        resolve();
-      }
-    }
-    tick();
-  });
-}
-
-function typewriterSkip(el, fullText) {
-  clearTimeout(_twTimer);
-  el.textContent = fullText;
-  _twDone = true;
-  if (_twResolve) {
-    var r = _twResolve;
-    _twResolve = null;
-    r();
-  }
-}
-
-function typewriterIsDone() {
-  return _twDone;
-}
-
-function typewriterGetCurrentText(el) {
-  return el.textContent || '';
-}
-
-/* ═══════════════════════════════════════════════════
-   CHARACTER ANIMATION CONTROLLER
-═══════════════════════════════════════════════════ */
-function charStartTalking(charId, wide) {
-  var el = document.getElementById(charId);
-  if (!el) return;
-  el.classList.remove('talking', 'talking-wide', 'idle-breathe', 'idle-breathe-stressed');
-  el.classList.add(wide ? 'talking-wide' : 'talking');
-}
-
-function charStopTalking(charId) {
-  var el = document.getElementById(charId);
-  if (!el) return;
-  el.classList.remove('talking', 'talking-wide');
-  if (el.classList.contains('stressed')) {
-    el.classList.add('idle-breathe-stressed');
-  } else {
-    el.classList.add('idle-breathe');
-  }
-}
-
-function charSetEmotion(charId, emotion) {
-  var el = document.getElementById(charId);
-  if (!el) return;
-  el.classList.remove('stressed', 'confident', 'smile', 'nodding', 'shaking', 'eyebrow-up', 'sweating', 'leaning', 'idle-breathe-stressed');
-  switch(emotion) {
-    case 'stressed':
-      el.classList.add('stressed', 'idle-breathe-stressed', 'sweating');
-      break;
-    case 'confident':
-      el.classList.add('confident', 'nodding');
-      break;
-    case 'smile':
-      el.classList.add('smile', 'nodding');
-      break;
-    case 'shock':
-      el.classList.add('eyebrow-up', 'shaking');
-      break;
-    case 'lean':
-      el.classList.add('leaning', 'eyebrow-up');
-      break;
-    default:
-      el.classList.add('idle-breathe');
-  }
-}
-
-function charArmAction(charId, action) {
-  var el = document.getElementById(charId);
-  if (!el) return;
-  var arm = el.querySelector('.arm-group');
-  if (!arm) return;
-  arm.classList.remove('arm-idle', 'arm-raised', 'arm-lowered', 'arm-waving');
-  switch(action) {
-    case 'raise-phone':
-      arm.classList.add('arm-raised');
-      break;
-    case 'lower-phone':
-      arm.classList.add('arm-lowered');
-      break;
-    case 'wave':
-      arm.classList.add('arm-waving');
-      break;
-    default:
-      arm.classList.add('arm-idle');
-  }
-}
-
-function charEnter(charId) {
-  var el = document.getElementById(charId);
-  if (!el) return;
-  el.classList.add('in', 'idle-breathe', 'blinking');
-}
-
-function charExit(charId) {
-  var el = document.getElementById(charId);
-  if (!el) return;
-  el.classList.remove('in', 'idle-breathe', 'blinking', 'talking', 'talking-wide', 'stressed', 'confident', 'smile', 'nodding', 'shaking', 'eyebrow-up', 'sweating', 'leaning', 'idle-breathe-stressed');
-}
-
-function stopAllCharTalking() {
-  ['c-lucas', 'c-nadine', 'c-bruno', 'c-roussel'].forEach(function(id) {
-    charStopTalking(id);
-  });
-}
 
 /* ═══════════════════════════════════════════════════
    ÉTAT
 ═══════════════════════════════════════════════════ */
 const SP = {
-  LUCAS:{c:"#b8860b",label:"Lucas Moreau — SDR",short:"LUCAS"},
-  NADINE:{c:"#2b6cb0",label:"Nadine Fabre — Assistante de direction",short:"NADINE"},
-  BRUNO:{c:"#0d9373",label:"Bruno — Votre mentor",short:"BRUNO"},
-  ROUSSEL:{c:"#c0392b",label:"M. Roussel — Groupe Roussel",short:"M. ROUSSEL"}
+  LUCAS:{c:"#d4a843",label:"Lucas Moreau — SDR",short:"LUCAS"},
+  NADINE:{c:"#5ba3e0",label:"Nadine Fabre — Assistante de direction",short:"NADINE"},
+  BRUNO:{c:"#2dd4a0",label:"Bruno — Votre mentor",short:"BRUNO"},
+  ROUSSEL:{c:"#e8445a",label:"M. Roussel — Groupe Roussel",short:"M. ROUSSEL"}
 };
 const st = {score:0, trap:null, rep:{posture:0,cadre:0,integrite:0,alliance:0}, results:[]};
 
@@ -950,569 +677,596 @@ const QS2 = {
 const QS3 = {
   q:"Un collègue a conseillé à Lucas de dire : « Je le rappelle suite à nos échanges de mails » — alors qu'aucun mail n'a jamais été envoyé. Qu'en penser ?",
   correct:2, skill:"Intégrité", rep:"integrite",
-  hint:"Bruno avait posé une ligne rouge dès le début. Laquelle ?",
-  reveal:"La bonne réponse : C. L'intégrité n'est pas un idéal moral — c'est une garantie opérationnelle. Un mensonge découvert, même minime, détruit la confiance pour de bon.",
+  hint:"Bruno avait posé une règle sans exception dans son briefing. Une seule chose qu'on ne fait jamais — même si « personne ne vérifie ».",
+  reveal:"La bonne réponse : C. On ne ment jamais. Un vrai dossier, un vrai sujet — c'est la seule base qui tienne sur la durée.",
   opts:[
-    {t:"C'est un raccourci efficace — tout le monde le fait, et ça passe le filtre neuf fois sur dix.",
-     fb:"« Tout le monde le fait » n'est jamais un argument valide en prospection B2B. Surtout quand le risque est de se faire griller définitivement chez un prospect stratégique."},
-    {t:"C'est acceptable si on a vraiment envoyé un mail à quelqu'un d'autre de l'entreprise — c'est une demi-vérité.",
-     fb:"Une demi-vérité est un mensonge habillé. Et si Nadine vérifie ? Si elle demande « à qui avez-vous écrit ? » — vous êtes coincé. Bruno a été clair : on ne ment jamais."},
-    {t:"C'est une faute professionnelle — l'intégrité n'est pas un idéal, c'est une garantie opérationnelle.",
-     fb:"Exactement. Un mensonge découvert, même minime, détruit la confiance pour de bon. Et dans les PME industrielles, les gens se parlent. Votre réputation vous précède — dans les deux sens."}
+    {t:"C'est une astuce comme une autre : l'objectif est de passer, et le résultat justifie le moyen.",
+     fb:"Court-termisme pur. Quand ça marche, vous démarrez sur un mensonge. Quand ça échoue — et ça finit par arriver — vous êtes grillé, parfois auprès de toute l'entreprise. Rappellez-vous la règle absolue de Bruno."},
+    {t:"C'est discutable, mais l'essentiel est de paraître crédible — peu importe le chemin emprunté.",
+     fb:"Justement : « crédible ». Un mensonge découvert détruit en une seconde une crédibilité construite en dix appels. Et les assistantes comparent leurs notes — c'est leur métier. Que disait la règle « jamais » du briefing ?"},
+    {t:"À proscrire sans exception : un mensonge finit toujours par se retourner contre vous — et coupe l'accès définitivement.",
+     fb:"Sans exception. Le cadrage administratif s'appuie sur du crédible, jamais du faux. On peut simplifier — on ne travestit pas. C'est aussi ce qui distingue un commercial fiable d'un commercial tolerable."}
   ]
 };
 
 const QS4 = {
-  q:"Nadine a répondu « il n'est pas disponible » au lieu de « il ne veut pas vous parler ». Pourquoi cette nuance est-elle cruciale ?",
-  correct:1, skill:"Alliance", rep:"alliance",
-  hint:"Ce n'est pas de la politesse. C'est une porte entrouverte. Que se passe-t-il si vous la prenez pour un refus ?",
-  reveal:"La bonne réponse : B. « Pas disponible » est une information factuelle — pas un jugement. Elle vous laisse une porte d'entrée pour le prochain appel.",
+  q:"Nadine tend une perche : « Il est en réunion jusqu'à 10h30. Vous voulez que je lui transmette un message ? » Que fait Lucas ?",
+  correct:1, skill:"Alliance standard", rep:"alliance",
+  hint:"Bruno disait qu'on ne « passe » pas un standard — on le traverse avec lui. Qu'est-ce que cela implique concrètement ici ?",
+  reveal:"La bonne réponse : B. Remercier, vérifier le bon décideur, poser un créneau précis. L'assistante devient alliée — et l'appel de 10h30 est à moitié gagné.",
   opts:[
-    {t:"C'est par politesse — elle ne veut pas blesser Lucas en disant « il ne veut pas vous parler ».",
-     fb:"Nadine n'est pas là pour protéger les sentiments de Lucas. Si elle dit « pas disponible », c'est que c'est factuellement vrai — Roussel n'est pas là. La question est : que faites-vous de cette information ?"},
-    {t:"C'est une information factuelle, pas un rejet — elle ouvre la porte à un rappel ultérieur sans conflit.",
-     fb:"Parfait. « Pas disponible » = il n'est pas là maintenant. Ce n'est pas « il ne veut pas vous parler ». Cette distinction est votre meilleure amie : elle vous autorise à rappeler sans être celui qui insiste."},
-    {t:"C'est une façon de dire non sans dire non — en pratique, c'est un refus déguisé.",
-     fb:"Si vous traitez « pas disponible » comme un refus, vous fermez vous-même la porte que Nadine a laissée entrouverte. La nuance est réelle : disponible ou non est un fait, pas une opinion."}
+    {t:"Dérouler un argumentaire court et percutant qu'elle pourra transmettre fidèlement.",
+     fb:"Elle proposait un message, pas un discours. Vous la transformez en porte-voix de votre pitch — personne ne transmet ça. Que peut-on demander à une alliée, plutôt que de lui imposer un contenu ?"},
+    {t:"La remercier sincèrement, vérifier que monsieur Roussel est bien le bon interlocuteur sur ce sujet, et proposer de rappeler à 10h30.",
+     fb:"Élégant. Vous la respectez dans son rôle, vous vérifiez le décideur — elle sait — et vous posez un créneau ferme, avec elle pour témoin. C'est traverser le mur avec elle, pas contre elle."},
+    {t:"Remercier et raccrocher poliment — inutile de la solliciter davantage.",
+     fb:"Politesse appréciée… mais occasion manquée. Elle vous tend une perche : information, accès, créneau. La refuser, c'est repartir de zéro demain matin. Quelle valeur avait cette alliée, selon le briefing de Bruno ?"}
   ]
 };
+
+const SDR_PROFILES = [
+  {range:[0,4],  color:"var(--red)",   title:"L'Instruit",   desc:"Les fondations sont posées. Les réflexes ne sont pas encore automatiques — c'est normal au premier épisode. La répétition fait le reste."},
+  {range:[5,7],  color:"var(--gold)",  title:"Le Praticien", desc:"Les mécaniques sont comprises. Quelques automatismes manquent encore — les prochains épisodes s'en chargent, souvent sans prévenir."},
+  {range:[8,10], color:"var(--teal)",  title:"Le Stratège",  desc:"Solide. Le cadre est intégré, les nuances aussi. Le réflexe de pair est presque là — il manque juste l'automatisme sous pression."},
+  {range:[11,12],color:"var(--blue)",  title:"Le Partenaire","desc":"Maîtrise complète sur cet épisode. Attention : les prochains épisodes testent d'autres couches — le vernis craque parfois là où on ne l'attend pas."}
+];
+
+/* ═══════════════════════════════════════════════════
+   UTILITAIRES UI
+═══════════════════════════════════════════════════ */
+function setStatus(label,c){
+  document.getElementById("status-lbl").textContent=label;
+  const hs=document.querySelector(".hud-status");
+  hs.style.color=c||"var(--gold)";
+  hs.querySelector(".dot").style.background=c||"var(--gold)";
+}
+function setTs(side,text){ document.getElementById("ts-"+side).textContent=text; }
+function showOv(id){
+  document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
+}
+function popPts(pts){
+  const p=document.createElement("div");
+  p.className="pts-pop";p.textContent="+"+pts+" pt"+(pts>1?"s":"");
+  document.body.appendChild(p);setTimeout(()=>p.remove(),1600);
+}
+function updateRep(skill,pts){
+  const map={posture:"posture",cadre:"cadre",integrite:"integrite",alliance:"alliance"};
+  const k=map[skill];if(!k)return;
+  st.rep[k]+=pts;
+  const pct=Math.min(100,Math.round(st.rep[k]/3*100));
+  document.getElementById("rp-"+k).style.width=pct+"%";
+  document.getElementById("rv-"+k).textContent=st.rep[k]+"/3";
+}
+function brunoReact(type){
+  const el=document.getElementById("bruno-react");
+  if(!el.innerHTML) return;
+  el.classList.add("show","nudge");
+  setTimeout(()=>el.classList.remove("nudge"),400);
+}
+
+/* ═══════════════════════════════════════════════════
+   SCÈNE : BULLES + VOIX OFF
+═══════════════════════════════════════════════════ */
+function bubble(side,speaker,text){
+  const id={left:"bl",right:"br",center:"bc"}[side];
+  const el=document.getElementById(id);
+  el.style.setProperty("--bc",SP[speaker].c);
+  el.querySelector(".b-speaker").textContent=SP[speaker].label;
+  el.querySelector(".b-speaker").style.color=SP[speaker].c;
+  el.querySelector(".b-text").textContent=text;
+  el.classList.add("show");
+}
+function hideBubbles(){["bl","br","bc"].forEach(id=>document.getElementById(id).classList.remove("show"));}
+function setTalking(side){
+  document.getElementById("pl").classList.toggle("lit",side==="left");
+  document.getElementById("pr").classList.toggle("lit",side==="right");
+  document.getElementById("pl").classList.toggle("dim",side==="right");
+  document.getElementById("pr").classList.toggle("dim",side==="left");
+  if(!side){document.getElementById("pl").classList.remove("dim");document.getElementById("pr").classList.remove("dim");}
+}
+function applyMood(m){
+  const lc=document.getElementById("c-lucas");
+  const nd=document.getElementById("c-nadine");
+  lc.classList.remove("stressed","confident");
+  nd.classList.remove("smile");
+  if(m&&m.lucas)lc.classList.add(m.lucas);
+  if(m&&m.nadine)nd.classList.add(m.nadine);
+}
+let vTimer=null,vActive=false,vFull="";
+function typeVoff(text){
+  const el=document.getElementById("voff-text");
+  document.getElementById("voff").classList.add("show");
+  vFull=text;vActive=true;let i=0;el.textContent="";
+  clearInterval(vTimer);
+  vTimer=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(vTimer);vActive=false;}},15);
+}
+function voffDone(){
+  if(vActive){clearInterval(vTimer);document.getElementById("voff-text").textContent=vFull;vActive=false;return false;}
+  return true;
+}
+function clearVoff(){
+  clearInterval(vTimer);vActive=false;
+  document.getElementById("voff").classList.remove("show");
+  document.getElementById("voff-text").textContent="";
+}
+
+/* ═══════════════════════════════════════════════════
+   SÉQUENCEUR DE SCÈNE
+═══════════════════════════════════════════════════ */
+let seq={active:false,lines:[],idx:0,done:null};
+function playSeq(lines,done){
+  seq={active:true,lines,idx:0,done};
+  document.getElementById("izone").innerHTML=`<div class="idle-msg">— Cliquez sur la scène pour avancer —</div>`;
+  document.getElementById("feedback-panel").style.display="none";
+  document.getElementById("clicker").classList.add("on");
+  document.getElementById("click-hint").classList.add("show");
+  showLine();
+}
+function showLine(){
+  const s=seq;
+  if(s.idx>=s.lines.length){endSeq();return;}
+  const l=s.lines[s.idx];
+  hideBubbles();clearVoff();setTalking(null);
+  if(l.mood)applyMood(l.mood);
+  if(l.enter)document.getElementById("c-"+l.enter).classList.add("in");
+  if(l.exit)document.getElementById("c-"+l.exit).classList.remove("in");
+  if(l.voff)typeVoff(l.voff);
+  else{bubble(l.side,l.speaker,l.text);setTalking(l.side);}
+}
+function endSeq(){
+  seq.active=false;
+  document.getElementById("clicker").classList.remove("on");
+  document.getElementById("click-hint").classList.remove("show");
+  hideBubbles();clearVoff();setTalking(null);
+  if(seq.done)seq.done();
+}
+
+/* ═══════════════════════════════════════════════════
+   QCM — SANS SCROLL (feedback remplace options)
+═══════════════════════════════════════════════════ */
+function askTrap(onDone){
+  const iz=document.getElementById("izone");
+  const fp=document.getElementById("feedback-panel");
+  fp.style.display="none";fp.innerHTML="";
+  iz.style.display="flex";
+  iz.innerHTML=`
+    <div class="q-wrap">
+      <div class="q-head"><span class="q-badge">Avant la scène</span></div>
+      <div class="q-question">${TRAP.q}</div>
+      <div style="font-size:.68rem;color:var(--txt-lo);margin-bottom:10px;">${TRAP.intro}</div>
+      <div class="q-options" id="trap-opts"></div>
+      <div id="trap-fb" style="margin-top:8px;"></div>
+    </div>`;
+  const wrap=document.getElementById("trap-opts");
+  let picked=false;
+  TRAP.opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="q-btn";
+    b.innerHTML=`<span class="q-letter">${"ABC"[i]}</span><span>${o}</span>`;
+    b.addEventListener("click",()=>{
+      if(picked)return;picked=true;st.trap=i;
+      b.classList.add("chosen");
+      wrap.querySelectorAll(".q-btn").forEach(x=>{if(x!==b)x.classList.add("dim");});
+      const fb=document.getElementById("trap-fb");
+      fb.innerHTML=`<div class="fb-card note" style="margin-bottom:10px;"><span class="fb-name" style="color:var(--txt-lo)">Réponse enregistrée</span>On y revient dans quelques minutes — et la réponse risque de vous surprendre.</div>
+        <button class="btn-continue" id="trap-go">Entrer dans la scène ▸</button>`;
+      document.getElementById("trap-go").addEventListener("click",onDone);
+    });
+    wrap.appendChild(b);
+  });
+}
+
+function askQCM(qdata, opts){
+  const iz=document.getElementById("izone");
+  const fp=document.getElementById("feedback-panel");
+  iz.style.display="flex";
+  fp.style.display="none";fp.innerHTML="";
+
+  iz.innerHTML=`
+    <div class="q-wrap">
+      <div class="q-head">
+        <span class="q-badge">${opts.badge||"Question"}</span>
+        ${opts.scored?`<span class="q-pts">3 pts sans indice · 1 pt avec · 0 sinon</span>`:""}
+      </div>
+      <div class="q-question">${qdata.q}</div>
+      <div class="q-options" id="qopts"></div>
+    </div>`;
+
+  const wrap=document.getElementById("qopts");
+  const spk=opts.speaker||"BRUNO";
+  let attempts=0, hintShown=false, resolved=false;
+
+  qdata.opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="q-btn";
+    b.innerHTML=`<span class="q-letter">${"ABC"[i]}</span><span>${o.t}</span>`;
+    b.addEventListener("click",()=>handle(i,b));
+    wrap.appendChild(b);
+  });
+
+  function handle(i,b){
+    if(resolved||b.disabled)return;
+    if(i===qdata.correct){
+      resolved=true;
+      let pts=null;
+      if(opts.scored){
+        pts=attempts===0?3:1;
+        st.score+=pts;
+        if(qdata.rep)updateRep(qdata.rep,pts);
+        st.results.push({skill:qdata.skill,pts,rep:qdata.rep});
+        document.getElementById("score-val").textContent=st.score;
+        if(pts>0)popPts(pts);
+      }
+      brunoReact("right");
+      showFeedback({
+        cls:"good",pts,speaker:spk,
+        text:qdata.opts[i].fb,
+        onContinue:opts.onDone
+      });
+    } else {
+      attempts++;
+      b.classList.add("wrong");b.disabled=true;
+      if(!hintShown){
+        hintShown=true;
+        brunoReact("wrong");
+        showFeedbackWithRetry({
+          speaker:spk,
+          wrongFb:qdata.opts[i].fb,
+          hint:qdata.hint,
+          qdata,opts,attempts
+        });
+      } else {
+        resolved=true;
+        if(opts.scored){
+          if(qdata.rep)updateRep(qdata.rep,0);
+          st.results.push({skill:qdata.skill,pts:0,rep:qdata.rep});
+        }
+        brunoReact("double-wrong");
+        showFeedback({
+          cls:"bad",pts:0,speaker:spk,
+          text:qdata.reveal,
+          onContinue:opts.onDone
+        });
+      }
+    }
+  }
+}
+
+function showFeedback({cls,pts,speaker,text,onContinue}){
+  const iz=document.getElementById("izone");
+  const fp=document.getElementById("feedback-panel");
+  iz.style.display="none";
+  fp.style.display="flex";fp.style.flexDirection="column";fp.style.padding="14px 22px";
+  const spk=SP[speaker];
+  const ptsLine=pts!==null&&pts!==undefined?`<div class="pts-line">+${pts} point${pts>1?"s":""}</div>`:"";
+  fp.innerHTML=`
+    <div class="fb-inner">
+      <div class="fb-card ${cls}">
+        ${ptsLine}
+        <span class="fb-name" style="color:${spk.c}">${spk.short}</span>
+        ${text}
+      </div>
+    </div>
+    <div class="fb-actions" style="flex-shrink:0;margin-top:10px;">
+      <button class="btn-continue" id="fb-go">Continuer ▸</button>
+    </div>`;
+  document.getElementById("fb-go").addEventListener("click",()=>{
+    fp.style.display="none";fp.innerHTML="";
+    onContinue();
+  });
+}
+
+function showFeedbackWithRetry({speaker,wrongFb,hint,qdata,opts,attempts}){
+  const iz=document.getElementById("izone");
+  const fp=document.getElementById("feedback-panel");
+  iz.style.display="none";
+  fp.style.display="flex";fp.style.flexDirection="column";fp.style.padding="14px 22px";
+  const spk=SP[speaker];
+  let resolved=false;
+  fp.innerHTML=`
+    <div class="fb-inner">
+      <div class="fb-card hint">
+        <span class="fb-name" style="color:${spk.c}">${spk.short}</span>
+        ${wrongFb}
+        <div class="hint-label">Indice</div>
+        <span style="color:var(--txt-med);font-size:.7rem;">${hint}</span>
+      </div>
+      <div style="margin-top:10px;font-family:var(--font-display);font-size:.6rem;letter-spacing:2px;color:var(--txt-lo);">Réessayez :</div>
+      <div class="retry-opts" id="retry-opts"></div>
+    </div>`;
+  const ro=document.getElementById("retry-opts");
+  qdata.opts.forEach((o,i)=>{
+    const already=document.querySelectorAll(".q-btn.wrong");
+    let wasWrong=false;
+    // Check if this option was already tried wrong (we track by index)
+    already.forEach(el=>{ if(el.textContent.includes(o.t.slice(0,20))) wasWrong=true; });
+    const b=document.createElement("button");
+    b.className="retry-btn"+(wasWrong?" wrong":"");
+    b.innerHTML=`<span class="q-letter" style="font-family:var(--font-display);color:var(--txt-xlo);font-size:.75rem;flex-shrink:0;">${"ABC"[i]}</span><span>${o.t}</span>`;
+    if(wasWrong){b.disabled=true;}
+    b.addEventListener("click",()=>{
+      if(resolved||wasWrong)return;
+      if(i===qdata.correct){
+        resolved=true;
+        b.classList.add("right");
+        let pts=null;
+        if(opts.scored){
+          pts=1;
+          st.score+=pts;
+          if(qdata.rep)updateRep(qdata.rep,pts);
+          st.results.push({skill:qdata.skill,pts,rep:qdata.rep});
+          document.getElementById("score-val").textContent=st.score;
+          popPts(pts);
+        }
+        // Show final good feedback
+        fp.innerHTML=`
+          <div class="fb-inner">
+            <div class="fb-card good">
+              ${pts!==null?`<div class="pts-line">+${pts} point</div>`:""}
+              <span class="fb-name" style="color:${spk.c}">${spk.short}</span>
+              ${qdata.opts[i].fb}
+            </div>
+          </div>
+          <div class="fb-actions" style="flex-shrink:0;margin-top:10px;">
+            <button class="btn-continue" id="fb-go2">Continuer ▸</button>
+          </div>`;
+        document.getElementById("fb-go2").addEventListener("click",()=>{
+          fp.style.display="none";fp.innerHTML="";
+          opts.onDone();
+        });
+      } else {
+        resolved=true;
+        b.classList.add("wrong");b.disabled=true;
+        if(opts.scored){
+          if(qdata.rep)updateRep(qdata.rep,0);
+          st.results.push({skill:qdata.skill,pts:0,rep:qdata.rep});
+        }
+        fp.innerHTML=`
+          <div class="fb-inner">
+            <div class="fb-card bad">
+              <span class="fb-name" style="color:var(--red)">Bonne réponse</span>
+              ${qdata.reveal}
+            </div>
+          </div>
+          <div class="fb-actions" style="flex-shrink:0;margin-top:10px;">
+            <button class="btn-continue" id="fb-go3">Continuer ▸</button>
+          </div>`;
+        document.getElementById("fb-go3").addEventListener("click",()=>{
+          fp.style.display="none";fp.innerHTML="";
+          opts.onDone();
+        });
+      }
+    });
+    ro.appendChild(b);
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   THÉORIE — FREEZE EN SCÈNE
+═══════════════════════════════════════════════════ */
+let thIdx=0;
+function renderTheory(){
+  const c=THEORY[thIdx];
+  document.getElementById("th-kicker").textContent=c.kicker;
+  document.getElementById("th-title").textContent=c.k;
+  document.getElementById("th-count").textContent=`Briefing Bruno — ${thIdx+1} / ${THEORY.length}`;
+  document.getElementById("th-body").innerHTML=c.h;
+  document.getElementById("th-prev").style.visibility=thIdx===0?"hidden":"visible";
+  const last=thIdx===THEORY.length-1;
+  document.getElementById("th-next").textContent=last?"Terminer le briefing ▸":"Suivant ▸";
+}
+function thPrev(){if(thIdx>0){thIdx--;renderTheory();}}
+function thNext(){
+  if(thIdx<THEORY.length-1){thIdx++;renderTheory();}
+  else{document.getElementById("freeze-overlay").classList.remove("on");startReveal();}
+}
+
+/* ═══════════════════════════════════════════════════
+   DÉROULÉ ÉPISODE
+═══════════════════════════════════════════════════ */
+function startIntro(){
+  setStatus("OUVERTURE","var(--gold)");
+  playSeq([
+    {voff:"18h47. Boulogne-Billancourt. Dans l'open space d'Alizéo, une seule lumière résiste encore."},
+    {voff:"Celle de Lucas Moreau, 27 ans, téléprospecteur. Quarante-sept appels passés aujourd'hui. Aucun dirigeant au téléphone."},
+    {voff:"De l'autre côté de la ville, au sixième étage du Groupe Roussel, Nadine Fabre, assistante de direction depuis vingt-deux ans. Certains l'appellent « le filtre ». Les autres, « le mur »."},
+    {voff:"Lucas tente sa chance une dernière fois. Il s'apprête à commettre l'erreur que neuf téléprospecteurs sur dix commettent… avant même d'avoir dit « bonjour »."}
+  ],()=>askTrap(scene1));
+}
+
+function scene1(){
+  setStatus("APPEL N°1 — 18H47","var(--red)");
+  setTs("l","OPEN SPACE ALIZÉO — 18H47");
+  setTs("r","DIRECTION GÉN. — 18H47");
+  document.getElementById("pr").querySelector("#phone-led").style.animation="ledfast .45s infinite";
+  playSeq([
+    {side:"left",speaker:"LUCAS",text:"Dernier appel de la journée. 01 46 22 18 04… On y va.",mood:{lucas:"stressed"}},
+    {voff:"Sixième étage. Le téléphone de la direction générale se met à sonner."},
+    {side:"right",speaker:"NADINE",text:"Groupe Roussel, direction générale. Bonsoir."},
+    {side:"left",speaker:"LUCAS",text:"Bonsoir madame ! Lucas Moreau, de la société Alizéo. J'aimerais parler à monsieur Roussel, s'il vous plaît — nous éditons une solution de pilotage qui pourrait vraiment l'intéresser.",mood:{lucas:"stressed"}},
+    {side:"right",speaker:"NADINE",text:"Monsieur Roussel ne prend pas ce type d'appel. Vous pouvez écrire à contact@groupe-roussel.fr. Bonne soirée."},
+    {side:"left",speaker:"LUCAS",text:"Ah… euh, d'accord. Merci quand même.",mood:{lucas:"stressed"}},
+    {voff:"Clic. Vingt-deux secondes. Personne n'a raccroché méchamment. Et pourtant, Lucas vient de commettre trois erreurs. Trois."}
+  ],()=>{
+    document.getElementById("pr").querySelector("#phone-led").style.animation="ledslow 2.8s infinite";
+    brunoArrives();
+  });
+}
+
+function brunoArrives(){
+  setStatus("COACHING","var(--teal)");
+  playSeq([
+    {enter:"bruno",voff:"Une silhouette s'approche. Café à la main, démarche tranquille. Bruno, le mentor de l'équipe."},
+    {side:"center",speaker:"BRUNO",text:"Vingt-deux secondes. Presque un record, ça. Le mur t'a renvoyé avant que tu finisses ta phrase."},
+    {side:"center",speaker:"BRUNO",text:"Mais tu sais ce qui vient de se passer, là ? Parce que si tu le sais, on peut avancer."}
+  ],()=>askQCM(D1,{badge:"Diagnostic — 1/2",speaker:"BRUNO",onDone:()=>
+    askQCM(D2,{badge:"Diagnostic — 2/2",speaker:"BRUNO",onDone:theoryTransition})
+  }));
+}
+
+function theoryTransition(){
+  playSeq([
+    {side:"center",speaker:"BRUNO",text:"Bien. Assieds-toi. Cinq minutes — et après ça, tu ne verras plus jamais un standard de la même façon."},
+  ],()=>{
+    setStatus("BRIEFING","var(--teal)");
+    document.getElementById("freeze-char").innerHTML=SVG.BRUNO;
+    thIdx=0;renderTheory();
+    document.getElementById("freeze-overlay").classList.add("on");
+  });
+}
+
+function startReveal(){
+  setStatus("LA RÉPONSE","var(--gold)");
+  const i=st.trap;
+  document.getElementById("rv-choice").innerHTML=`Vous aviez répondu <b>${"ABC"[i]}</b> — « ${TRAP.opts[i]} »`;
+  document.getElementById("rv-body").innerHTML=REVEAL_TEXTS[i]+`
+    <div style="margin-top:12px;">
+      <div class="rg-row ko">A — Un argumentaire plus convaincant ? Il n'est même jamais jugé : le statut de l'appelant, lui, l'est déjà.</div>
+      <div class="rg-row ko">B — Les assistantes bloquent tout ? Non : avocats, experts-comptables et fournisseurs passent chaque jour.</div>
+      <div class="rg-row ok">C — La position basse. La seule des trois qui se corrige en une seule phrase.</div>
+    </div>`;
+  showOv("ov-reveal");
+}
+
+function startReplay(){
+  setStatus("REJEU — 9H12","var(--gold)");
+  setTs("l","OPEN SPACE ALIZÉO — LENDEMAIN, 9H12");
+  setTs("r","DIRECTION GÉN. — 9H12");
+  applyMood({lucas:"confident"});
+  document.getElementById("ov-reveal").classList.remove("on");
+  document.getElementById("bruno-react").innerHTML=SVG.BRUNO;
+  document.getElementById("bruno-react").classList.add("show");
+  playSeq([
+    {voff:"Le lendemain. 9h12. Lucas a répété sa phrase trois fois à voix haute. Bruno observe depuis son bureau."},
+    {side:"right",speaker:"NADINE",text:"Groupe Roussel, direction générale. Bonjour."},
+    {side:"center",speaker:"BRUNO",text:"Stop. Avant que tu parles. Elle ne te voit pas. Qu'est-ce qui va te trahir si ta voix ne suit pas ?"}
+  ],()=>askQCM(QS1,{badge:"Question 1/4",scored:true,speaker:"BRUNO",onDone:seq1}));
+}
+
+function seq1(){
+  playSeq([
+    {side:"left",speaker:"LUCAS",text:"Voix posée, débit lent. C'est parti.",mood:{lucas:"confident"}},
+    {side:"left",speaker:"LUCAS",text:"Bonjour — c'est bien le bureau de monsieur Roussel ?"},
+    {side:"right",speaker:"NADINE",text:"C'est bien. C'est à quel sujet ?"},
+    {voff:"Le moment décisif. Le filtre vient de poser sa question — chaque mot compte maintenant."}
+  ],()=>askQCM(QS2,{badge:"Question 2/4",scored:true,speaker:"BRUNO",onDone:seq2}));
+}
+
+function seq2(){
+  playSeq([
+    {side:"right",speaker:"NADINE",text:"Le dossier des ateliers… Un instant, je vérifie son planning."},
+    {voff:"Pendant que la ligne patiente, un flash-back. Ce matin, dans la cuisine, un collègue avait un conseil à donner."},
+    {side:"center",speaker:"BRUNO",text:"Ah, ce conseil-là. Écoute bien — parce que tu vas l'entendre toute ta carrière. Qu'est-ce que t'en penses ?"}
+  ],()=>askQCM(QS3,{badge:"Question 3/4",scored:true,speaker:"BRUNO",onDone:seq3}));
+}
+
+function seq3(){
+  playSeq([
+    {side:"right",speaker:"NADINE",text:"Monsieur Roussel est en réunion jusqu'à 10h30. Vous voulez que je lui transmette un message ?"},
+    {voff:"Nadine tend une perche. Reste à ne pas la casser."}
+  ],()=>askQCM(QS4,{badge:"Question 4/4",scored:true,speaker:"BRUNO",onDone:seq4}));
+}
+
+function seq4(){
+  playSeq([
+    {side:"right",speaker:"NADINE",text:"C'est lui, oui. Rappelez à 10h30 — je vous le passe.",mood:{nadine:"smile"}},
+    {side:"left",speaker:"LUCAS",text:"Merci infiniment, madame Fabre. À tout à l'heure.",mood:{lucas:"confident"}},
+    {side:"center",speaker:"BRUNO",text:"Hier : vingt-deux secondes et un échec. Ce matin : un créneau et une alliée. Même mur, même Nadine — autre Lucas."}
+  ],showBilan);
+}
+
+function showBilan(){
+  setStatus("BILAN","var(--teal)");
+  const total=st.score;
+  const prof=SDR_PROFILES.find(p=>total>=p.range[0]&&total<=p.range[1])||SDR_PROFILES[0];
+  document.getElementById("bil-title").textContent="Votre bilan, épisode 1";
+  const ptsEl=document.getElementById("bil-pts");
+  ptsEl.textContent=total;
+  ptsEl.style.color=prof.color;
+  document.getElementById("sdr-profile-title").textContent=prof.title;
+  document.getElementById("sdr-profile-title").style.color=prof.color;
+  document.getElementById("sdr-profile-desc").textContent=prof.desc;
+  document.getElementById("sdr-name-hud").textContent="Vous";
+  document.getElementById("sdr-title-hud").textContent=prof.title;
+
+  // Rep profile bars in bilan
+  const rb=document.getElementById("rep-profile-bars");
+  rb.innerHTML=["posture","cadre","integrite","alliance"].map(k=>{
+    const pts=st.rep[k]||0;
+    const pct=Math.round(pts/3*100);
+    const label={posture:"Posture",cadre:"Cadre",integrite:"Intégrité",alliance:"Alliance"}[k];
+    return `<div class="rp-item"><span class="rp-label">${label}</span><div class="rp-track"><div class="rp-fill ${k}" style="width:${pct}%"></div></div></div>`;
+  }).join("");
+
+  // Rows
+  const rows=st.results.map(r=>{
+    const c=r.pts===3?"ok":r.pts===1?"mid":"ko";
+    const v=r.pts===3?"Acquis du premier coup.":r.pts===1?"Acquis avec un indice — à consolider.":"Point fragile — révision programmée.";
+    return `<div class="bilan-row ${c}"><div class="br-skill">${r.skill}</div><div class="br-pts">${r.pts}/3</div><div class="br-verdict">${v}</div></div>`;
+  }).join("");
+  document.getElementById("bil-rows").innerHTML=rows;
+
+  // Memo Bruno personnalisé
+  const weak=st.results.filter(r=>r.pts<3);
+  const memo=weak.length===0
+    ? `<b>Rien à réviser sur cet épisode.</b> Profitez-en — ça ne durera pas. Les prochains épisodes testent d'autres couches.`
+    : `Ces points — <b>${weak.map(r=>r.skill).join(", ")}</b> — reviendront dans les prochains jours, glissés dans d'autres scènes, sans annonce. Des révisions déguisées : la mémoire s'en charge, même sans vous.`;
+  document.getElementById("bruno-memo-text").innerHTML=`<div class="bruno-memo-head">NOTE DE BRUNO</div>${memo}`;
+
+  showOv("ov-bilan");
+}
+
+function cliffhanger(){
+  setStatus("10H30 — LIGNE ROUSSEL","var(--red)");
+  setTs("l","OPEN SPACE ALIZÉO — 10H30");
+  setTs("r","DIRECTION GÉN. — 10H30");
+  document.getElementById("ov-bilan").classList.remove("on");
+  document.getElementById("bruno-react").classList.remove("show");
+  document.getElementById("c-bruno").classList.remove("in");
+  document.getElementById("pr").querySelector("#phone-led").style.animation="ledfast .45s infinite";
+  playSeq([
+    {voff:"10h30, pile. Lucas recompose le numéro. Deux sonneries. Le déclic."},
+    {side:"right",speaker:"NADINE",text:"Je vous le passe. Bonne chance.",mood:{nadine:"smile"}},
+    {enter:"roussel",voff:"Un silence. Un souffle. Et une voix que Lucas n'avait pas anticipée."},
+    {side:"center",speaker:"ROUSSEL",text:"Oui, monsieur Moreau ? Je vous écoute. Vous avez trente secondes.",mood:{lucas:"stressed"}}
+  ],()=>{
+    document.getElementById("pr").querySelector("#phone-led").style.animation="ledslow 2.8s infinite";
+    showOv("ov-final");
+  });
+}
 
 /* ═══════════════════════════════════════════════════
    INIT
 ═══════════════════════════════════════════════════ */
-document.getElementById('c-lucas').innerHTML = SVG.LUCAS;
-document.getElementById('c-nadine').innerHTML = SVG.NADINE;
-document.getElementById('c-bruno').innerHTML = SVG.BRUNO;
-document.getElementById('c-roussel').innerHTML = SVG.ROUSSEL;
+function init(){
+  document.getElementById("c-lucas").innerHTML=SVG.LUCAS;
+  document.getElementById("c-nadine").innerHTML=SVG.NADINE;
+  document.getElementById("c-bruno").innerHTML=SVG.BRUNO;
+  document.getElementById("c-roussel").innerHTML=SVG.ROUSSEL;
 
-/* ═══════════════════════════════════════════════════
-   HELPERS UI
-═══════════════════════════════════════════════════ */
-function $(id){return document.getElementById(id);}
-function setRep(key,val){
-  st.rep[key]=val;
-  var pct=val>0?Math.min(100,Math.round(val/4*100)):0;
-  $('rp-'+key).style.width=pct+'%';
-  $('rv-'+key).textContent=val>0?'+'+val:'—';
-}
-function addScore(n){
-  st.score+=n;
-  $('score-val').textContent=st.score;
-  if(n>0){
-    var pop=document.createElement('div');
-    pop.className='pts-pop';
-    pop.textContent='+'+n;
-    document.body.appendChild(pop);
-    setTimeout(function(){pop.remove();},1600);
-  }
-}
-function setStatus(t){$('status-lbl').textContent=t;}
-function showBubble(id,speaker,text,color){
-  var b=$(id);
-  b.style.setProperty('--bc',color);
-  b.querySelector('.b-speaker').textContent=speaker;
-  b.querySelector('.b-speaker').style.color=color;
-  b.classList.add('show');
-  return b.querySelector('.b-text');
-}
-function hideBubbles(){['bl','br','bc'].forEach(function(id){$(id).classList.remove('show');});}
-function hideVoff(){$('voff').classList.remove('show');$('click-hint').classList.remove('show');$('clicker').classList.remove('on');}
-function lightPanel(side){$('pl').className='panel '+(side==='l'?'lit':'dim');$('pr').className='panel '+(side==='r'?'lit':'dim');}
-function dimPanels(){$('pl').className='panel';$('pr').className='panel';}
+  // Expression toggles via CSS classes déjà dans le SVG
+  const lc=document.getElementById("c-lucas");
+  lc.querySelectorAll(".brows-s,.brows-c,.mouth-sad,.mouth-ok,.sweat").forEach(el=>el.style.display="none");
+  const nd=document.getElementById("c-nadine");
+  nd.querySelectorAll(".mouth-smile").forEach(el=>el.style.display="none");
 
-/* ── Voice-off avec typewriter ──────────────────── */
-function voff(text){
-  return new Promise(function(resolve){
-    hideBubbles();
-    stopAllCharTalking();
-    $('voff').classList.add('show');
-    $('click-hint').classList.remove('show');
-    $('clicker').classList.add('on');
-    var el=$('voff-text');
-    typewriterWrite(el,text,24).then(function(){
-      $('click-hint').classList.add('show');
-      $('clicker').onclick=function(){
-        if(!typewriterIsDone()){
-          typewriterSkip(el,text);
-          $('click-hint').classList.add('show');
-        } else {
-          $('clicker').classList.remove('on');
-          $('click-hint').classList.remove('show');
-          resolve();
-        }
-      };
-    });
+  document.getElementById("clicker").addEventListener("click",()=>{
+    if(!seq.active)return;
+    if(!voffDone())return;
+    seq.idx++;showLine();
   });
+
+  startIntro();
 }
-
-/* ── Bubble avec typewriter ─────────────────────── */
-function bubble(side,speaker,text,emotion,armAction){
-  return new Promise(function(resolve){
-    hideVoff();
-    hideBubbles();
-    var sp=SP[speaker];
-    var bid = side==='l'?'bl':side==='r'?'br':'bc';
-    var txtEl = showBubble(bid,sp.short,text,sp.c);
-
-    var charId = speaker==='LUCAS'?'c-lucas':speaker==='NADINE'?'c-nadine':speaker==='BRUNO'?'c-bruno':'c-roussel';
-    if(emotion) charSetEmotion(charId,emotion);
-    if(armAction) charArmAction(charId,armAction);
-    charStartTalking(charId, speaker==='BRUNO');
-
-    var lightSide = speaker==='LUCAS'?'l':'r';
-    if(speaker==='BRUNO') dimPanels();
-    else lightPanel(lightSide);
-
-    $('clicker').classList.add('on');
-    $('click-hint').classList.remove('show');
-
-    typewriterWrite(txtEl,text,22).then(function(){
-      charStopTalking(charId);
-      if(armAction) charArmAction(charId,'idle');
-      $('click-hint').classList.add('show');
-      $('clicker').onclick=function(){
-        if(!typewriterIsDone()){
-          typewriterSkip(txtEl,text);
-          charStopTalking(charId);
-          if(armAction) charArmAction(charId,'idle');
-          $('click-hint').classList.add('show');
-        } else {
-          $('clicker').classList.remove('on');
-          $('click-hint').classList.remove('show');
-          hideBubbles();
-          resolve();
-        }
-      };
-    });
-  });
-}
-
-/* ═══════════════════════════════════════════════════
-   QCM ENGINE
-═══════════════════════════════════════════════════ */
-var letters='ABC';
-function showQ(qData,onDone){
-  hideVoff();hideBubbles();stopAllCharTalking();dimPanels();
-  var zone=$('izone');
-  var h='<div class="q-wrap">';
-  h+='<div class="q-head"><span class="q-badge">DÉCISION</span><span class="q-pts">+3 pts</span></div>';
-  h+='<div class="q-question">'+qData.q+'</div>';
-  h+='<div class="q-options" id="q-opts">';
-  qData.opts.forEach(function(o,i){
-    h+='<button class="q-btn" data-i="'+i+'"><span class="q-letter">'+letters[i]+'</span><span>'+o.t+'</span></button>';
-  });
-  h+='</div></div>';
-  zone.innerHTML=h;
-
-  var btns=zone.querySelectorAll('.q-btn');
-  btns.forEach(function(btn){
-    btn.onclick=function(){
-      var idx=parseInt(this.getAttribute('data-i'));
-      btns.forEach(function(b){b.disabled=true;});
-      if(idx===qData.correct){
-        this.classList.add('right');
-        btns.forEach(function(b,i){if(i!==idx)b.classList.add('dim');});
-        showFeedback(qData,true,null,onDone);
-      } else {
-        this.classList.add('wrong');
-        this.classList.add('chosen');
-        showFeedback(qData,false,idx,onDone);
-      }
-    };
-  });
-}
-
-function showFeedback(qData,ok,chosenIdx,onDone){
-  var fp=$('feedback-panel');
-  var html='<div class="fb-inner">';
-  if(ok){
-    html+='<div class="pts-line">+3 POINTS</div>';
-    html+='<div class="fb-card good"><span class="fb-name">'+SP.BRUNO.short+'</span>'+qData.opts[qData.correct].fb+'</div>';
-  } else {
-    html+='<div class="fb-card bad"><span class="fb-name">'+SP.BRUNO.short+'</span>'+qData.opts[chosenIdx].fb+'</div>';
-    html+='<div class="hint-label">INDICE DE BRUNO</div>';
-    html+='<div class="fb-card hint">'+qData.hint+'</div>';
-    html+='<div class="retry-opts" id="retry-opts">';
-    qData.opts.forEach(function(o,i){
-      var cls=i===qData.correct?'right retry-btn':i===chosenIdx?'wrong retry-btn':'retry-btn';
-      html+='<button class="'+cls+'" data-i="'+i+'" '+(i===chosenIdx?'disabled':'')+'><span class="q-letter">'+letters[i]+'</span><span>'+o.t+'</span></button>';
-    });
-    html+='</div>';
-  }
-  if(qData.reveal) html+='<div class="fb-card note" style="margin-top:8px;">'+qData.reveal+'</div>';
-  html+='</div>';
-  html+='<div class="fb-actions"><button class="btn-continue" id="fb-continue">Continuer ▸</button></div>';
-  fp.innerHTML=html;
-  fp.classList.add('show');
-
-  if(!ok){
-    var retryBtns=fp.querySelectorAll('.retry-btn:not([disabled])');
-    retryBtns.forEach(function(btn){
-      btn.onclick=function(){
-        var idx=parseInt(this.getAttribute('data-i'));
-        if(idx===qData.correct){
-          this.classList.add('right');
-          retryBtns.forEach(function(b){b.disabled=true;b.style.pointerEvents='none';});
-          var hintEl=fp.querySelector('.hint-label');
-          var badCard=fp.querySelector('.fb-card.bad');
-          if(hintEl)hintEl.remove();
-          if(badCard)badCard.remove();
-          var ptsLine=fp.querySelector('.pts-line');
-          if(!ptsLine){
-            var pl=document.createElement('div');
-            pl.className='pts-line';
-            pl.textContent='+3 POINTS';
-            fp.querySelector('.fb-inner').insertBefore(pl,fp.querySelector('.fb-inner').firstChild);
-            addScore(3);
-            if(qData.rep) setRep(qData.rep,3);
-          }
-          ok=true;
-          st.results.push({skill:qData.skill,pts:3});
-        } else {
-          this.classList.add('wrong');
-          this.disabled=true;
-        }
-      };
-    });
-  }
-
-  $('fb-continue').onclick=function(){
-    fp.classList.remove('show');
-    fp.innerHTML='';
-    if(!ok){
-      addScore(0);
-      if(qData.rep) setRep(qData.rep,0);
-      st.results.push({skill:qData.skill,pts:0});
-    } else if(!fp.querySelector('.pts-line') || (ok && !fp.querySelector('.fb-card.bad'))){
-      // already scored in retry
-    } else {
-      addScore(3);
-      if(qData.rep) setRep(qData.rep,3);
-      st.results.push({skill:qData.skill,pts:3});
-    }
-    onDone();
-  };
-  if(ok){
-    addScore(3);
-    if(qData.rep) setRep(qData.rep,3);
-    st.results.push({skill:qData.skill,pts:3});
-  }
-}
-
-/* ═══════════════════════════════════════════════════
-   TRAP QUESTION (ouverture)
-═══════════════════════════════════════════════════ */
-function showTrap(){
-  setStatus('QUESTION D'OUVERTURE');
-  hideVoff();hideBubbles();stopAllCharTalking();dimPanels();
-  var zone=$('izone');
-  var h='<div class="q-wrap">';
-  h+='<div class="q-head"><span class="q-badge">QUESTION D'OUVERTURE</span><span class="q-pts">Sans points — pour l'instant</span></div>';
-  h+='<div style="font-size:.72rem;color:var(--txt-med);margin-bottom:10px;line-height:1.5;">'+TRAP.intro+'</div>';
-  h+='<div class="q-question">'+TRAP.q+'</div>';
-  h+='<div class="q-options">';
-  TRAP.opts.forEach(function(o,i){
-    h+='<button class="q-btn" data-i="'+i+'"><span class="q-letter">'+letters[i]+'</span><span>'+o+'</span></button>';
-  });
-  h+='</div></div>';
-  zone.innerHTML=h;
-  var btns=zone.querySelectorAll('.q-btn');
-  btns.forEach(function(btn){
-    btn.onclick=function(){
-      var idx=parseInt(this.getAttribute('data-i'));
-      st.trap=idx;
-      btns.forEach(function(b,i){b.disabled=true;if(i===idx)b.classList.add('chosen');else b.classList.add('dim');});
-      setTimeout(function(){showReveal(idx);},600);
-    };
-  });
-}
-
-function showReveal(idx){
-  var ov=$('ov-reveal');
-  $('rv-choice').textContent=TRAP.opts[idx];
-  $('rv-body').innerHTML=REVEAL_TEXTS[idx];
-  ov.classList.add('on');
-}
-
-/* ═══════════════════════════════════════════════════
-   THEORY OVERLAY
-═══════════════════════════════════════════════════ */
-var thIdx=0;
-function showTheory(charSvg,idx){
-  thIdx=idx||0;
-  $('freeze-char').innerHTML=charSvg;
-  renderTheorySlide();
-  $('freeze-overlay').classList.add('on');
-}
-function renderTheorySlide(){
-  var t=THEORY[thIdx];
-  $('th-kicker').textContent=t.kicker;
-  $('th-title').textContent=t.key;
-  $('th-count').textContent=(thIdx+1)+' / '+THEORY.length;
-  $('th-body').innerHTML=t.h;
-  $('th-prev').style.display=thIdx>0?'':'none';
-  $('th-next').textContent=thIdx<THEORY.length-1?'Suivant ▸':'Fermer ✕';
-}
-function thPrev(){if(thIdx>0){thIdx--;renderTheorySlide();}}
-function thNext(){
-  if(thIdx<THEORY.length-1){thIdx++;renderTheorySlide();}
-  else{$('freeze-overlay').classList.remove('on');}
-}
-
-/* ═══════════════════════════════════════════════════
-   BRUNO REACT (mini in corner)
-═══════════════════════════════════════════════════ */
-function brunoReact(){
-  var el=$('bruno-react');
-  el.innerHTML=SVG.BRUNO;
-  el.classList.add('show');
-  setTimeout(function(){el.classList.add('nudge');},50);
-  setTimeout(function(){el.classList.remove('show','nudge');},2200);
-}
-
-/* ═══════════════════════════════════════════════════
-   BILAN
-═══════════════════════════════════════════════════ */
-function showBilan(){
-  setStatus('BILAN');
-  $('ov-bilan').classList.add('on');
-  $('bil-pts').textContent=st.score;
-  var titles=[
-    {min:0,max:3,t:'L'Apprenti Hésitant',d:'Vous commencez à percevoir les dynamiques de pouvoir dans l'appel à froid, mais les réflexes ne sont pas encore là. La bonne nouvelle : vous avez identifié les pièges — maintenant il faut les éviter.'},
-    {min:4,max:7,t:'L'Observateur Actif',d:'Vous comprenez la différence entre posture et discours. Quelques zones d'ombre persistent — notamment sur l'intégrité et l'alliance. Le terrain est défriché, les fondations sont posées.'},
-    {min:8,max:10,t:'Le Stratège Émergent',d:'Vous maîtrisez les bases du cadrage et de la posture. Quelques nuances vous échappent encore — mais votre instinct est bon. Roussel va devoir s'adapter à vous.'},
-    {min:11,max:12,t:'Le Pair Naturel',d:'Impressionnant. Vous comprenez que la prospection n'est pas une question de technique — c'est une question de position. Vous êtes prêt pour l'épisode 2.'}
-  ];
-  var prof=titles.find(function(t){return st.score>=t.min&&st.score<=t.max;})||titles[0];
-  $('sdr-profile-title').textContent=prof.t;
-  $('sdr-profile-title').style.color=st.score>=8?'var(--teal)':st.score>=4?'var(--gold)':'var(--red)';
-  $('sdr-profile-desc').textContent=prof.d;
-
-  var rpHtml='';
-  ['posture','cadre','integrite','alliance'].forEach(function(k){
-    var v=st.rep[k]||0;
-    var pct=Math.min(100,Math.round(v/4*100));
-    rpHtml+='<div class="rp-item"><span class="rp-label">'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><div class="rp-track"><div class="rp-fill '+k+'" style="width:'+pct+'%"></div></div></div>';
-  });
-  $('rep-profile-bars').innerHTML=rpHtml;
-
-  var rowsHtml='';
-  st.results.forEach(function(r){
-    var cls=r.pts>=3?'ok':r.pts===0?'ko':'mid';
-    var verdict=r.pts>=3?'Acquis':r.pts===0?'Non acquis':'Partiel';
-    rowsHtml+='<div class="bilan-row '+cls+'"><div class="br-skill">'+r.skill+'</div><div class="br-pts">'+r.pts+'/3</div><div class="br-verdict">'+verdict+'</div></div>';
-  });
-  $('bil-rows').innerHTML=rowsHtml;
-
-  $('bruno-memo-text').innerHTML='<div class="bruno-memo-head">MÉMO DE BRUNO — À RETENIR POUR L'ÉPISODE 2</div><b>1.</b> Posture avant discours. Toujours.<br><b>2.</b> Un cadre neutre passe mieux qu\'un pitch brillant.<br><b>3.</b> L\'intégrité n\'est pas un idéal — c\'est une garantie opérationnelle.<br><b>4.</b> « Pas disponible » n\'est pas un refus. C\'est une information.';
-
-  if(st.score>=10) $('bil-title').textContent='Excellente première';
-  else if(st.score>=6) $('bil-title').textContent='Bonne base, des progrès à faire';
-  else $('bil-title').textContent='Reprenons les fondamentaux';
-}
-
-function cliffhanger(){
-  $('ov-bilan').classList.remove('on');
-  $('ov-final').classList.add('on');
-}
-
-/* ═══════════════════════════════════════════════════
-   SCÉNARIO — SÉQUENCE PRINCIPALE
-═══════════════════════════════════════════════════ */
-async function runScenario(){
-  /* ── ACTE 1 : L'APPEL RATÉ (hier 18h47) ─── */
-  setStatus('OUVERTURE');
-
-  await voff("Jeudi 18h47. Open space d'Alizéo. Lucas Moreau, SDR depuis trois mois, s'apprête à appeler un prospect prioritaire : le Groupe Roussel.");
-
-  charSetEmotion('c-lucas','stressed');
-  charArmAction('c-lucas','raise-phone');
-  lightPanel('l');
-
-  await bubble('l','LUCAS',"Bon… allez. C'est juste un appel.",'stressed','raise-phone');
-
-  await voff("Il compose. De l'autre côté de la ligne, l'assistante de direction décroche au deuxième ring.");
-
-  charArmAction('c-lucas','lower-phone');
-  lightPanel('r');
-
-  await bubble('r','NADINE',"Bonsoir, direction générale du Groupe Roussel, j'écoute.",null,'raise-phone');
-
-  await voff("Trois secondes. C'est tout le temps que Nadine accorde à chaque appel pour le classer. Ce que Lucas va dire maintenant déterminera s'il passe — ou s'il disparaît.");
-
-  lightPanel('l');
-  charSetEmotion('c-lucas','stressed');
-
-  await bubble('l','LUCAS',"Bonsoir, Lucas Moreau, de la société Alizéo. J'aimerais parler à monsieur Roussel, s'il vous plaît. Nous éditons une solution d'optimisation industrielle qui pourrait l'intéresser.",'stressed','raise-phone');
-
-  await voff("Clic. La ligne se coupe. Lucas regarde son écran : appel terminé après 14 secondes.");
-
-  charSetEmotion('c-lucas','stressed');
-  charArmAction('c-lucas','lower-phone');
-  brunoReact();
-
-  await voff("Derrière lui, Bruno — son mentor — a tout entendu. Il se lève, pose son café, et s'approche.");
-
-  charEnter('c-bruno');
-  dimPanels();
-
-  await bubble('c','BRUNO',"Quatorze secondes. C'est un nouveau record, Lucas.",'smile',null);
-
-  charSetEmotion('c-lucas','stressed');
-  lightPanel('l');
-
-  await bubble('l','LUCAS',"Elle m'a raccroché au nez sans même me laisser finir.",'stressed',null);
-
-  await bubble('c','BRUNO',"Elle ne t'a pas raccroché au nez. Elle a exercé sa fonction. La différence est importante.",'smile',null);
-
-  /* ── QUESTION D'OUVERTURE ─── */
-  showTrap();
-}
-
-async function startReplay(){
-  $('ov-reveal').classList.remove('on');
-  setStatus('REJEU');
-
-  await voff("Vendredi 9h12. Lucas rappelle le Groupe Roussel. Même numéro, même assistante. Mais cette fois, Bruno l'a préparé.");
-
-  charSetEmotion('c-lucas','confident');
-  charArmAction('c-lucas','raise-phone');
-  lightPanel('l');
-
-  await bubble('l','LUCAS',"C'est bon, je suis prêt.",'confident','raise-phone');
-
-  await bubble('c','BRUNO',"Rappelle-moi : tu es quoi, pour elle ?",null,null);
-
-  await bubble('l','LUCAS',"Un… pair. Qui rappelle au sujet d'un dossier.",'confident',null);
-
-  await bubble('c','BRUNO',"Exact. Pas commercial. Pas demandeur. Pair. Dossier. Question fermée. Trois mots, Lucas — pas une de plus.",null,null);
-
-  charArmAction('c-lucas','raise-phone');
-  lightPanel('r');
-
-  await voff("Lucas compose. Deuxième ring.");
-
-  await bubble('r','NADINE',"Groupe Roussel, bonjour.",null,'raise-phone');
-
-  lightPanel('l');
-  charSetEmotion('c-lucas','confident');
-
-  await bubble('l','LUCAS',"Bonjour, je le rappelle au sujet du dossier de leurs ateliers. Il est joignable ?",'confident','raise-phone');
-
-  await voff("Silence. Un silence qui n'existait pas hier. Nadine ne raccroche pas. Elle vérifie quelque chose.");
-
-  await bubble('r','NADINE',"Un instant, je regarde… Non, il n'est pas disponible actuellement. Voulez-vous laisser un message ?",'smile',null);
-
-  lightPanel('l');
-  charSetEmotion('c-lucas','confident');
-
-  await bubble('l','LUCAS',"Non merci, je le rappellerai. Bonne journée.",'confident','lower-phone');
-
-  charArmAction('c-lucas','lower-phone');
-  charArmAction('c-nadine','lower-phone');
-
-  await voff("Lucas raccroche. Quatorze secondes hier. Aujourd'hui, Nadine a vérifié l'agenda avant de répondre. Le filtre n'a pas bloqué — il a ouvert.");
-
-  brunoReact();
-  dimPanels();
-
-  await bubble('c','BRUNO',"Tu vois la différence ? Hier tu implorais. Aujourd'hui tu informes. Même prospect, même assistante, même numéro. Seule la position a changé.",'smile',null);
-
-  /* ── DIAGNOSTIC ─── */
-  setStatus('DIAGNOSTIC');
-
-  await bubble('c','BRUNO',"Maintenant, analysons. Qu'est-ce qui a déclenché le filtre de Nadine, hier ?",null,null);
-
-  showQ(D1, function(){
-
-  showQ(D2, function(){
-
-  /* ── THÉORIE ─── */
-  setStatus('THÉORIE');
-  (async function(){
-    await voff("Avant d'aller plus loin, Bruno veut s'assurer que tu as les bons réflexes. Quatre points à comprendre.");
-
-    charArmAction('c-bruno','wave');
-    showTheory(SVG.BRUNO, 0);
-
-    /* Après theory close, continue */
-    setStatus('SCÈNE');
-    charArmAction('c-bruno','idle');
-
-    (async function(){
-    await voff("10h30. Lucas rappelle une troisième fois. Mais cette fois, il n'y a pas que Nadine au bout du fil.");
-
-    charSetEmotion('c-lucas','confident');
-    charArmAction('c-lucas','raise-phone');
-    lightPanel('l');
-
-    await bubble('l','LUCAS',"Troisième appel. Cette fois c'est bon.",'confident','raise-phone');
-
-    await bubble('r','NADINE',"Groupe Roussel, j'écoute.",null,'raise-phone');
-
-    await bubble('l','LUCAS',"Bonjour, je le rappelle au sujet du dossier de leurs ateliers. Il est joignable ?",'confident','raise-phone');
-
-    await voff("Un temps plus long que d'habitude. Puis une voix différente.");
-
-    charExit('c-nadine');
-    charEnter('c-roussel');
-    lightPanel('r');
-
-    await bubble('r','ROUSSEL',"C'est Roussel. De quel dossier vous parlez ?",null,null);
-
-    charSetEmotion('c-lucas','stressed');
-    lightPanel('l');
-
-    await voff("Lucas n'avait pas prévu que Roussel décroche en personne. Il doit improviser — sans perdre sa posture.");
-
-    await bubble('l','LUCAS',"De vos ateliers de production, monsieur. J'ai quelques données qui pourraient vous intéresser.",'stressed','raise-phone');
-
-    await voff("Roussel ne dit rien pendant quatre secondes. Lucas sent le poids du silence.");
-
-    await bubble('r','ROUSSEL',"Vous avez « quelques données ». Et moi j'ai « quelques minutes ». Vous avez trente secondes.",null,null);
-
-    dimPanels();
-
-    await bubble('c','BRUNO',"Il te donne trente secondes. C'est un cadeau — pas une menace. Mais il faut que ta voix suive ta posture.",null,null);
-
-    /* ── QCM SKILLS ─── */
-    setStatus('POSTURE VOCALE');
-    showQ(QS1, function(){
-
-    setStatus('CADRAGE');
-    showQ(QS2, function(){
-
-    setStatus('INTÉGRITÉ');
-    showQ(QS3, function(){
-
-    setStatus('ALLIANCE');
-    showQ(QS4, function(){
-
-    /* ── FIN SCÈNE ─── */
-    (async function(){
-    await voff("Lucas a terminé son appel. Roussel n'a pas dit oui — mais il n'a pas dit non non plus. Il a dit : « Envoyez-moi quelque chose par mail. »");
-
-    charExit('c-roussel');
-    charEnter('c-nadine');
-    dimPanels();
-
-    await bubble('c','BRUNO',"« Envoyez-moi quelque chose » — c'est la phrase la plus ambiguë du B2B. Mais tu as passé le filtre, tu as parlé au décisionnaire, et tu n'as menti sur rien. C'est une première victoire.",'smile',null);
-
-    await bubble('c','BRUNO',"L'épisode suivant : les quinze premières secondes avec Roussel en direct. Prépare-toi.",'smile',null);
-
-    showBilan();
-    })();
-
-    });});});});
-    })();
-  })();
-  })();});
-}
-
-/* ═══════════════════════════════════════════════════
-   START
-═══════════════════════════════════════════════════ */
-runScenario();
+window.addEventListener("load",init);
+
+// Dynamique LED phone
+document.addEventListener("DOMContentLoaded",()=>{
+  const style=document.createElement("style");
+  style.textContent=`@keyframes ledfast{0%,100%{opacity:1;}50%{opacity:.1;}} @keyframes ledslow{0%,100%{opacity:.2;}50%{opacity:.9;}}`;
+  document.head.appendChild(style);
+});
 </script>
 </body>
 </html>
