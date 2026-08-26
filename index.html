@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SDR ACADEMY - Épisode : Le Premier Contact</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Permanent+Marker&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
         * {
             margin: 0;
@@ -50,6 +50,7 @@
             font-size: 0.85rem;
             font-weight: 600;
             letter-spacing: 1px;
+            z-index: 20;
         }
 
         .hud-title { color: #60a5fa; }
@@ -82,34 +83,63 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            filter: grayscale(40%) brightness(0.8);
         }
 
         .character-card.speaking {
-            transform: scale(1.05);
+            transform: scale(1.08);
+            filter: grayscale(0%) brightness(1);
         }
 
+        /* Design de vrais personnages vectoriels CSS */
         .avatar-box {
-            width: 130px;
-            height: 160px;
-            background: #334155;
-            border: 3px solid #475569;
-            border-radius: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            width: 110px;
+            height: 150px;
             position: relative;
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
-        .character-card.speaking .avatar-box {
-            border-color: #60a5fa;
-            box-shadow: 0 0 20px rgba(96, 165, 250, 0.4);
+        .avatar-head {
+            width: 60px;
+            height: 65px;
+            background: #e2e8f0;
+            border-radius: 30px 30px 25px 25px;
+            position: relative;
+            z-index: 2;
         }
 
-        .avatar-box img, .avatar-placeholder {
-            font-size: 3rem;
+        .avatar-hair-lucas {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 25px;
+            background: #334155;
+            border-radius: 30px 30px 10px 10px;
         }
+
+        .avatar-hair-marc {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 20px;
+            background: #94a3b8;
+            border-radius: 30px 30px 10px 10px;
+        }
+
+        .avatar-body {
+            width: 90px;
+            height: 85px;
+            border-radius: 45px 45px 0 0;
+            position: absolute;
+            bottom: 0;
+            z-index: 1;
+        }
+
+        .body-lucas { background: #2563eb; }
+        .body-marc { background: #0f766e; }
 
         .character-tag {
             margin-top: 8px;
@@ -132,7 +162,7 @@
             color: #111827;
             padding: 15px 25px;
             border-radius: 15px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
             max-width: 80%;
             text-align: center;
@@ -155,7 +185,7 @@
 
         /* --- ZONE INTERACTIVE (BAS) --- */
         .interaction-area {
-            min-height: 200px;
+            min-height: 210px;
             background: #111827;
             border-top: 2px solid #374151;
             padding: 20px;
@@ -236,7 +266,7 @@
     <div id="game-wrapper">
         <!-- HUD -->
         <div class="game-hud">
-            <div class="hud-title" id="hud-title">ÉPISODE 1 : L'APPEL D'ACCROCHE</div>
+            <div class="hud-title" id="hud-title">ÉPISODE 1 : LE PREMIER CONTACT</div>
             <div class="hud-score">SCORE : <span id="current-score">0</span> pts</div>
         </div>
 
@@ -244,66 +274,116 @@
         <div class="game-scene active" id="scene-intro">
             <div class="stage-area">
                 <div class="comic-bubble" id="intro-bubble">Chargement de la mise en scène...</div>
-                <div class="character-card">
-                    <div class="avatar-box"><span class="avatar-placeholder">🧑‍💼</span></div>
-                    <div class="character-tag">Lucas (SDR)</div>
+                <div class="character-card speaking" id="card-lucas">
+                    <div class="avatar-box">
+                        <div class="avatar-hair-lucas"></div>
+                        <div class="avatar-head"></div>
+                        <div class="avatar-body body-lucas"></div>
+                    </div>
+                    <div class="character-tag">Lucas (Conseiller)</div>
                 </div>
-                <div class="character-card">
-                    <div class="avatar-box"><span class="avatar-placeholder">🧔‍♂️</span></div>
-                    <div class="character-tag">Marc (Mentor)</div>
+                <div class="character-card" id="card-marc">
+                    <div class="avatar-box">
+                        <div class="avatar-hair-marc"></div>
+                        <div class="avatar-head"></div>
+                        <div class="avatar-body body-marc"></div>
+                    </div>
+                    <div class="character-tag">Thomas (Mentor)</div>
                 </div>
             </div>
             <div class="interaction-area">
-                <div class="narrator-text" id="intro-narrator">La tension monte sur le plateau de prospection. Lucas décroche son combiné...</div>
-                <button class="action-btn" onclick="goToScene('scene-qcm-1')">Commencer l'épreuve</button>
+                <div class="narrator-text" id="intro-narrator">La tension est palpable sur le plateau. Le premier appel de la journée s'apprête à être lancé...</div>
+                <button class="action-btn" onclick="goToScene('scene-qcm-1')">Lancer l'appel</button>
             </div>
         </div>
 
         <!-- SCÈNE 2 : PREMIER QCM / PIÈGE -->
         <div class="game-scene" id="scene-qcm-1">
             <div class="stage-area">
-                <div class="comic-bubble">"Bonjour, je me présente, Lucas de la société InnovTech, je vous appelle pour..."</div>
+                <div class="comic-bubble">"Bonjour, c'est Lucas de la société NovaSolutions, je vous appelle pour vous présenter notre logiciel..."</div>
                 <div class="character-card speaking">
-                    <div class="avatar-box"><span class="avatar-placeholder">🧑‍💼</span></div>
-                    <div class="character-tag">Lucas (SDR)</div>
+                    <div class="avatar-box">
+                        <div class="avatar-hair-lucas"></div>
+                        <div class="avatar-head"></div>
+                        <div class="avatar-body body-lucas"></div>
+                    </div>
+                    <div class="character-tag">Lucas (Conseiller)</div>
                 </div>
             </div>
             <div class="interaction-area">
-                <div class="narrator-text">[ Q1 ] Quelle erreur majeure Lucas vient-il de commettre dans ses premières secondes ?</div>
+                <div class="narrator-text">[ ÉPREUVE 1 ] Quelle erreur majeure Lucas vient-il de commettre dans ses toute première secondes ?</div>
                 <div class="choices-container" id="qcm1-choices">
-                    <button class="choice-btn" onclick="handleQCM1(0, false)">A) Il a parlé trop vite sans articuler.</button>
-                    <button class="choice-btn" onclick="handleQCM1(1, true)">B) Il s'est présenté trop tôt et a déclenché le réflexe "vendeur" de sa cible.</button>
-                    <button class="choice-btn" onclick="handleQCM1(2, false)">C) Il n'a pas demandé si c'était le bon moment pour parler.</button>
+                    <button class="choice-btn" onclick="handleQCM1(0, false)">A) Il a parlé d'une voix trop hésitante et monocorde.</button>
+                    <button class="choice-btn" onclick="handleQCM1(1, true)">B) Il s'est identifié trop vite comme vendeur, déclenchant le réflexe de rejet de sa cible.</button>
+                    <button class="choice-btn" onclick="handleQCM1(2, false)">C) Il n'a pas vérifié si son interlocuteur disposait de documents sous les yeux.</button>
                 </div>
             </div>
         </div>
 
-        <!-- SCÈNE 3 : THÉORIE DU MENTOR -->
+        <!-- SCÈNE 3 : ANALYSE DU MENTOR ET THÉORIE -->
         <div class="game-scene" id="scene-theory">
             <div class="stage-area">
-                <div class="comic-bubble">"Erreur classique, Lucas ! En balançant ta boîte et ton pitch de vente direct, tu réveilles le gardien. En B2B, on ne vend pas un produit, on vend une conversation."</div>
-                <div class="character-card speaking">
-                    <div class="avatar-box"><span class="avatar-placeholder">🧔‍♂️</span></div>
-                    <div class="character-tag">Marc (Mentor)</div>
+                <div class="comic-bubble" id="theory-bubble">"Classique, mais redoutable ! En balançant ton nom et ta solution d'office, tu réveilles le gardien. En B2B, on ne cherche pas à vendre un produit au téléphone, on cherche à ouvrir un dialogue qualifié."</div>
+                <div class="character-card" id="tc-lucas">
+                    <div class="avatar-box"><div class="avatar-hair-lucas"></div><div class="avatar-head"></div><div class="avatar-body body-lucas"></div></div>
+                    <div class="character-tag">Lucas</div>
+                </div>
+                <div class="character-card speaking" id="tc-marc">
+                    <div class="avatar-box"><div class="avatar-hair-marc"></div><div class="avatar-head"></div><div class="avatar-body body-marc"></div></div>
+                    <div class="character-tag">Thomas (Mentor)</div>
                 </div>
             </div>
             <div class="interaction-area">
-                <div class="narrator-text">Le Mentor détaille la règle d'or : Utiliser le pattern interrupt et masquer son statut commercial au démarrage.</div>
-                <button class="action-btn" onclick="goToScene('scene-cliffhanger')">Voir le bilan et la suite</button>
+                <div class="narrator-text">Le Mentor détaille la règle d'or : Utiliser la rupture de rythme et masquer temporairement sa casquette purement commerciale.</div>
+                <button class="action-btn" onclick="goToScene('scene-qcm-2')">Continuer l'analyse</button>
             </div>
         </div>
 
-        <!-- SCÈNE 4 : CLIFFHANGER -->
-        <div class="game-scene" id="scene-cliffhanger">
-            <div class="stage-area" style="justify-content: center; align-items: center;">
-                <div style="text-align: center;">
-                    <h2 style="color: #60a5fa; margin-bottom: 10px; font-size: 1.8rem;">FIN DE L'ÉPISODE 1</h2>
-                    <p style="color: #9ca3af; font-size: 0.95rem;">Score total enregistré : <span id="final-score" style="color: #34d399; font-weight: bold;">3</span> points.</p>
+        <!-- SCÈNE 4 : SECOND QCM (PRATIQUE & AJUSTEMENT) -->
+        <div class="game-scene" id="scene-qcm-2">
+            <div class="stage-area">
+                <div class="comic-bubble">"Pour rebondir proprement, quelle formulation d'accroche alternative aurais-tu dû privilégier, Thomas ?"</div>
+                <div class="character-card speaking">
+                    <div class="avatar-box"><div class="avatar-hair-lucas"></div><div class="avatar-head"></div><div class="avatar-body body-lucas"></div></div>
+                    <div class="character-tag">Lucas</div>
                 </div>
             </div>
             <div class="interaction-area">
-                <div class="narrator-text">Dans l'épisode 2 : Le prospect vous coupe la parole en disant "Je n'ai pas le temps". Comment réagir sans perdre l'ascendant ?</div>
-                <button class="action-btn" onclick="alert('Épisode 2 bientôt disponible !')">Accéder à l'Épisode 2</button>
+                <div class="narrator-text">[ ÉPREUVE 2 ] Sélectionnez la meilleure approche de contournement :</div>
+                <div class="choices-container" id="qcm2-choices">
+                    <button class="choice-btn" onclick="handleQCM2(0, false)">A) "Bonjour, seriez-vous intéressé par une réduction de 30% sur vos outils ?"</button>
+                    <button class="choice-btn" onclick="handleQCM2(1, true)">B) "Bonjour, je vous appelle suite à un échange avec plusieurs responsables de votre secteur concernant la gestion des flux..."</button>
+                    <button class="choice-btn" onclick="handleQCM2(2, false)">C) "Bonjour, est-ce que je dérange ?"</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCÈNE 5 : BILAN PERSONNALISÉ -->
+        <div class="game-scene" id="scene-bilan">
+            <div class="stage-area" style="justify-content: center; align-items: center;">
+                <div style="text-align: center; max-width: 700px;">
+                    <h2 style="color: #60a5fa; margin-bottom: 10px; font-size: 1.6rem;">BILAN DE L'ÉPISODE 1</h2>
+                    <p style="color: #f3f4f6; font-size: 1rem; line-height: 1.5; margin-bottom: 15px;" id="bilan-text">Analyse en cours...</p>
+                    <p style="color: #9ca3af; font-size: 0.9rem;">Score total enregistré : <span id="final-score" style="color: #34d399; font-weight: bold;">0</span> points sur 6.</p>
+                </div>
+            </div>
+            <div class="interaction-area">
+                <div class="narrator-text">Vos points faibles sur le ciblage d'accroche seront de nouveau évalués lors des prochaines sessions de coaching.</div>
+                <button class="action-btn" onclick="goToScene('scene-cliffhanger')Découvrir la suite</button>
+            </div>
+        </div>
+
+        <!-- SCÈNE 6 : CLIFFHANGER -->
+        <div class="game-scene" id="scene-cliffhanger">
+            <div class="stage-area" style="justify-content: center; align-items: center;">
+                <div style="text-align: center; max-width: 700px;">
+                    <h2 style="color: #f87171; margin-bottom: 10px; font-size: 1.8rem;">ALerte sur le plateau !</h2>
+                    <p style="color: #9ca3af; font-size: 1rem; line-height: 1.6;">Alors que Lucas croyait avoir sécurisé son échange, le prospect l'interrompt brusquement en soufflant : <br><strong style="color: #f3f4f6;">"Je n'ai absolument pas le temps pour ça, envoyez-moi un mail."</strong></p>
+                </div>
+            </div>
+            <div class="interaction-area">
+                <div class="narrator-text">Dans l'épisode 2 : Comment neutraliser cette objection classique sans perdre l'ascendant commercial ?</div>
+                <button class="action-btn" onclick="alert('L\'Épisode 2 sera chargé lors de votre prochaine connexion sur le module de formation.')">Accéder à l'Épisode 2</button>
             </div>
         </div>
 
@@ -311,6 +391,7 @@
 
     <script>
         let score = 0;
+        let q2Attempts = 0;
 
         function updateScore(points) {
             score += points;
@@ -325,7 +406,9 @@
             document.getElementById(sceneId).classList.add('active');
 
             if(sceneId === 'scene-intro') {
-                typeWriter('intro-bubble', "Le téléphone sonne. C'est le moment fatidique du premier cold call de la journée...");
+                typeWriter('intro-bubble', "Le téléphone vibre sur le bureau. C'est l'heure de lancer le tout premier appel de prospection...");
+            } else if(sceneId === 'scene-bilan') {
+                generateBilan();
             }
         }
 
@@ -334,7 +417,7 @@
             if (i === 0) el.innerHTML = "";
             if (i < text.length) {
                 el.innerHTML += text.charAt(i);
-                setTimeout(() => typeWriter(elementId, text, i + 1), 30);
+                setTimeout(() => typeWriter(elementId, text, i + 1), 25);
             }
         }
 
@@ -348,14 +431,53 @@
                 setTimeout(() => goToScene('scene-theory'), 1500);
             } else {
                 buttons[index].classList.add('wrong');
-                setTimeout(() => {
-                    goToScene('scene-theory');
-                }, 1500);
+                // Pas de points, mais on avance vers la théorie pédagogique
+                setTimeout(() => goToScene('scene-theory'), 1500);
+            }
+        }
+
+        function handleQCM2(index, isCorrect) {
+            const buttons = document.querySelectorAll('#qcm2-choices .choice-btn');
+            
+            if(isCorrect) {
+                buttons[index].classList.add('correct');
+                buttons.forEach(btn => btn.style.pointerEvents = 'none');
+                if(q2Attempts === 0) {
+                    updateScore(3);
+                } else {
+                    updateScore(1); // 1 point si trouvé après un indice
+                }
+                setTimeout(() => goToScene('scene-bilan'), 1500);
+            } else {
+                q2Attempts++;
+                buttons[index].classList.add('wrong');
+                buttons[index].style.pointerEvents = 'none';
+                if(q2Attempts === 1) {
+                    alert("Indice du Mentor : Évite de parler de réductions ou d'afficher une incertitude. Cherche à ancrer l'appel sur une thématique métier concrète.");
+                } else {
+                    // Si deuxième erreur, on révèle la bonne réponse
+                    buttons.forEach((btn, idx) => {
+                        if(idx === 1) btn.classList.add('correct');
+                        btn.style.pointerEvents = 'none';
+                    });
+                    setTimeout(() => goToScene('scene-bilan'), 2000);
+                }
+            }
+        }
+
+        function generateBilan() {
+            const bilanEl = document.getElementById('bilan-text');
+            if(score >= 5) {
+                bilanEl.innerHTML = "<strong>Excellent travail !</strong> Vos réflexes d'accroche sont solides. Vous avez parfaitement compris l'importance de masquer l'argumentaire direct pour privilégier l'approche par les pairs.";
+            } else if(score >= 2) {
+                bilanEl.innerHTML = "<strong>Bilan correct, mais perfectible.</strong> Vous avez assimilé les bases, mais des confusions subsistent sur le choix des angles d'attaque initiaux. Nous reverrons ces aspects lors des briefings quotidiens.";
+            } else {
+                bilanEl.innerHTML = "<strong>Attention, vigilance requise.</strong> Le premier contact a révélé des automatismes trop commerciaux. Un accompagnement renforcé sur les techniques d'introduction sera planifié.";
             }
         }
 
         window.onload = () => {
-            typeWriter('intro-bubble', "Le téléphone sonne. C'est le moment fatidique du premier cold call de la journée...");
+            typeWriter('intro-bubble', "Le téléphone vibre sur le bureau. C'est l'heure de lancer le tout premier appel de prospection...");
         };
     </script>
 </body>
